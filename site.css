@@ -424,3 +424,6 @@ ul,ol{list-style:none}
   .piece:first-child{margin-inline-start:0}
   .rail-note{font-size:11.5px;color:#9c9c9c;letter-spacing:.01em;margin:14px 0 auto}
 }
+
+/* hanger as an object: wood shoulders, chrome hook, contact shadow */
+.hanger{width:60%;max-width:60%;margin-bottom:-13%;filter:drop-shadow(0 8px 11px rgba(0,0,0,.6))}
