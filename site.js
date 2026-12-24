@@ -262,9 +262,8 @@
     var name = form.name.value.trim(), phone = form.phone.value.trim();
     if (name.length < 2) { msg.className = 'form-msg'; msg.textContent = 'اكتب اسمك الأول.'; form.name.focus(); return; }
     if (!/^0?1[0-9]{9}$/.test(phone.replace(/\s|-/g, ''))) { msg.className = 'form-msg'; msg.textContent = 'رقم الموبايل مش مظبوط — اكتبه ٠١xxxxxxxxx.'; form.phone.focus(); return; }
-    var ref = 'FIT-' + String(Math.floor(Math.random() * 9000) + 1000);
     msg.className = 'form-msg ok';
-    msg.textContent = 'وصلنا طلبك يا ' + name + ' — رقم الحجز ' + ref + '. (عرض تصميمي: مفيش طلب حقيقي اتسجل.)';
+    msg.textContent = 'ده عرض تصميمي: الطلب ما اتبعتش لأي حد، ومفيش حجز اتسجل. في المتجر الحقيقي كنت هتوصلك رسالة تأكيد على الواتساب.';
     form.reset();
   });
 
@@ -319,4 +318,44 @@
       }
     });
   });
+})();
+
+/* ---------- demo markers: prices, policies and specs are illustrative ---------- */
+(function () {
+  var css = document.querySelector('link[href*="site.css"]');
+  if (css && css.getAttribute('href').indexOf('v=9') < 0) css.setAttribute('href', 'site.css?v=9');
+  var head = document.querySelector('.railhead');
+  if (head && !document.querySelector('.demo-line')) {
+    var p = document.createElement('p');
+    p.className = 'demo-line';
+    p.innerHTML = '<span class="demo-pill">أسعار توضيحية</span><span class="demo-txt">الأسعار والمواصفات على الصفحة دي للعرض بس — مش أسعار المتجر.</span>';
+    head.appendChild(p);
+  }
+  var meta = document.querySelector('.rail-meta');
+  if (meta && !meta.querySelector('.demo-li')) {
+    var li = document.createElement('li');
+    li.className = 'demo-li';
+    li.innerHTML = '<span class="demo-pill">شروط توضيحية</span>';
+    meta.appendChild(li);
+  }
+  var note = document.querySelector('.collection .sec-note');
+  if (note && note.textContent.indexOf('معروضة') < 0) {
+    note.textContent = '١٢ قطعة معروضة هنا — كلها من شوت UNEX. الأسعار توضيحية.';
+  }
+  var spec = document.querySelector('.spec');
+  if (spec && !document.querySelector('.craft .demo-note')) {
+    var n2 = document.createElement('p');
+    n2.className = 'demo-note';
+    n2.innerHTML = '<b>المواصفات دي توضيحية</b> — مكتوبة لشكل الصفحة، مش مواصفات متأكدة من المتجر.';
+    spec.parentNode.insertBefore(n2, spec.nextSibling);
+  }
+  var form = document.getElementById('bookForm');
+  if (form && !document.getElementById('formDemo')) {
+    var n3 = document.createElement('p');
+    n3.className = 'demo-note';
+    n3.id = 'formDemo';
+    n3.innerHTML = '<b>الفورم ده عرض تصميمي.</b> مفيش بيانات بتوصل لأي حد، ومفيش رقم واتساب مربوط بالصفحة دي.';
+    var btn = form.querySelector('button[type="submit"]');
+    if (btn) form.insertBefore(n3, btn.nextSibling);
+  }
 })();
