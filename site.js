@@ -271,3 +271,48 @@
   paintCount();
   paintDrawer();
 })();
+
+/* ---------- rail hero ---------- */
+(function () {
+  var track = document.getElementById('rail');
+  if (!track) return;
+  var pieces = [].slice.call(track.querySelectorAll('.piece'));
+  var MAP = { rail1:'black-leather', rail2:'brown-leather', rail3:'green-leather',
+              rail4:'olive-bomber', rail5:'sand-bomber', rail6:'black-bomber' };
+  var up = null;
+  function idOf(p){
+    var img = p.querySelector('img');
+    var f = (img && img.getAttribute('src') || '').split('/').pop().replace('.webp','');
+    return MAP[f] || f;
+  }
+  function lift(p){
+    if (up === p) return;
+    if (up) up.classList.remove('is-up');
+    up = p;
+    if (p) { p.classList.add('is-up'); track.classList.add('has-up'); }
+    else { track.classList.remove('has-up'); }
+  }
+  function nearest(x){
+    var best = null, bd = 1e9;
+    pieces.forEach(function(p){
+      var r = p.getBoundingClientRect(), d = Math.abs(r.left + r.width/2 - x);
+      if (d < bd) { bd = d; best = p; }
+    });
+    return best;
+  }
+  track.addEventListener('pointermove', function(e){
+    if (e.pointerType === 'touch') return;
+    lift(nearest(e.clientX));
+  });
+  track.addEventListener('pointerleave', function(){ lift(null); });
+  pieces.forEach(function(p){
+    p.addEventListener('click', function(e){
+      if (p.classList.contains('is-up')) {
+        var card = document.querySelector('.card[data-id="' + idOf(p) + '"]');
+        if (card) card.click();
+        return;
+      }
+      lift(p);
+    });
+  });
+})();
