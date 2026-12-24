@@ -359,3 +359,19 @@
     if (btn) form.insertBefore(n3, btn.nextSibling);
   }
 })();
+
+/* ---------- whatsapp promises are illustrative too ---------- */
+(function () {
+  var DEMO = 'في المتجر الحقيقي الطلب بيتأكد على الواتساب الأول، وبعدها الدفع عند الاستلام أو تحويل. الصفحة دي عرض تصميمي: مفيش رقم واتساب مربوط ومفيش دفع أونلاين.';
+  var ps = [].slice.call(document.querySelectorAll('#faq p'));
+  ps.forEach(function (p) {
+    var t = p.textContent;
+    if (t.indexOf('الواتساب') >= 0 && t.indexOf('عرض تصميمي') < 0) p.textContent = DEMO;
+  });
+  var step = [].slice.call(document.querySelectorAll('.steps li'));
+  step.forEach(function (li) {
+    if (li.textContent.indexOf('الواتساب') >= 0 && li.textContent.indexOf('المتجر الحقيقي') < 0) {
+      li.innerHTML = '<span>٣</span>في المتجر الحقيقي بنأكد المقاس واللون على الواتساب.';
+    }
+  });
+})();
