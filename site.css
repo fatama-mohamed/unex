@@ -291,7 +291,7 @@ ul,ol{list-style:none}
 }
 @media (max-width:520px){
   body{font-size:15px}
-  .hero-h1{font-size:clamp(2.2rem,10.5vw,3.2rem)}
+  .hero-h1{font-size:clamp(1.9rem,9.2vw,3.05rem)}
   .card-body{padding:11px 11px 16px}
   .card-name{font-size:13px}
   .card-fab{font-size:10.5px}
