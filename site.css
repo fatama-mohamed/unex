@@ -322,10 +322,17 @@ ul,ol{list-style:none}
 .rod:before,.rod:after{content:"";position:absolute;top:-10px;width:15px;height:28px;border-radius:3px;background:linear-gradient(#6d6d6d,#1d1d1d);box-shadow:0 6px 14px rgba(0,0,0,.7)}
 .rod:before{left:22px}.rod:after{right:22px}
 
-.track{--pw:clamp(150px,17.6vw,248px);position:relative;z-index:2;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:flex-start;justify-content:center;
-  gap:0;list-style:none;margin:0;padding:0 var(--pad) 78px;width:100%;box-sizing:border-box}
+.track{--pw:clamp(150px,20vw,286px);position:relative;z-index:2;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:flex-start;justify-content:center;
+  gap:0;list-style:none;margin:0;padding:0 var(--pad) 40px;width:100%;box-sizing:border-box}
 
-.piece{position:relative;flex:0 0 auto;width:var(--pw,248px);margin-inline-start:calc(var(--pw,248px) * -0.38);transform-origin:50% -34px;
+
+/* garment cut-outs: no photo frame, no mask fade, they hang as clothes */
+.cloth.cut{background:none;box-shadow:none;-webkit-mask-image:none;mask-image:none;clip-path:none;
+  aspect-ratio:969/1000;display:flex;align-items:flex-start;justify-content:center;overflow:visible}
+.cloth.cut img{width:auto;height:100%;max-width:none;object-fit:contain;filter:none}
+.piece.is-up .cloth.cut{box-shadow:none}
+.piece.is-up .cloth.cut img{filter:drop-shadow(0 26px 34px rgba(0,0,0,.85))}
+.piece{position:relative;flex:0 0 auto;width:var(--pw,248px);margin-inline-start:calc(var(--pw,248px) * -0.5);transform-origin:50% -34px;
   animation:sway 7.5s ease-in-out infinite alternate;animation-delay:var(--d,0s);
   transition:opacity .4s ease,filter .45s ease,transform .42s cubic-bezier(.2,.8,.2,1);cursor:pointer}
 .piece:first-child{margin-inline-start:0}
@@ -367,10 +374,10 @@ ul,ol{list-style:none}
   .track{justify-content:flex-start;gap:14px;overflow-x:auto;overflow-y:visible;
     scroll-snap-type:x mandatory;padding:0 20vw 14px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   .track::-webkit-scrollbar{display:none}
-  .piece{width:60vw;max-width:300px;margin-inline-start:calc(60vw * -0.38);transform-origin:50% -20px;scroll-snap-align:start}
+  .piece{width:60vw;max-width:300px;margin-inline-start:calc(60vw * -0.5);transform-origin:50% -20px;scroll-snap-align:start}
   .piece:first-child{margin-inline-start:0}
   .piece.is-up{transform:rotate(0deg) translateY(-6px) scale(1.06)}
-  .tag{position:absolute;z-index:4;top:calc(12% + 4px);inset-inline:5px;width:auto;max-width:calc(100vw - 20px);box-sizing:border-box;opacity:0;transform:translateY(-6px);
+  .tag{position:absolute;z-index:4;top:calc(12% + 4px);inset-inline:18px;width:auto;max-width:calc(100vw - 20px);box-sizing:border-box;opacity:0;transform:translateY(-6px);
     display:flex;flex-direction:column;align-items:stretch;gap:1px;
     background:rgba(8,8,8,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
     border:1px solid var(--line-soft);border-radius:10px;padding:7px 10px 8px;
