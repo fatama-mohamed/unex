@@ -302,7 +302,8 @@
   }
   track.addEventListener('pointermove', function(e){
     if (e.pointerType === 'touch') return;
-    lift(nearest(e.clientX));
+    var t = e.target, p = t && t.closest ? t.closest('.piece') : null;
+    lift(p || nearest(e.clientX));
   });
   track.addEventListener('pointerleave', function(){ lift(null); });
   pieces.forEach(function(p){
@@ -313,6 +314,9 @@
         return;
       }
       lift(p);
+      if (window.matchMedia('(max-width:820px)').matches && p.scrollIntoView) {
+        p.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
     });
   });
 })();
