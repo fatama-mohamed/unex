@@ -325,7 +325,7 @@
   var css = document.querySelector('link[href*="site.css"]');
   if (css && css.getAttribute('href').indexOf('v=9') < 0) css.setAttribute('href', 'site.css?v=9');
   var head = document.querySelector('.railhead');
-  if (head && !document.querySelector('.demo-line')) {
+  if (head && !document.querySelector('.demo-line') && !document.querySelector('.rail-note')) {
     var p = document.createElement('p');
     p.className = 'demo-line';
     p.innerHTML = '<span class="demo-pill">أسعار توضيحية</span><span class="demo-txt">الأسعار والمواصفات على الصفحة دي للعرض بس — مش أسعار المتجر.</span>';
