@@ -422,5 +422,5 @@ ul,ol{list-style:none}
   .track{padding:0 30vw;align-items:flex-start}
   .piece{width:58vw;margin-inline-start:calc(58vw * -0.13)}
   .piece:first-child{margin-inline-start:0}
-  .rail-note{font-size:11.5px;color:#9c9c9c;letter-spacing:.01em;margin:14px 0 calc(9vh + env(safe-area-inset-bottom,0px))}
+  .rail-note{font-size:11.5px;color:#9c9c9c;letter-spacing:.01em;margin:14px 0 auto}
 }
