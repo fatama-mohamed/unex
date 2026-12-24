@@ -12,7 +12,12 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" as="image" href="hero.webp">
-<link rel="stylesheet" href="site.css?v=15">
+<link rel="preload" as="image" href="cut1_c.webp">
+<link rel="preload" as="image" href="cut2_c.webp">
+<link rel="preload" as="image" href="cut3_c.webp">
+<link rel="preload" as="image" href="cut4_c.webp">
+<link rel="preload" as="image" href="cut5_c.webp">
+<link rel="stylesheet" href="site.css?v=16">
 </head>
 <body>
 
@@ -37,141 +42,54 @@
       </div>
     </div>
     <div class="railwrap">
-      <div class="rod"></div>
+      <svg class="rod" viewBox="0 0 1200 28" preserveAspectRatio="none" width="1200" height="28" aria-hidden="true" focusable="false">
+        <defs><linearGradient id="rodg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#efefef"/><stop offset=".26" stop-color="#c9c9c9"/><stop offset=".55" stop-color="#6f6f6f"/><stop offset=".74" stop-color="#242424"/><stop offset="1" stop-color="#8b8b8b"/>
+        </linearGradient></defs>
+        <path d="M8 9 Q600 17 1192 9" stroke="url(#rodg)" stroke-width="3.2" fill="none"/>
+        <path d="M8 7.2 Q600 15.2 1192 7.2" stroke="rgba(255,255,255,.5)" stroke-width=".9" fill="none"/>
+        <rect x="3" y="1" width="6" height="24" rx="2" fill="#2a2a2a"/>
+        <rect x="1191" y="1" width="6" height="24" rx="2" fill="#2a2a2a"/>
+      </svg>
       <ul class="track" id="rail">
-      <li class="piece" style="--rot:-4.2deg;--d:0s" data-id="1">
-        <svg class="hanger" viewBox="0 0 260 150" width="260" height="150" fill="none" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#c8a476"/><stop offset=".38" stop-color="#ab8459"/><stop offset=".72" stop-color="#8b6742"/><stop offset="1" stop-color="#5f4429"/>
-            </linearGradient>
-            <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stop-color="#8f9094"/><stop offset=".35" stop-color="#f4f5f7"/><stop offset=".62" stop-color="#c9cbd0"/><stop offset="1" stop-color="#77797e"/>
-            </linearGradient>
-            <radialGradient id="hshadow" cx=".5" cy=".5" r=".5">
-              <stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/>
-            </radialGradient>
-          </defs>
-          
-          
-          <path d="M130 74 C120 74 112 68 108 60" stroke="url(#wood)" stroke-width="9" stroke-linecap="round" opacity="0"/>
-          <path d="M129 70 L20 102 C16.5 103.4 14.2 105.8 13.2 109.2 L10.6 117.4 C9.8 120 11.6 122.4 14.3 122.4 L18 122.4 C20.4 122.4 22.5 120.9 23.4 118.7 L25.4 113.6 L129 84 L232.6 113.6 L234.6 118.7 C235.5 120.9 237.6 122.4 240 122.4 L243.7 122.4 C246.4 122.4 248.2 120 247.4 117.4 L244.8 109.2 C243.8 105.8 241.5 103.4 238 102 Z" fill="url(#wood)"/>
-          <path d="M129 70 L20 103 C16 104.4 13.4 107 12.2 111" stroke="#efd7b6" stroke-width="2.2" stroke-linecap="round" opacity=".55"/>
-          <path d="M129 70 L238 103 C242 104.4 244.6 107 245.8 111" stroke="#efd7b6" stroke-width="2.2" stroke-linecap="round" opacity=".55"/>
-          <path d="M120 66 h20 c3 0 5 2.4 5 5.4 v3.2 c0 3-2 5.4-5 5.4 h-20 c-3 0-5-2.4-5-5.4 v-3.2 c0-3 2-5.4 5-5.4 z" fill="url(#wood)"/>
-          <path d="M130 68 V26" stroke="url(#chrome)" stroke-width="5" stroke-linecap="round"/>
-          <path d="M130 27 C130 11 117 5 108 12 C99.5 18.5 99.5 30 107 36.5" stroke="url(#chrome)" stroke-width="5" stroke-linecap="round"/>
-          <path d="M129.6 60 C122 60 116 56 112 50" stroke="#000" stroke-opacity=".18" stroke-width="2.4" stroke-linecap="round"/>
+      <li class="piece" style="--rot:-2.6deg;--d:0s;--sc:.98;--gap:.15;--hy:0px;--k:1.0" data-id="1">
+        <svg class="hook" viewBox="0 0 30 92" width="30" height="92" fill="none" aria-hidden="true" focusable="false">
+          <path d="M14 92 V30 C14 16 22 9 27 17 C31 24 26 31 19 29" stroke="#e2e2e2" stroke-width="1.6" stroke-linecap="round" opacity=".92"/>
+          <path d="M14 92 V34" stroke="rgba(0,0,0,.35)" stroke-width="1.6" stroke-linecap="round"/>
         </svg>
-        <div class="cloth cut"><img src="cut1.webp" alt="" width="533" height="550" loading="eager" decoding="async"></div>
+        <div class="cloth cut"><img src="cut1_c.webp" alt="" width="533" height="550" loading="eager" decoding="async"></div>
         <div class="tag"><b>جاكيت جلد «ليل»</b><s>جلد طبيعي · بطانة قطن</s><i>٤,٣٥٠ ج.م</i><u>افتح القطعة</u></div>
       </li>
-      <li class="piece" style="--rot:3.1deg;--d:-.9s" data-id="2">
-        <svg class="hanger" viewBox="0 0 260 150" width="260" height="150" fill="none" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#c8a476"/><stop offset=".38" stop-color="#ab8459"/><stop offset=".72" stop-color="#8b6742"/><stop offset="1" stop-color="#5f4429"/>
-            </linearGradient>
-            <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stop-color="#8f9094"/><stop offset=".35" stop-color="#f4f5f7"/><stop offset=".62" stop-color="#c9cbd0"/><stop offset="1" stop-color="#77797e"/>
-            </linearGradient>
-            <radialGradient id="hshadow" cx=".5" cy=".5" r=".5">
-              <stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/>
-            </radialGradient>
-          </defs>
-          
-          
-          <path d="M130 74 C120 74 112 68 108 60" stroke="url(#wood)" stroke-width="9" stroke-linecap="round" opacity="0"/>
-          <path d="M129 70 L20 102 C16.5 103.4 14.2 105.8 13.2 109.2 L10.6 117.4 C9.8 120 11.6 122.4 14.3 122.4 L18 122.4 C20.4 122.4 22.5 120.9 23.4 118.7 L25.4 113.6 L129 84 L232.6 113.6 L234.6 118.7 C235.5 120.9 237.6 122.4 240 122.4 L243.7 122.4 C246.4 122.4 248.2 120 247.4 117.4 L244.8 109.2 C243.8 105.8 241.5 103.4 238 102 Z" fill="url(#wood)"/>
-          <path d="M129 70 L20 103 C16 104.4 13.4 107 12.2 111" stroke="#efd7b6" stroke-width="2.2" stroke-linecap="round" opacity=".55"/>
-          <path d="M129 70 L238 103 C242 104.4 244.6 107 245.8 111" stroke="#efd7b6" stroke-width="2.2" stroke-linecap="round" opacity=".55"/>
-          <path d="M120 66 h20 c3 0 5 2.4 5 5.4 v3.2 c0 3-2 5.4-5 5.4 h-20 c-3 0-5-2.4-5-5.4 v-3.2 c0-3 2-5.4 5-5.4 z" fill="url(#wood)"/>
-          <path d="M130 68 V26" stroke="url(#chrome)" stroke-width="5" stroke-linecap="round"/>
-          <path d="M130 27 C130 11 117 5 108 12 C99.5 18.5 99.5 30 107 36.5" stroke="url(#chrome)" stroke-width="5" stroke-linecap="round"/>
-          <path d="M129.6 60 C122 60 116 56 112 50" stroke="#000" stroke-opacity=".18" stroke-width="2.4" stroke-linecap="round"/>
+      <li class="piece" style="--rot:3.4deg;--d:-.9s;--sc:1.04;--gap:.11;--hy:6px;--k:0.8612" data-id="2">
+        <svg class="hook" viewBox="0 0 30 92" width="30" height="92" fill="none" aria-hidden="true" focusable="false">
+          <path d="M14 92 V30 C14 16 22 9 27 17 C31 24 26 31 19 29" stroke="#e2e2e2" stroke-width="1.6" stroke-linecap="round" opacity=".92"/>
+          <path d="M14 92 V34" stroke="rgba(0,0,0,.35)" stroke-width="1.6" stroke-linecap="round"/>
         </svg>
-        <div class="cloth cut"><img src="cut2.webp" alt="" width="533" height="550" loading="eager" decoding="async"></div>
+        <div class="cloth cut"><img src="cut2_c.webp" alt="" width="459" height="550" loading="eager" decoding="async"></div>
         <div class="tag"><b>جاكيت جلد «بني»</b><s>جلد طبيعي · تفصيل مزدوج</s><i>٣,٩٥٠ ج.م</i><u>افتح القطعة</u></div>
       </li>
-      <li class="piece" style="--rot:4.4deg;--d:-2.4s" data-id="4">
-        <svg class="hanger" viewBox="0 0 260 150" width="260" height="150" fill="none" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#c8a476"/><stop offset=".38" stop-color="#ab8459"/><stop offset=".72" stop-color="#8b6742"/><stop offset="1" stop-color="#5f4429"/>
-            </linearGradient>
-            <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stop-color="#8f9094"/><stop offset=".35" stop-color="#f4f5f7"/><stop offset=".62" stop-color="#c9cbd0"/><stop offset="1" stop-color="#77797e"/>
-            </linearGradient>
-            <radialGradient id="hshadow" cx=".5" cy=".5" r=".5">
-              <stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/>
-            </radialGradient>
-          </defs>
-          
-          
-          <path d="M130 74 C120 74 112 68 108 60" stroke="url(#wood)" stroke-width="9" stroke-linecap="round" opacity="0"/>
-          <path d="M129 70 L20 102 C16.5 103.4 14.2 105.8 13.2 109.2 L10.6 117.4 C9.8 120 11.6 122.4 14.3 122.4 L18 122.4 C20.4 122.4 22.5 120.9 23.4 118.7 L25.4 113.6 L129 84 L232.6 113.6 L234.6 118.7 C235.5 120.9 237.6 122.4 240 122.4 L243.7 122.4 C246.4 122.4 248.2 120 247.4 117.4 L244.8 109.2 C243.8 105.8 241.5 103.4 238 102 Z" fill="url(#wood)"/>
-          <path d="M129 70 L20 103 C16 104.4 13.4 107 12.2 111" stroke="#efd7b6" stroke-width="2.2" stroke-linecap="round" opacity=".55"/>
-          <path d="M129 70 L238 103 C242 104.4 244.6 107 245.8 111" stroke="#efd7b6" stroke-width="2.2" stroke-linecap="round" opacity=".55"/>
-          <path d="M120 66 h20 c3 0 5 2.4 5 5.4 v3.2 c0 3-2 5.4-5 5.4 h-20 c-3 0-5-2.4-5-5.4 v-3.2 c0-3 2-5.4 5-5.4 z" fill="url(#wood)"/>
-          <path d="M130 68 V26" stroke="url(#chrome)" stroke-width="5" stroke-linecap="round"/>
-          <path d="M130 27 C130 11 117 5 108 12 C99.5 18.5 99.5 30 107 36.5" stroke="url(#chrome)" stroke-width="5" stroke-linecap="round"/>
-          <path d="M129.6 60 C122 60 116 56 112 50" stroke="#000" stroke-opacity=".18" stroke-width="2.4" stroke-linecap="round"/>
+      <li class="piece" style="--rot:-1.4deg;--d:-2.4s;--sc:.96;--gap:.17;--hy:3px;--k:0.9212" data-id="4">
+        <svg class="hook" viewBox="0 0 30 92" width="30" height="92" fill="none" aria-hidden="true" focusable="false">
+          <path d="M14 92 V30 C14 16 22 9 27 17 C31 24 26 31 19 29" stroke="#e2e2e2" stroke-width="1.6" stroke-linecap="round" opacity=".92"/>
+          <path d="M14 92 V34" stroke="rgba(0,0,0,.35)" stroke-width="1.6" stroke-linecap="round"/>
         </svg>
-        <div class="cloth cut"><img src="cut3.webp" alt="" width="533" height="550" loading="eager" decoding="async"></div>
+        <div class="cloth cut"><img src="cut3_c.webp" alt="" width="491" height="550" loading="eager" decoding="async"></div>
         <div class="tag"><b>بومبر «سيدج»</b><s>قطن مبطّن · قَصّة واسعة</s><i>٢,٤٥٠ ج.م</i><u>افتح القطعة</u></div>
       </li>
-      <li class="piece" style="--rot:-3.4deg;--d:-3.1s" data-id="5">
-        <svg class="hanger" viewBox="0 0 260 150" width="260" height="150" fill="none" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#c8a476"/><stop offset=".38" stop-color="#ab8459"/><stop offset=".72" stop-color="#8b6742"/><stop offset="1" stop-color="#5f4429"/>
-            </linearGradient>
-            <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stop-color="#8f9094"/><stop offset=".35" stop-color="#f4f5f7"/><stop offset=".62" stop-color="#c9cbd0"/><stop offset="1" stop-color="#77797e"/>
-            </linearGradient>
-            <radialGradient id="hshadow" cx=".5" cy=".5" r=".5">
-              <stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/>
-            </radialGradient>
-          </defs>
-          
-          
-          <path d="M130 74 C120 74 112 68 108 60" stroke="url(#wood)" stroke-width="9" stroke-linecap="round" opacity="0"/>
-          <path d="M129 70 L20 102 C16.5 103.4 14.2 105.8 13.2 109.2 L10.6 117.4 C9.8 120 11.6 122.4 14.3 122.4 L18 122.4 C20.4 122.4 22.5 120.9 23.4 118.7 L25.4 113.6 L129 84 L232.6 113.6 L234.6 118.7 C235.5 120.9 237.6 122.4 240 122.4 L243.7 122.4 C246.4 122.4 248.2 120 247.4 117.4 L244.8 109.2 C243.8 105.8 241.5 103.4 238 102 Z" fill="url(#wood)"/>
-          <path d="M129 70 L20 103 C16 104.4 13.4 107 12.2 111" stroke="#efd7b6" stroke-width="2.2" stroke-linecap="round" opacity=".55"/>
-          <path d="M129 70 L238 103 C242 104.4 244.6 107 245.8 111" stroke="#efd7b6" stroke-width="2.2" stroke-linecap="round" opacity=".55"/>
-          <path d="M120 66 h20 c3 0 5 2.4 5 5.4 v3.2 c0 3-2 5.4-5 5.4 h-20 c-3 0-5-2.4-5-5.4 v-3.2 c0-3 2-5.4 5-5.4 z" fill="url(#wood)"/>
-          <path d="M130 68 V26" stroke="url(#chrome)" stroke-width="5" stroke-linecap="round"/>
-          <path d="M130 27 C130 11 117 5 108 12 C99.5 18.5 99.5 30 107 36.5" stroke="url(#chrome)" stroke-width="5" stroke-linecap="round"/>
-          <path d="M129.6 60 C122 60 116 56 112 50" stroke="#000" stroke-opacity=".18" stroke-width="2.4" stroke-linecap="round"/>
+      <li class="piece" style="--rot:2.2deg;--d:-3.1s;--sc:1.05;--gap:.12;--hy:8px;--k:0.6417" data-id="5">
+        <svg class="hook" viewBox="0 0 30 92" width="30" height="92" fill="none" aria-hidden="true" focusable="false">
+          <path d="M14 92 V30 C14 16 22 9 27 17 C31 24 26 31 19 29" stroke="#e2e2e2" stroke-width="1.6" stroke-linecap="round" opacity=".92"/>
+          <path d="M14 92 V34" stroke="rgba(0,0,0,.35)" stroke-width="1.6" stroke-linecap="round"/>
         </svg>
-        <div class="cloth cut"><img src="cut4.webp" alt="" width="533" height="550" loading="eager" decoding="async"></div>
+        <div class="cloth cut"><img src="cut4_c.webp" alt="" width="342" height="550" loading="eager" decoding="async"></div>
         <div class="tag"><b>بومبر «رمل»</b><s>قطن مبطّن · سحّاب معدني</s><i>٢,٥٥٠ ج.م</i><u>افتح القطعة</u></div>
       </li>
-      <li class="piece" style="--rot:2.4deg;--d:-3.8s" data-id="6">
-        <svg class="hanger" viewBox="0 0 260 150" width="260" height="150" fill="none" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#c8a476"/><stop offset=".38" stop-color="#ab8459"/><stop offset=".72" stop-color="#8b6742"/><stop offset="1" stop-color="#5f4429"/>
-            </linearGradient>
-            <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stop-color="#8f9094"/><stop offset=".35" stop-color="#f4f5f7"/><stop offset=".62" stop-color="#c9cbd0"/><stop offset="1" stop-color="#77797e"/>
-            </linearGradient>
-            <radialGradient id="hshadow" cx=".5" cy=".5" r=".5">
-              <stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/>
-            </radialGradient>
-          </defs>
-          
-          
-          <path d="M130 74 C120 74 112 68 108 60" stroke="url(#wood)" stroke-width="9" stroke-linecap="round" opacity="0"/>
-          <path d="M129 70 L20 102 C16.5 103.4 14.2 105.8 13.2 109.2 L10.6 117.4 C9.8 120 11.6 122.4 14.3 122.4 L18 122.4 C20.4 122.4 22.5 120.9 23.4 118.7 L25.4 113.6 L129 84 L232.6 113.6 L234.6 118.7 C235.5 120.9 237.6 122.4 240 122.4 L243.7 122.4 C246.4 122.4 248.2 120 247.4 117.4 L244.8 109.2 C243.8 105.8 241.5 103.4 238 102 Z" fill="url(#wood)"/>
-          <path d="M129 70 L20 103 C16 104.4 13.4 107 12.2 111" stroke="#efd7b6" stroke-width="2.2" stroke-linecap="round" opacity=".55"/>
-          <path d="M129 70 L238 103 C242 104.4 244.6 107 245.8 111" stroke="#efd7b6" stroke-width="2.2" stroke-linecap="round" opacity=".55"/>
-          <path d="M120 66 h20 c3 0 5 2.4 5 5.4 v3.2 c0 3-2 5.4-5 5.4 h-20 c-3 0-5-2.4-5-5.4 v-3.2 c0-3 2-5.4 5-5.4 z" fill="url(#wood)"/>
-          <path d="M130 68 V26" stroke="url(#chrome)" stroke-width="5" stroke-linecap="round"/>
-          <path d="M130 27 C130 11 117 5 108 12 C99.5 18.5 99.5 30 107 36.5" stroke="url(#chrome)" stroke-width="5" stroke-linecap="round"/>
-          <path d="M129.6 60 C122 60 116 56 112 50" stroke="#000" stroke-opacity=".18" stroke-width="2.4" stroke-linecap="round"/>
+      <li class="piece" style="--rot:-3.4deg;--d:-3.8s;--sc:.99;--gap:.16;--hy:5px;--k:1.0" data-id="6">
+        <svg class="hook" viewBox="0 0 30 92" width="30" height="92" fill="none" aria-hidden="true" focusable="false">
+          <path d="M14 92 V30 C14 16 22 9 27 17 C31 24 26 31 19 29" stroke="#e2e2e2" stroke-width="1.6" stroke-linecap="round" opacity=".92"/>
+          <path d="M14 92 V34" stroke="rgba(0,0,0,.35)" stroke-width="1.6" stroke-linecap="round"/>
         </svg>
-        <div class="cloth cut"><img src="cut5.webp" alt="" width="533" height="550" loading="eager" decoding="async"></div>
+        <div class="cloth cut"><img src="cut5_c.webp" alt="" width="533" height="550" loading="eager" decoding="async"></div>
         <div class="tag"><b>بومبر «أسود»</b><s>قطن تقيل · تفصيل مزدوج</s><i>٢,٧٥٠ ج.م</i><u>افتح القطعة</u></div>
       </li>
       </ul>
