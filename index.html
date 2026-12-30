@@ -534,7 +534,7 @@ img{display:block}
 </aside>
 <div class="toast" id="toast"></div>
 
-<div class="tiles" id="tiles" aria-hidden="true"></div>
+
 
 <script>
 (()=>{
@@ -754,23 +754,14 @@ new IntersectionObserver(es=>{es.forEach(en=>{en.isIntersecting?(!busy&&sched())
 layout();fillRail();setPill(0);titleEl.firstElementChild.textContent=P[0].t;priceEl.firstElementChild.textContent=P[0].pr;fitTitle();addEventListener('resize',layout);
 document.fonts&&document.fonts.ready.then(layout);
 
-// load: tile reveal (~0.6s, random order, frame-stepped)
-const tiles=$('tiles');
-if(reduce){tiles.remove();return}
-const C=isPhone()?5:10,R=isPhone()?9:6;
-tiles.style.gridTemplate=`repeat(${R},1fr)/repeat(${C},1fr)`;
-const cells=[];for(let i=0;i<C*R;i++){const t=document.createElement('i');tiles.appendChild(t);cells.push(t)}
-for(let i=cells.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[cells[i],cells[j]]=[cells[j],cells[i]]}
+// no load cover: the hero is visible from the first paint, so there is nothing to reveal
+const tiles=$('tiles'); if(tiles)tiles.remove();
+if(reduce)return;
 let started=false;
-const start=()=>{if(started)return;started=true;const t0=performance.now(),D=600;
-  (function step(now){const n=Math.min(cells.length,Math.floor((now-t0)/D*cells.length)+1);
-    for(let i=0;i<n;i++)cells[i].classList.add('gone');
-    if(n<cells.length)requestAnimationFrame(step);else tiles.remove()})(t0);
-  setTimeout(()=>tiles.remove(),D+400);
-  setTimeout(()=>{auto=true;sched()},D)};
+const start=()=>{if(started)return;started=true;setTimeout(()=>{auto=true;sched()},600)};
 Promise.all(wears.map(im=>im.decode().catch(()=>{}))).then(start);
-
 setTimeout(start,1800); // failsafe
+
 
 /* ---- hero3: camera life + furniture placed against the photo ---- */
 let __t=0,__mx=0,__my=0;
