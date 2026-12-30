@@ -42,7 +42,7 @@ img{display:block}
 .badge{position:absolute;right:max(calc(-9*var(--u)),-8px);top:max(calc(-8*var(--u)),-7px);min-width:max(calc(15*var(--u)),14px);height:max(calc(15*var(--u)),14px);border-radius:99px;background:var(--ink);color:#fff;font-size:max(calc(9.5*var(--u)),9px);font-weight:500;display:grid;place-items:center;border:1.5px solid var(--nav)}
 
 /* copy */
-.copy{position:absolute;left:calc(42*var(--u));top:calc(50vh - 183*var(--u));z-index:3}
+.copy{position:absolute;left:calc(42*var(--u));top:calc(50vh - 154*var(--u));z-index:3}
 .eyebrow{font-size:calc(11.4*var(--u));font-weight:500;letter-spacing:.22em;color:var(--muted);text-transform:uppercase;line-height:1}
 .mask{overflow:hidden;position:relative}
 .mask>span{display:block;will-change:transform}
@@ -82,7 +82,7 @@ img{display:block}
 .tiles i.gone{visibility:hidden}
 
 /* phone */
-@media (max-width:819px){
+@media (max-width:819px){ .plates{z-index:3}.rail{z-index:2}.pk{opacity:.45}
   :root{--u:calc(100vw / 390)}
   .nav{height:52px;padding:0 16px}
   .nav .col{font-size:14px;gap:6px}
