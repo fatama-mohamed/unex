@@ -313,8 +313,8 @@ img{display:block}
 
   <section class="copy">
     <div class="eyebrow">New season</div>
-    <h1 class="title mask" id="title"><span>جاكيت جلد «بني»</span></h1>
-    <div class="price mask" id="price"><span>3,950 ج.م</span></div>
+    <h1 class="title mask" id="title"><span>جاكيت «زيتي»</span></h1>
+    <div class="price mask" id="price"><span>1,250 ج.م</span></div>
     <a class="shop" href="#">اتسوق <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
   </section>
 
@@ -539,8 +539,11 @@ const CDN='https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P
 const BASE=CDN+'hf_20261115_071307_1d0f42d5-b05f-4e21-bf76-f52fb4b12bb5.png';
 const SHEET=CDN+'hf_20261115_071304_55f839b8-7976-43af-8b07-b439c6be0936.png';
 const P=[
-  {t:'جاكيت جلد «بني»',nm:'جاكيت جلد «بني»',pr:'3,950 ج.م',price:3950,sub:'جلد طبيعي · تفصيل مزدوج',col:'بني',img:'hero-brown-leather-fig',th:'thumb-brown-leather',sw:'#4a2f22',box:[640,120,420,470]},
-  {t:'جاكيت جلد «زيتي»',nm:'جاكيت جلد «زيتي»',pr:'4,200 ج.م',price:4200,sub:'جلد طبيعي · بطانة قطن',col:'زيتي',img:'hero-green-leather-fig',th:'thumb-green-leather',sw:'#3f4a37',box:[640,120,420,470]}
+  {t:'جاكيت «زيتي»',nm:'جاكيت «زيتي»',pr:'1,250 ج.م',price:1250,sub:'قماش · بطانة قطن',col:'زيتي',img:'hero-olive-fig',th:'g-olive',sw:'#8b8f6a',box:[640,120,420,470]},
+  {t:'جاكيت «أسود»',nm:'جاكيت «أسود»',pr:'1,250 ج.م',price:1250,sub:'قماش · بطانة قطن',col:'أسود',img:'hero-olive-fig',th:'g-black',sw:'#20232a',box:[640,120,420,470]},
+  {t:'جاكيت «بيج»',nm:'جاكيت «بيج»',pr:'1,250 ج.م',price:1250,sub:'قماش · بطانة قطن',col:'بيج',img:'hero-olive-fig',th:'g-beige',sw:'#d8bfa3',box:[640,120,420,470]},
+  {t:'جاكيت جلد «بني»',nm:'جاكيت جلد «بني»',pr:'3,950 ج.م',price:3950,sub:'جلد طبيعي · تفصيل مزدوج',col:'بني',img:'hero-olive-fig',th:'g-brown-leather',sw:'#4a2f22',box:[640,120,420,470]},
+  {t:'جاكيت جلد «أسود»',nm:'جاكيت جلد «أسود»',pr:'4,200 ج.م',price:4200,sub:'جلد طبيعي · بطانة قطن',col:'أسود',img:'hero-olive-fig',th:'g-black-leather',sw:'#17181a',box:[640,120,420,470]}
 ];
 const N=P.length, PW=2048, PH=1360;
 // garment region on the plates (plate px): centre + width, used as the landing target
@@ -583,13 +586,13 @@ function layout(){
     const navH=Math.max(44*u,40);
     oy=Math.min(0,Math.max(oy,navH+10*u-PANEL.y*ps));
     s=.40*u;
-    const gap=26*u,m=Math.max(96*u,80);
+    const gap=18*u,m=Math.max(72*u,60);
     const modelRight=ox+(TORSO.cx+TORSO.w/2)*ps;
     const space=vw-m-Math.max(24*u,18)-modelRight-gap;
     const avail=Math.max(vw-m-modelRight-gap,120);
-    const w0=Math.max(168*u,Math.min(215*u,avail)); s=Math.min(.55*u,w0/P[0].box[2]);
+    const colH=Math.min(vh-250*u,660*u); s=Math.min(.40*u,avail/P[0].box[2],(colH-(N-1)*gap)/(N*P[0].box[3])); const w0=P[0].box[2]*s;
     const x1=vw-m-w0; pos=[x1]; L.vert=1; L.gap=gap;
-    cy=oy+(PANEL.y+PANEL.h/2)*ps-(N*P[0].box[3]*s+(N-1)*gap)/2;
+    cy=oy+(PANEL.y+PANEL.h/2)*ps-(N*P[0].box[3]*s+(N-1)*gap)/2-40*u;
     const headTop=navH+46*u;
     wears.forEach(w=>{w.style.left=(TORSO.cx-600)+'px';w.style.width='1200px';w.style.top=((headTop-oy)/ps)+'px';w.style.height=((vh-headTop-56*u)/ps)+'px'});
     L.dots=[vw-393*u, vh/2+190*u];
@@ -601,10 +604,11 @@ function layout(){
     ps=Math.min(avail/PANEL.h, vw*0.94/PANEL.w);
     ox=vw/2-(PANEL.x+PANEL.w/2)*ps;
     oy=top-PANEL.y*ps;
-    const w0=Math.max(70*u,Math.min(86*u,vw*.22)); s=w0/P[0].box[2];
-    const gap=10*u,m=8*u,x1=vw-m-w0;
+    const gap=8*u,m=7*u;
+    const colH=avail*.54; s=Math.min(vw*.21/P[0].box[2],(colH-(N-1)*gap)/(N*P[0].box[3]));
+    const w0=P[0].box[2]*s, x1=vw-m-w0;
     pos=[x1]; L.vert=1; L.gap=gap;
-    cy=top+avail*.42;
+    cy=top+avail*.36;
     wears.forEach(w=>{w.style.left=PANEL.x+'px';w.style.width=PANEL.w+'px';w.style.top=PANEL.y+'px';w.style.height=(PANEL.h-100)+'px'});
     L.dots=[vw/2-34*u, top+avail-26];
   }
@@ -716,7 +720,7 @@ document.querySelector('.pill .add').addEventListener('click',()=>{
 });
 // stop the hero autoplay while the visitor is reading the shop below
 new IntersectionObserver(es=>{es.forEach(en=>{en.isIntersecting?(!busy&&sched()):clearTimeout(timer)})},{threshold:.15}).observe(hero);
-layout();fillRail();setPill(0);addEventListener('resize',layout);
+layout();fillRail();setPill(0);titleEl.firstElementChild.textContent=P[0].t;priceEl.firstElementChild.textContent=P[0].pr;fitTitle();addEventListener('resize',layout);
 document.fonts&&document.fonts.ready.then(layout);
 
 // load: tile reveal (~0.6s, random order, frame-stepped)
@@ -732,7 +736,7 @@ const start=()=>{if(started)return;started=true;const t0=performance.now(),D=600
     for(let i=0;i<n;i++)cells[i].classList.add('gone');
     if(n<cells.length)requestAnimationFrame(step);else tiles.remove()})(t0);
   setTimeout(()=>tiles.remove(),D+400);
-  setTimeout(()=>{auto=true;sched()},D)};
+  setTimeout(()=>{sched()},D)};
 Promise.all(wears.map(im=>im.decode().catch(()=>{}))).then(start);
 
 setTimeout(start,1800); // failsafe
