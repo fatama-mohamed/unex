@@ -734,6 +734,11 @@ const start=()=>{if(started)return;started=true;const t0=performance.now(),D=600
   setTimeout(()=>tiles.remove(),D+400);
   setTimeout(()=>{auto=true;sched()},D)};
 Promise.all(wears.map(im=>im.decode().catch(()=>{}))).then(start);
+// hard guarantee: the active photo becomes visible even if a reveal animation never runs.
+// Local only - it never waits on a remote asset.
+(function(){const fb=()=>{clearTimeout(window.__fbt);window.__fbt=setTimeout(()=>{const w=document.querySelector('.wear.on');if(w)w.style.opacity='1'},1100)};
+  try{new MutationObserver(fb).observe(plates,{attributes:true,attributeFilter:['class'],subtree:true})}catch(e){}
+  fb();setTimeout(fb,900)})();
 setTimeout(start,1800); // failsafe
 
 /* ---- hero3: camera life + furniture placed against the photo ---- */
