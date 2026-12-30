@@ -283,7 +283,7 @@ img{display:block}
 
 
 /* hero: her own shoot, four pieces from the collection, cross-dissolved */
-.plates .wear{position:absolute;right:auto;bottom:auto;left:640px;top:120px;width:800px;height:1240px;object-fit:contain;object-position:50% 100%;transform-origin:50% 50%}
+.plates .wear{position:absolute;right:auto;bottom:auto;left:640px;top:120px;width:800px;height:1240px;object-fit:contain;object-position:50% 0;transform-origin:50% 50%}
 .plates.soft .wear{-webkit-mask-image:linear-gradient(to bottom,#000 97%,rgba(0,0,0,0) 100%);mask-image:linear-gradient(to bottom,#000 97%,rgba(0,0,0,0) 100%)}
 .pk{background:transparent}
 .title,.price{font-family:var(--ard);font-weight:600;letter-spacing:0;line-height:1.34}
@@ -598,7 +598,8 @@ function layout(){
     const x1=vw-m-w0; pos=[x1]; L.vert=1; L.gap=gap;
     cy=oy+(PANEL.y+PANEL.h/2)*ps-(N*P[0].box[3]*s+(N-1)*gap)/2-40*u;
     const headTop=navH+10*u;
-    wears.forEach(w=>{w.style.left=(TORSO.cx-600)+'px';w.style.width='1200px';w.style.top=((headTop-oy)/ps)+'px';w.style.height=((vh-headTop-44*u)/ps)+'px';const cut='linear-gradient(to bottom,#000 calc(100% - '+(68*u/ps)+'px),transparent calc(100% - '+(68*u/ps)+'px))';w.style.webkitMaskImage=cut;w.style.maskImage=cut});
+    const figH=Math.min(vw*0.27*2.92,vh*1.30), cutCss=(vh-112*u)-headTop;
+    wears.forEach(w=>{w.style.left=(TORSO.cx-600)+'px';w.style.width='1200px';w.style.top=((headTop-oy)/ps)+'px';w.style.height=(figH/ps)+'px';const cut='linear-gradient(to bottom,#000 '+(cutCss/ps)+'px,transparent '+(cutCss/ps)+'px)';w.style.webkitMaskImage=cut;w.style.maskImage=cut});
     L.dots=[vw-393*u, vh/2+190*u];
   }else{
     u=vw/390;
@@ -613,7 +614,8 @@ function layout(){
     const w0=P[0].box[2]*s, x1=vw-m-w0;
     pos=[x1]; L.vert=1; L.gap=gap;
     cy=top+avail*.36;
-    wears.forEach(w=>{w.style.left=PANEL.x+'px';w.style.width=PANEL.w+'px';w.style.top=PANEL.y+'px';w.style.height=(PANEL.h-100)+'px'});
+    const figTop=Math.max(top,vh*0.36), figW=vw*0.73, figH=figW*2.92, cutCss=(vh-53)-figTop;
+    wears.forEach(w=>{w.style.left=PANEL.x+'px';w.style.width=PANEL.w+'px';w.style.top=((figTop-oy)/ps)+'px';w.style.height=(figH/ps)+'px';const cut='linear-gradient(to bottom,#000 '+(cutCss/ps)+'px,transparent '+(cutCss/ps)+'px)';w.style.webkitMaskImage=cut;w.style.maskImage=cut});
     L.dots=[vw/2-34*u, top+avail-26];
   }
   plates.classList.toggle('soft',ph);
