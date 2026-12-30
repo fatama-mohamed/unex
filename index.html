@@ -598,7 +598,7 @@ function layout(){
     const x1=vw-m-w0; pos=[x1]; L.vert=1; L.gap=gap;
     cy=oy+(PANEL.y+PANEL.h/2)*ps-(N*P[0].box[3]*s+(N-1)*gap)/2-40*u;
     const headTop=navH+10*u;
-    wears.forEach(w=>{w.style.left=(TORSO.cx-600)+'px';w.style.width='1200px';w.style.top=((headTop-oy)/ps)+'px';w.style.height=((vh-headTop-44*u)/ps)+'px'});
+    wears.forEach(w=>{w.style.left=(TORSO.cx-600)+'px';w.style.width='1200px';w.style.top=((headTop-oy)/ps)+'px';w.style.height=((vh-headTop-44*u)/ps)+'px';const cut='linear-gradient(to bottom,#000 calc(100% - '+(68*u/ps)+'px),transparent calc(100% - '+(68*u/ps)+'px))';w.style.webkitMaskImage=cut;w.style.maskImage=cut});
     L.dots=[vw-393*u, vh/2+190*u];
   }else{
     u=vw/390;
