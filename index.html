@@ -274,6 +274,13 @@ img{display:block}
   .card-media img,.cat img{transition:none}
 }
 
+
+/* hero: her own shoot, four pieces from the collection, cross-dissolved */
+.plates .wear{position:absolute;right:auto;bottom:auto;left:640px;top:120px;width:800px;height:1000px;object-fit:cover;object-position:50% 14%;transform-origin:50% 50%}
+.pk{border-radius:6px;box-shadow:0 10px 26px rgba(24,34,45,.16);overflow:hidden}
+.title,.price{font-family:var(--ard);font-weight:600;letter-spacing:0;line-height:1.34}
+.pill .nm,.pill .sub{font-family:var(--ar);letter-spacing:0;text-transform:none}
+.pill .nm{font-weight:600}
 </style>
 </head>
 <body>
@@ -291,8 +298,8 @@ img{display:block}
 
   <section class="copy">
     <div class="eyebrow">New season</div>
-    <h1 class="title mask" id="title"><span>UNEX Puffer</span></h1>
-    <div class="price mask" id="price"><span>1250 EGP</span></div>
+    <h1 class="title mask" id="title"><span>جاكيت جلد «ليل»</span></h1>
+    <div class="price mask" id="price"><span>4,350 ج.م</span></div>
     <a class="shop" href="#">Shop Now <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
   </section>
 
@@ -302,8 +309,8 @@ img{display:block}
 
   <div class="pill" id="pill">
     <div class="thumb swapc" id="pThumb"></div>
-    <div class="meta swapc"><div class="nm" id="pName">UNEX Puffer — Silver</div><div class="sub" id="pSub">Quilted nylon</div></div>
-    <div class="pr swapc" id="pPrice">1250 EGP</div>
+    <div class="meta swapc"><div class="nm" id="pName">جاكيت جلد «ليل»</div><div class="sub" id="pSub">جلد طبيعي مدبوغ</div></div>
+    <div class="pr swapc" id="pPrice">4,350 ج.م</div>
     <button class="add" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3.5 5.5h9l-.7 8h-7.6z"/><path d="M6 7V4.6a2 2 0 0 1 4 0V7"/></svg>Add to cart</button>
   </div>
   <div class="drag">Drag to explore <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h11M9 4l4 4-4 4"/></svg></div>
@@ -512,14 +519,16 @@ const CDN='https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P
 const BASE=CDN+'hf_20261115_071307_1d0f42d5-b05f-4e21-bf76-f52fb4b12bb5.png';
 const SHEET=CDN+'hf_20261115_071304_55f839b8-7976-43af-8b07-b439c6be0936.png';
 const P=[
-  {t:'UNEX Puffer',pr:'1250 EGP',nm:'UNEX Puffer — Silver',sub:'Quilted nylon',col:'Silver',sw:'#d3d6d9',wear:'hf_20261115_071402_80cf9c12-dd74-45cf-a639-1f8580543ff3.png',box:[134,79,760,863]},
-  {t:'UNEX Fleece',pr:'1250 EGP',nm:'UNEX Fleece — Olive',sub:'Brushed fleece',col:'Olive',sw:'#5f6b4a',wear:'hf_20261115_071402_63307d14-96fd-4b18-bae5-034018df0692.png',box:[1138,79,790,863]},
-  {t:'UNEX Shell',pr:'1250 EGP',nm:'UNEX Shell — Grey',sub:'Ripstop shell',col:'Light Grey',sw:'#c2c8cd',wear:'hf_20261115_071402_01ef6ea1-a2e6-4d0d-83ce-cbae31202ccc.png',box:[137,1024,748,901]},
-  {t:'UNEX Parka',pr:'1250 EGP',nm:'UNEX Parka — Navy',sub:'Padded nylon',col:'Navy',sw:'#1e2a44',wear:'hf_20261115_071400_47a4d43c-8f7c-4f0a-b860-1dc753202b92.png',box:[1146,1011,776,966]}
+  {t:'جاكيت جلد «ليل»',nm:'جاكيت جلد «ليل»',pr:'4,350 ج.م',price:4350,sub:'جلد طبيعي مدبوغ',col:'أسود',img:'p-black-leather',sw:'#141414',box:[640,120,800,1000]},
+  {t:'بومبر «رمل»',nm:'بومبر «رمل»',pr:'2,550 ج.م',price:2550,sub:'قطن مبطّن',col:'رمل',img:'p-sand-bomber',sw:'#cbbfa4',box:[640,120,800,1000]},
+  {t:'جاكيت جلد «زيتي»',nm:'جاكيت جلد «زيتي»',pr:'4,200 ج.م',price:4200,sub:'جلد طبيعي',col:'زيتي',img:'p-green-leather',sw:'#3f4a34',box:[640,120,800,1000]},
+  {t:'هودي دنيم',nm:'هودي دنيم',pr:'1,850 ج.م',price:1850,sub:'دنيم مغسول',col:'لبني',img:'p-denim-hoodie',sw:'#8fa8c4',box:[640,120,800,1000]}
 ];
 const N=P.length, PW=2048, PH=1360;
 // garment region on the plates (plate px): centre + width, used as the landing target
-const TORSO={cx:1012,cy:640,w:600};
+const TORSO={cx:1040,cy:620,w:800};
+// the hero photo panel, in stage px (the photos are 4:5, same as the panel)
+const PANEL={x:640,y:120,w:800,h:1000};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=id=>document.getElementById(id);
 const hero=$('hero'),plates=$('plates'),rail=$('rail'),dots=$('dots'),titleEl=$('title'),priceEl=$('price');
@@ -529,8 +538,8 @@ const sheetURL=HG(SHEET,isPhone()?1024:2048);
 
 // plates
 const pw=isPhone()?1280:2048;
-const baseImg=new Image();baseImg.src=HG(BASE,pw);baseImg.alt='';plates.appendChild(baseImg);
-const wears=P.map((p,i)=>{const im=new Image();im.src=HG(CDN+p.wear,pw);im.alt='';im.className='wear'+(i===0?' on':'');plates.appendChild(im);return im});
+
+const wears=P.map((p,i)=>{const im=new Image();im.src=p.img+'.webp';im.alt=p.t;im.className='wear'+(i===0?' on':'');plates.appendChild(im);return im});
 P.forEach((_,i)=>{const d=document.createElement('i');if(!i)d.className='on';dots.appendChild(d)});
 
 // the headline is fitted to its own column, and re-fitted whenever the title changes
@@ -540,11 +549,11 @@ function fitTitle(){
   const ps=Math.max(vw/PW,vh/PH),ox=(vw-PW*ps)/2;
   const modelL=ox+(TORSO.cx-TORSO.w/2)*ps;
   const cEl=document.querySelector('.copy');
-  const availW=Math.max(modelL-22*u-cEl.getBoundingClientRect().left,110);
+  const availW=Math.max(modelL-40*u-cEl.getBoundingClientRect().left,110);
   titleEl.style.fontSize='';
   const baseF=parseFloat(getComputedStyle(titleEl).fontSize)||1;
   const sp=titleEl.lastElementChild||titleEl;
-  const natW=Math.max(sp.scrollWidth||1,1);
+  const natW=Math.max(sp.getBoundingClientRect().width||sp.scrollWidth||1,1);
   titleEl.style.fontSize=(natW>availW?Math.max(baseF*availW/natW,baseF*.55):baseF)+'px';
 }
 function layout(){
@@ -553,9 +562,8 @@ function layout(){
   if(!ph){
     u=Math.min(vw/1440,vh/900);
     ps=Math.max(vw/PW,vh/PH); ox=(vw-PW*ps)/2; oy=(vh-PH*ps)/2;
-    // short, wide windows: keep the head clear of the nav (crop from the bottom instead)
     const navH=Math.max(44*u,40);
-    oy=Math.min(0,Math.max(oy,navH+18*u-150*ps));
+    oy=Math.min(0,Math.max(oy,navH+10*u-PANEL.y*ps));
     s=.335*u;
     const gap=16*u,m=Math.max(24*u,20);
     const modelRight=ox+(TORSO.cx+TORSO.w/2)*ps;
@@ -567,15 +575,16 @@ function layout(){
     L.dots=[vw-393*u, vh/2+190*u];
   }else{
     u=vw/390;
-    const top=(document.querySelector('.copy').getBoundingClientRect().bottom)+8;
-    const bottom=vh-82;
+    const top=(document.querySelector('.copy').getBoundingClientRect().bottom)+6;
+    const bottom=vh-86;
     const avail=Math.max(bottom-top,200);
-    ps=Math.min(avail/1080, vw*.64/600); // model (head..crop ~1080 plate px) fits the stage
-    ox=vw*.39-TORSO.cx*ps; oy=top-120*ps;
-    s=ps*.34;
-    const w0=P[0].box[2]*s,gap=10*u,m=14,x1=vw-m-w0;
-    pos=[x1,x1+w0+gap+60]; cy=top+avail*.40;
-    L.dots=[vw-102*u, cy+500*s];
+    ps=Math.min(avail/PANEL.h, vw*0.94/PANEL.w);
+    ox=vw/2-(PANEL.x+PANEL.w/2)*ps;
+    oy=top-PANEL.y*ps;
+    s=ps*.30;
+    const w0=P[0].box[2]*s,gap=8*u,m=12,x1=vw-m-w0;
+    pos=[x1,x1+w0+gap+60]; cy=top+avail*.88;
+    L.dots=[vw/2-34*u, top+avail-26];
   }
   plates.classList.toggle('soft',ph);
   Object.assign(L,{vw,vh,ps,ox,oy,u,s,pos,cy});
@@ -587,12 +596,10 @@ function layout(){
   fitTitle();
 }
 function sprite(el,i,scale,thumb){
-  const [x,y,w,h]=P[i].box;
-  if(thumb){const r=el.getBoundingClientRect(),k=Math.min(r.width/w,r.height/h)*.92;
-    el.style.backgroundImage=`url("${sheetURL}")`;el.style.backgroundSize=`${PW*k}px ${PW*k}px`;
-    el.style.backgroundPosition=`${-x*k+(r.width-w*k)/2}px ${-y*k+(r.height-h*k)/2}px`;return}
-  const k=scale;el.style.width=w*k+'px';el.style.height=h*k+'px';
-  el.style.backgroundImage=`url("${sheetURL}")`;el.style.backgroundSize=`${PW*k}px ${PW*k}px`;el.style.backgroundPosition=`${-x*k}px ${-y*k}px`;
+  el.style.backgroundImage=`url("${P[i].img}.webp")`;
+  el.style.backgroundSize='cover';
+  el.style.backgroundPosition='50% 14%';
+  if(!thumb){el.style.width=P[i].box[2]*scale+'px';el.style.height=P[i].box[3]*scale+'px'}
 }
 function slotXY(slot,i){const [, ,w,h]=P[i].box;return [L.pos[slot], L.cy-h*L.s/2]}
 function place(el,slot){sprite(el,el._p,L.s);const [x,y]=slotXY(slot,el._p);el.style.transform=`translate(${x}px,${y}px)`;el._slot=slot}
@@ -622,44 +629,24 @@ function go(target,fromEl){
   if(reduce){wears[prev].classList.remove('on');wears[target].classList.add('on');
     titleEl.firstElementChild.textContent=P[target].t;priceEl.firstElementChild.textContent=P[target].pr;
     fillRail();updDots();setPill(target);busy=false;return}
-  // 1) soft cross-dissolve: the new look fades in ON TOP of the old one (old stays fully visible
-  //    underneath until the new one is opaque), so the base tee never flashes through.
-  const SOFT='cubic-bezier(.45,0,.25,1)';
+  // a clean cross-dissolve between two full photos: the new one fades in over the old one,
+  // which stays fully visible underneath until the new one is opaque, so nothing flashes through.
   const wo=wears[prev],wn=wears[target];
   wears.forEach(w=>w.style.zIndex='');wo.style.zIndex=1;wn.style.zIndex=2;
   wn.classList.add('on');
-  wn.animate([{opacity:0},{opacity:1}],{duration:760,delay:420,easing:SOFT,fill:'backwards'})
+  wn.animate([{opacity:0,transform:'scale(1.035)'},{opacity:1,transform:'scale(1)'}],
+    {duration:700,easing:'cubic-bezier(.45,0,.25,1)',fill:'backwards'})
     .finished.then(()=>{if(active!==prev)wo.classList.remove('on')}).catch(()=>{});
-  // 2) titles roll
   roll(titleEl,P[target].t,0);roll(priceEl,P[target].pr,0);fitTitle();
   const tk=++pillTok;setTimeout(()=>{if(tk===pillTok)setPill(target)},350);
-  // 3) packshot flies from the rail onto the torso (100–400ms) and fades as it lands
-  let fly=fromEl&&fromEl._p===target?fromEl:[...rail.children].find(e=>e._p===target);
-  let spawned=false;
-  if(!fly){fly=makePk(target,0);spawned=true;} // going back: the previous jacket isn't in the rail, so it fades in at slot 0
-  fly.classList.add('fly');
-  const [x0,y0]=slotXY(fly._slot,target),[, ,bw,bh]=P[target].box;
-  hero.appendChild(fly); // own layer, so the rail refill can't cut the flight short
-  // land slightly smaller and lower than the worn jacket so the fading packshot never covers the face
-  const tw=TORSO.w*.86*L.ps, k=tw/(P[0].box[2]*L.s);
-  const tx=L.ox+TORSO.cx*L.ps-bw*L.s/2, ty=L.oy+(TORSO.cy+70)*L.ps-bh*L.s/2;
-  fly.style.transformOrigin='50% 50%';
-  // glide: long, decelerating move so the jacket eases onto the body instead of snapping
-  fly.animate([
-    {transform:`translate(${x0}px,${y0}px) scale(1)`},
-    {transform:`translate(${tx}px,${ty}px) scale(${k})`}
-  ],{duration:950,delay:60,easing:'cubic-bezier(.22,.9,.3,1)',fill:'forwards'});
-  // fade: fully visible for the first half, then melts into the worn jacket fading in underneath
-  fly.animate([{opacity:spawned?0:1},{opacity:1,offset:.18},{opacity:1,offset:.45},{opacity:.6,offset:.72},{opacity:0}],
-    {duration:1010,delay:60,easing:'ease-in-out',fill:'forwards'}).finished.then(()=>fly.remove()).catch(()=>fly.remove());
-  // 4) worn jacket dissolves in under the landing packshot (420–1180ms)
-  // 5) rail refills: next packshots enter from the right (600–950ms)
+  // rail refills with the next two looks, fading in from the right
   setTimeout(()=>{
     fillRail();updDots();
-    [...rail.children].forEach(el=>{const to=el.style.transform,from=prevT[el._p]||to.replace(/translate\(([-\d.]+)px/,(m,a)=>`translate(${+a+45*L.u}px`);el.animate([{transform:from,opacity:1},{transform:to,opacity:1}],{duration:350,easing:EO,fill:'backwards'})});
-  },600);
+    [...rail.children].forEach(el=>{const to=el.style.transform,from=prevT[el._p]||to.replace(/translate\(([-\d.]+)px/,(m,a)=>`translate(${+a+45*L.u}px`);
+      el.animate([{transform:from,opacity:0},{transform:to,opacity:1}],{duration:380,easing:EO,fill:'backwards'})});
+  },240);
   clearTimeout(timer);
-  setTimeout(()=>{busy=false;if(queued){const q=queued;queued=null;go(q[0],q[1])}else sched()},1200);
+  setTimeout(()=>{busy=false;if(queued){const q=queued;queued=null;go(q[0],q[1])}else sched()},900);
 }
 // autoplay: each look holds 2 s, then the next one swaps in; loops forever.
 // Paused while the visitor hovers a packshot / the cart pill / Shop Now, while dragging, and while the tab is hidden.
@@ -697,15 +684,13 @@ addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown','PageDown'].includes
 // jackets change by drag, swipe, arrow keys, the rail and autoplay.
 hero.addEventListener('dragstart',e=>e.preventDefault());
 
-// the same plate crop the pill uses, sized for the cart drawer's 56x70 thumb
-function thumbCSS(box){
-  const [x,y,w,h]=box,tw=56,thh=70,k=Math.min(tw/w,thh/h)*.92;
-  const size=(PW*k)+'px '+(PW*k)+'px', pos=(-x*k+(tw-w*k)/2)+'px '+(-y*k+(thh-h*k)/2)+'px';
-  return "background-image:url('"+sheetURL+"');background-repeat:no-repeat;background-size:"+size+";background-position:"+pos;
+// the cart drawer's 56x70 thumb is the same photo the hero shows
+function thumbCSS(i){
+  return "background-image:url('"+P[i].img+".webp');background-repeat:no-repeat;background-size:cover;background-position:50% 14%";
 }
 document.querySelector('.pill .add').addEventListener('click',()=>{
   const p=P[active];
-  if(window.UNEX)window.UNEX.addHero({id:'hero-'+active,name:p.nm,price:parseInt(p.pr,10),size:'M',color:p.col,swatch:p.sw,th:thumbCSS(p.box)});
+  if(window.UNEX)window.UNEX.addHero({id:'hero-'+active,name:p.nm,price:p.price,size:'M',color:p.col,swatch:p.sw,th:thumbCSS(active)});
 });
 // stop the hero autoplay while the visitor is reading the shop below
 new IntersectionObserver(es=>{es.forEach(en=>{en.isIntersecting?(!busy&&sched()):clearTimeout(timer)})},{threshold:.15}).observe(hero);
@@ -726,7 +711,7 @@ const start=()=>{if(started)return;started=true;const t0=performance.now(),D=600
     if(n<cells.length)requestAnimationFrame(step);else tiles.remove()})(t0);
   setTimeout(()=>tiles.remove(),D+400);
   setTimeout(()=>{auto=true;sched()},D)};
-Promise.all([baseImg,wears[0]].map(im=>im.decode().catch(()=>{}))).then(start);
+Promise.all(wears.map(im=>im.decode().catch(()=>{}))).then(start);
 setTimeout(start,1800); // failsafe
 })();
 </script>
