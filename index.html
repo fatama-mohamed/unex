@@ -599,9 +599,10 @@ function layout(){
     ps=Math.min(avail/PANEL.h, vw*0.94/PANEL.w);
     ox=vw/2-(PANEL.x+PANEL.w/2)*ps;
     oy=top-PANEL.y*ps;
-    s=ps*.30;
-    const w0=P[0].box[2]*s,gap=8*u,m=12,x1=vw-m-w0;
-    pos=[x1,x1+w0+gap+60,x1+2*(w0+gap)+120]; cy=top+avail*.88; L.vert=0;
+    const w0=Math.max(58*u,Math.min(64*u,vw*.17)); s=w0/P[0].box[2];
+    const gap=7*u,m=8,x1=vw-m-w0;
+    pos=[x1]; L.vert=1; L.gap=gap;
+    cy=top+avail*.33;
     L.dots=[vw/2-34*u, top+avail-26];
   }
   plates.classList.toggle('soft',ph);
@@ -621,7 +622,7 @@ function sprite(el,i,scale,thumb){
   if(!thumb){el.style.width=P[i].box[2]*scale+'px';el.style.height=P[i].box[3]*scale+'px'}
 }
 function slotXY(slot,i){const [, ,w,h]=P[i].box;return [L.pos[L.vert?0:slot], L.vert?(L.cy+slot*(h*L.s+L.gap)):(L.cy-h*L.s/2)]}
-function place(el,slot){sprite(el,el._p,L.s);const [x,y]=slotXY(slot,el._p);el.style.transform=`translate(${x}px,${y}px)`;el._slot=slot}
+function place(el,slot){sprite(el,el._p,L.s);if(isPhone()){el.style.backgroundPosition='50% 66%';el.style.backgroundSize='195% auto'}const [x,y]=slotXY(slot,el._p);el.style.transform=`translate(${x}px,${y}px)`;el._slot=slot}
 function makePk(i,slot){const el=document.createElement('div');el.className='pk';el._p=i;el.setAttribute('role','button');el.setAttribute('aria-label','Try on '+P[i].t);
   el.addEventListener('click',e=>{e.stopPropagation();if(!dragMoved){userNav();go(el._p,el)}});rail.appendChild(el);place(el,slot);return el}
 const prevT={};
@@ -736,7 +737,7 @@ setTimeout(start,1800); // failsafe
 /* ---- hero3: camera life + furniture placed against the photo ---- */
 let __t=0,__mx=0,__my=0;
 addEventListener('pointermove',e=>{__mx=e.clientX/innerWidth-.5;__my=e.clientY/innerHeight-.5},{passive:true});
-function hero3Fit(){if(rail)rail.style.display=isPhone()?'none':'';if(dots)dots.style.display=isPhone()?'':'none';
+function hero3Fit(){if(rail)rail.style.display='';if(dots)dots.style.display=isPhone()?'':'none';
   const c=document.querySelector('.copy');
   if(c){
     if(isPhone()){c.style.top=''}
