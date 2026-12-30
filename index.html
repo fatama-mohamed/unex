@@ -631,10 +631,8 @@ function fillRail(){rail.querySelectorAll('.pk').forEach(e=>{prevT[e._p]=e.style
 
 // text roll inside a mask
 function roll(el,txt,t0){
-  const old=el.querySelector('span:not(.out)'),neu=document.createElement('span');neu.textContent=txt;
-  old.classList.add('out');el.appendChild(neu);
-  old.animate([{transform:'translateY(0)'},{transform:'translateY(-105%)'}],{duration:250,delay:t0+100,easing:'cubic-bezier(.55,0,.8,.3)',fill:'forwards'}).finished.then(()=>old.remove());
-  neu.animate([{transform:'translateY(105%)'},{transform:'translateY(0)'}],{duration:450,delay:t0+350,easing:'cubic-bezier(.22,.61,.36,1)',fill:'backwards'});
+  const sp=el.querySelector('span:not(.out)');if(sp)sp.textContent=txt;else el.textContent=txt;
+
 }
 function setPill(i){
   $('pName').textContent=isPhone()?P[i].t:P[i].nm;$('pSub').textContent=P[i].sub;
@@ -655,9 +653,7 @@ function go(target,fromEl){
   const wo=wears[prev],wn=wears[target];
   wears.forEach(w=>w.style.zIndex='');wo.style.zIndex=1;wn.style.zIndex=2;
   wn.classList.add('on');
-  wn.animate([{opacity:0},{opacity:1}],
-    {duration:350,easing:'linear',fill:'backwards'})
-    .finished.then(()=>{if(active!==prev){wo.classList.remove('on');wo.style.opacity='0'}}).catch(()=>{});
+  wn.style.opacity='1';
   setTimeout(()=>{if(active!==prev){wo.classList.remove('on');wo.style.opacity='0'}},420);
   setTimeout(()=>{roll(titleEl,P[target].t,0);roll(priceEl,P[target].pr,0);fitTitle()},140);
   const tk=++pillTok;setTimeout(()=>{if(tk===pillTok)setPill(target)},350);
@@ -665,7 +661,7 @@ function go(target,fromEl){
   setTimeout(()=>{
     fillRail();updDots();
     [...rail.children].forEach(el=>{const to=el.style.transform,from=prevT[el._p]||to.replace(/translate\(([-\d.]+)px/,(m,a)=>`translate(${+a+45*L.u}px`);
-      el.animate([{transform:from,opacity:0},{transform:to,opacity:1}],{duration:380,easing:EO,fill:'backwards'})});
+      el.animate([{transform:from},{transform:to}],{duration:380,easing:EO,fill:'backwards'})});
   },240);
   clearTimeout(timer);
   setTimeout(()=>{busy=false;if(queued){const q=queued;queued=null;go(q[0],q[1])}else sched()},900);
@@ -734,11 +730,7 @@ const start=()=>{if(started)return;started=true;const t0=performance.now(),D=600
   setTimeout(()=>tiles.remove(),D+400);
   setTimeout(()=>{auto=true;sched()},D)};
 Promise.all(wears.map(im=>im.decode().catch(()=>{}))).then(start);
-// hard guarantee: the active photo becomes visible even if a reveal animation never runs.
-// Local only - it never waits on a remote asset.
-(function(){const fb=()=>{clearTimeout(window.__fbt);window.__fbt=setTimeout(()=>{const w=document.querySelector('.wear.on');if(w)w.style.opacity='1'},1100)};
-  try{new MutationObserver(fb).observe(plates,{attributes:true,attributeFilter:['class'],subtree:true})}catch(e){}
-  fb();setTimeout(fb,900)})();
+
 setTimeout(start,1800); // failsafe
 
 /* ---- hero3: camera life + furniture placed against the photo ---- */
