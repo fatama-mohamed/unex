@@ -55,7 +55,7 @@ img{display:block}
 
 /* rail */
 .rail{position:absolute;inset:0;z-index:2;pointer-events:none}
-.pk{position:absolute;left:0;top:0;background-repeat:no-repeat;pointer-events:auto;cursor:pointer;will-change:transform,opacity}
+.pk{position:absolute;left:0;top:0;background-repeat:no-repeat;pointer-events:auto;cursor:pointer;will-change:transform,opacity;-webkit-mask-image:linear-gradient(to right,#000 90%,rgba(0,0,0,.45) 100%);mask-image:linear-gradient(to right,#000 90%,rgba(0,0,0,.45) 100%);opacity:.96}
 .fly{z-index:4;pointer-events:none}
 .dots{position:absolute;display:flex;gap:calc(5*var(--u));z-index:2}
 .dots i{display:block;height:calc(2*var(--u));width:calc(5*var(--u));background:rgba(24,34,45,.22);border-radius:2px;transition:width .35s var(--ease-out),background .35s}
@@ -283,6 +283,7 @@ img{display:block}
 
 /* hero: her own shoot, four pieces from the collection, cross-dissolved */
 .plates .wear{position:absolute;right:auto;bottom:auto;left:640px;top:120px;width:800px;height:1240px;object-fit:contain;object-position:50% 100%;transform-origin:50% 50%}
+.plates.soft .wear{-webkit-mask-image:linear-gradient(to bottom,#000 97%,rgba(0,0,0,0) 100%);mask-image:linear-gradient(to bottom,#000 97%,rgba(0,0,0,0) 100%)}
 .pk{background:transparent}
 .title,.price{font-family:var(--ard);font-weight:600;letter-spacing:0;line-height:1.34}
 .pill .nm,.pill .sub{font-family:var(--ar);letter-spacing:0;text-transform:none}
@@ -538,8 +539,8 @@ const CDN='https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P
 const BASE=CDN+'hf_20261115_071307_1d0f42d5-b05f-4e21-bf76-f52fb4b12bb5.png';
 const SHEET=CDN+'hf_20261115_071304_55f839b8-7976-43af-8b07-b439c6be0936.png';
 const P=[
-  {t:'جاكيت جلد «بني»',nm:'جاكيت جلد «بني»',pr:'3,950 ج.م',price:3950,sub:'جلد طبيعي · تفصيل مزدوج',col:'بني',img:'hero-brown-leather-fig',th:'thumb-brown-leather',sw:'#4a2f22',box:[640,120,800,1000]},
-  {t:'جاكيت جلد «زيتي»',nm:'جاكيت جلد «زيتي»',pr:'4,200 ج.م',price:4200,sub:'جلد طبيعي · بطانة قطن',col:'زيتي',img:'hero-green-leather-fig',th:'thumb-green-leather',sw:'#3f4a37',box:[640,120,800,1000]}
+  {t:'جاكيت جلد «بني»',nm:'جاكيت جلد «بني»',pr:'3,950 ج.م',price:3950,sub:'جلد طبيعي · تفصيل مزدوج',col:'بني',img:'hero-brown-leather-fig',th:'thumb-brown-leather',sw:'#4a2f22',box:[640,120,420,470]},
+  {t:'جاكيت جلد «زيتي»',nm:'جاكيت جلد «زيتي»',pr:'4,200 ج.م',price:4200,sub:'جلد طبيعي · بطانة قطن',col:'زيتي',img:'hero-green-leather-fig',th:'thumb-green-leather',sw:'#3f4a37',box:[640,120,420,470]}
 ];
 const N=P.length, PW=2048, PH=1360;
 // garment region on the plates (plate px): centre + width, used as the landing target
@@ -582,13 +583,15 @@ function layout(){
     const navH=Math.max(44*u,40);
     oy=Math.min(0,Math.max(oy,navH+10*u-PANEL.y*ps));
     s=.40*u;
-    const gap=12*u,m=Math.max(24*u,20);
+    const gap=26*u,m=Math.max(96*u,80);
     const modelRight=ox+(TORSO.cx+TORSO.w/2)*ps;
     const space=vw-m-Math.max(24*u,18)-modelRight-gap;
     const avail=Math.max(vw-m-modelRight-gap,120);
-    const w0=Math.max(118*u,Math.min(146*u,avail)); s=Math.min(s,w0/P[0].box[2]);
+    const w0=Math.max(168*u,Math.min(215*u,avail)); s=Math.min(.55*u,w0/P[0].box[2]);
     const x1=vw-m-w0; pos=[x1]; L.vert=1; L.gap=gap;
     cy=oy+(PANEL.y+PANEL.h/2)*ps-(N*P[0].box[3]*s+(N-1)*gap)/2;
+    const headTop=navH+46*u;
+    wears.forEach(w=>{w.style.left=(TORSO.cx-600)+'px';w.style.width='1200px';w.style.top=((headTop-oy)/ps)+'px';w.style.height=((vh-headTop-56*u)/ps)+'px'});
     L.dots=[vw-393*u, vh/2+190*u];
   }else{
     u=vw/390;
@@ -598,10 +601,11 @@ function layout(){
     ps=Math.min(avail/PANEL.h, vw*0.94/PANEL.w);
     ox=vw/2-(PANEL.x+PANEL.w/2)*ps;
     oy=top-PANEL.y*ps;
-    const w0=Math.max(58*u,Math.min(64*u,vw*.17)); s=w0/P[0].box[2];
-    const gap=7*u,m=8,x1=vw-m-w0;
+    const w0=Math.max(76*u,Math.min(92*u,vw*.24)); s=w0/P[0].box[2];
+    const gap=9*u,m=14*u,x1=vw-m-w0;
     pos=[x1]; L.vert=1; L.gap=gap;
     cy=top+avail*.33;
+    wears.forEach(w=>{w.style.left=PANEL.x+'px';w.style.width=PANEL.w+'px';w.style.top=PANEL.y+'px';w.style.height=(PANEL.h-100)+'px'});
     L.dots=[vw/2-34*u, top+avail-26];
   }
   plates.classList.toggle('soft',ph);
