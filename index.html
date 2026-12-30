@@ -707,9 +707,9 @@ function go(target,fromEl){
 }
 // autoplay: each look holds 2 s, then the next one swaps in; loops forever.
 // Paused while the visitor hovers a packshot / the cart pill / Shop Now, while dragging, and while the tab is hidden.
-const HOLD=2000;let timer=0,hovering=false,holding=false,auto=false,__still=location.search.indexOf('still')>-1;
+const AUTO=[0,1,2];const HOLD=2000;let timer=0,hovering=false,holding=false,auto=false,__still=location.search.indexOf('still')>-1;
 function sched(){if(__still)return;clearTimeout(timer);if(!auto||hovering||holding||document.hidden)return;
-  timer=setTimeout(()=>{if(performance.now()<userUntil)return sched();go((active+1)%N)},Math.max(HOLD,userUntil-performance.now()))}
+  timer=setTimeout(()=>{if(performance.now()<userUntil)return sched();go(AUTO[(AUTO.indexOf(active)+1)%AUTO.length])},Math.max(HOLD,userUntil-performance.now()))}
 function updDots(){[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===active))}
 // user navigation (scroll, swipe, drag, keys, rail click): the visitor takes control, so autoplay
 // waits USER_HOLD ms after their last input before it moves on again (it no longer undoes a scroll-back).
