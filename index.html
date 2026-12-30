@@ -47,8 +47,8 @@ img{display:block}
 .mask{overflow:hidden;position:relative}
 .mask>span{display:block;will-change:transform}
 .mask>span.out{position:absolute;left:0;top:0}
-.title{margin-top:calc(16*var(--u));font-size:calc(55.7*var(--u));font-weight:400;letter-spacing:-.022em;line-height:1.12;white-space:nowrap}
-.price{margin-top:calc(12*var(--u));font-size:calc(26.5*var(--u));font-weight:400;letter-spacing:-.01em;line-height:1.2}
+.title{margin-top:calc(14*var(--u));font-size:calc(58*var(--u));font-weight:500;letter-spacing:-.031em;line-height:1.08;white-space:nowrap}.title i{font-style:normal;color:var(--sw,currentColor);transition:color .45s}
+.price{margin-top:calc(14*var(--u));font-size:calc(23*var(--u));font-weight:500;letter-spacing:.005em;line-height:1.2;color:var(--ink)}
 .shop{margin-top:calc(26*var(--u));display:inline-flex;align-items:center;gap:calc(12*var(--u));height:calc(42*var(--u));padding:0 calc(20*var(--u));border:1px solid var(--ink);font-size:calc(14.5*var(--u));letter-spacing:-.005em;color:var(--ink);text-decoration:none;transition:background .3s,color .3s}
 .shop svg{width:calc(15*var(--u));height:calc(15*var(--u))}
 .shop:hover{background:var(--ink);color:#fff}
@@ -484,7 +484,7 @@ img{display:block}
       <div class="ftr-top">
         <div class="ftr-brand">
           <img class="ftr-logo" src="logo-light.webp" alt="UNEX" width="132" height="34">
-          <p>لبس شارع بتفصيل ثقيل. القاهرة.</p>
+          <p>القاهرة، مصر.</p>
           <div class="ftr-soc">
             <a href="https://www.instagram.com/unexcityactive/" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg><span>@unexcityactive</span>
@@ -598,12 +598,12 @@ function layout(){
     const x1=vw-m-w0; pos=[x1]; L.vert=1; L.gap=gap;
     cy=oy+(PANEL.y+PANEL.h/2)*ps-(N*P[0].box[3]*s+(N-1)*gap)/2-40*u;
     const headTop=navH+10*u;
-    wears.forEach(w=>{w.style.left=(TORSO.cx-600)+'px';w.style.width='1200px';w.style.top=((headTop-oy)/ps)+'px';w.style.height=((vh-headTop-116*u)/ps)+'px'});
+    wears.forEach(w=>{w.style.left=(TORSO.cx-600)+'px';w.style.width='1200px';w.style.top=((headTop-oy)/ps)+'px';w.style.height=((vh-headTop-44*u)/ps)+'px'});
     L.dots=[vw-393*u, vh/2+190*u];
   }else{
     u=vw/390;
     const top=(document.querySelector('.copy').getBoundingClientRect().bottom)+6;
-    const bottom=vh-78;
+    const bottom=vh-22;
     const avail=Math.max(bottom-top,200);
     ps=Math.min(avail/PANEL.h, vw*1.02/PANEL.w);
     ox=vw/2-(PANEL.x+PANEL.w/2)*ps;
@@ -646,19 +646,23 @@ function roll(el,txt,t0){
   const sp=el.querySelector('span:not(.out)');if(sp)sp.textContent=txt;else el.textContent=txt;
 
 }
+function titleHTML(txt){const p=P.find(x=>x.t===txt);return p?{h:txt.replace(p.col,'<i>'+p.col+'</i>'),sw:p.sw}:{h:txt,sw:null}}
 function write(el,txt){
   const sp=el.querySelector('span:not(.out)');
-  if(!sp){el.textContent=txt;return}
-  sp.textContent=txt;
+  const o=titleHTML(txt);
+  if(o.sw)el.style.setProperty('--sw',o.sw);
+  if(!sp){el.innerHTML=o.h;return}
+  sp.innerHTML=o.h;
   if(reduce)return;
   try{sp.animate([{clipPath:'inset(0 0 0 100%)'},{clipPath:'inset(0 0 0 0%)'}],
     {duration:680,easing:'cubic-bezier(.22,.61,.36,1)'})}catch(e){}
 }
 function setPill(i){
+  sprite($('pThumb'),i,null,true);
   $('pName').textContent=isPhone()?P[i].t:P[i].nm;$('pSub').textContent=P[i].sub;
   const pp=$('pPrice');pp.textContent=P[i].pr;pp.hidden=(P[i].pr===P[active].pr);
-  sprite($('pThumb'),i,null,true);
 }
+P.forEach(p=>{const im=new Image();im.src=p.th+'.webp'});
 function go(target,fromEl){
   if(busy){queued=target===active?null:[target,null];return}
   if(target===active)return;
@@ -673,9 +677,9 @@ function go(target,fromEl){
   const wo=wears[prev],wn=wears[target];
   wears.forEach(w=>w.style.zIndex='');wo.style.zIndex=1;wn.style.zIndex=2;
   wn.classList.add('on');
-  wn.animate([{opacity:0},{opacity:1}],{duration:760,delay:420,easing:'cubic-bezier(.45,0,.25,1)',fill:'backwards'})
+  wn.animate([{opacity:0},{opacity:1}],{duration:640,delay:350,easing:'cubic-bezier(.45,0,.25,1)',fill:'backwards'})
     .finished.then(()=>{if(active!==prev){wo.classList.remove('on');wo.style.opacity='0'}}).catch(()=>{});
-  setTimeout(()=>{write(titleEl,P[target].t);roll(priceEl,P[target].pr,0);fitTitle()},140);
+  setTimeout(()=>{write(titleEl,P[target].t);roll(priceEl,P[target].pr,0);fitTitle();if(!reduce)priceEl.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:420,delay:120,easing:'cubic-bezier(.22,.61,.36,1)',fill:'backwards'})},110);
   // the packshot lifts out of the rail and glides onto his torso, then melts into the worn jacket
   let fly=(fromEl&&fromEl._p===target)?fromEl:[...rail.children].find(e=>e._p===target);
   let spawned=false;
@@ -692,10 +696,10 @@ function go(target,fromEl){
   const kk=jw/(fbw*L.s), ftx=jcx-fbw*L.s/2, fty=jcy-fbh*L.s/2;
   fly.style.transformOrigin='50% 50%';
   fly.animate([{transform:`translate(${fx0}px,${fy0}px) scale(1)`},{transform:`translate(${ftx}px,${fty}px) scale(${kk})`}],
-    {duration:950,delay:60,easing:'cubic-bezier(.22,.9,.3,1)',fill:'forwards'});
+    {duration:800,delay:50,easing:'cubic-bezier(.22,.9,.3,1)',fill:'forwards'});
   fly.animate([{opacity:spawned?0:1},{opacity:1,offset:.18},{opacity:1,offset:.45},{opacity:.6,offset:.72},{opacity:0}],
-    {duration:1010,delay:60,easing:'ease-in-out',fill:'forwards'}).finished.then(()=>fly.remove()).catch(()=>fly.remove());
-  const tk=++pillTok;setTimeout(()=>{if(tk===pillTok)setPill(target)},600);
+    {duration:860,delay:50,easing:'ease-in-out',fill:'forwards'}).finished.then(()=>fly.remove()).catch(()=>fly.remove());
+  const tk=++pillTok;setTimeout(()=>{if(tk===pillTok)setPill(target)},520);
   // rail refills with the next two looks, fading in from the right
   setTimeout(()=>{
     fillRail();updDots();
@@ -707,7 +711,7 @@ function go(target,fromEl){
 }
 // autoplay: each look holds 2 s, then the next one swaps in; loops forever.
 // Paused while the visitor hovers a packshot / the cart pill / Shop Now, while dragging, and while the tab is hidden.
-const AUTO=[0,1,2];const HOLD=2000;let timer=0,hovering=false,holding=false,auto=false,__still=location.search.indexOf('still')>-1;
+const AUTO=[0,1,2];const HOLD=1400;let timer=0,hovering=false,holding=false,auto=false,__still=location.search.indexOf('still')>-1;
 function sched(){if(__still)return;clearTimeout(timer);if(!auto||hovering||holding||document.hidden)return;
   timer=setTimeout(()=>{if(performance.now()<userUntil)return sched();go(AUTO[(AUTO.indexOf(active)+1)%AUTO.length])},Math.max(HOLD,userUntil-performance.now()))}
 function updDots(){[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===active))}
@@ -751,7 +755,7 @@ document.querySelector('.pill .add').addEventListener('click',()=>{
 });
 // stop the hero autoplay while the visitor is reading the shop below
 new IntersectionObserver(es=>{es.forEach(en=>{en.isIntersecting?(!busy&&sched()):clearTimeout(timer)})},{threshold:.15}).observe(hero);
-layout();fillRail();setPill(0);titleEl.firstElementChild.textContent=P[0].t;priceEl.firstElementChild.textContent=P[0].pr;fitTitle();addEventListener('resize',layout);
+layout();fillRail();setPill(0);{const o=titleHTML(P[0].t);titleEl.style.setProperty('--sw',o.sw);titleEl.firstElementChild.innerHTML=o.h}priceEl.firstElementChild.textContent=P[0].pr;fitTitle();addEventListener('resize',layout);
 document.fonts&&document.fonts.ready.then(layout);
 
 // no load cover: the hero is visible from the first paint, so there is nothing to reveal
