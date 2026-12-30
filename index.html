@@ -282,7 +282,7 @@ img{display:block}
 
 
 /* hero: her own shoot, four pieces from the collection, cross-dissolved */
-.plates .wear{position:absolute;right:auto;bottom:auto;left:640px;top:120px;width:800px;height:1000px;object-fit:cover;object-position:50% 14%;transform-origin:50% 50%}
+.plates .wear{position:absolute;right:auto;bottom:auto;left:640px;top:120px;width:800px;height:1240px;object-fit:contain;object-position:50% 100%;transform-origin:50% 50%}
 .pk{background:transparent}
 .title,.price{font-family:var(--ard);font-weight:600;letter-spacing:0;line-height:1.34}
 .pill .nm,.pill .sub{font-family:var(--ar);letter-spacing:0;text-transform:none}
@@ -312,8 +312,8 @@ img{display:block}
 
   <section class="copy">
     <div class="eyebrow">New season</div>
-    <h1 class="title mask" id="title"><span>بومبر «رمل»</span></h1>
-    <div class="price mask" id="price"><span>2,550 ج.م</span></div>
+    <h1 class="title mask" id="title"><span>جاكيت جلد «بني»</span></h1>
+    <div class="price mask" id="price"><span>3,950 ج.م</span></div>
     <a class="shop" href="#">اتسوق <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
   </section>
 
@@ -538,15 +538,14 @@ const CDN='https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P
 const BASE=CDN+'hf_20261115_071307_1d0f42d5-b05f-4e21-bf76-f52fb4b12bb5.png';
 const SHEET=CDN+'hf_20261115_071304_55f839b8-7976-43af-8b07-b439c6be0936.png';
 const P=[
-  {t:'بومبر «رمل»',nm:'بومبر «رمل»',pr:'2,550 ج.م',price:2550,sub:'قطن مبطّن',col:'رمل',img:'hero-sand',th:'thumb-hero-sand',sw:'#cbbfa4',box:[640,120,800,1000]},
-  {t:'بومبر «أسود»',nm:'بومبر «أسود»',pr:'2,750 ج.م',price:2750,sub:'قطن تقيل · تفصيل مزدوج',col:'أسود',img:'hero-black',th:'thumb-hero-black',sw:'#1b1b1b',box:[640,120,800,1000]},
-  {t:'بومبر «بني»',nm:'بومبر «بني»',pr:'2,650 ج.م',price:2650,sub:'قطن تقيل · بطانة مبطنة',col:'بني',img:'hero-brown',th:'thumb-hero-brown',sw:'#6b4a33',box:[640,120,800,1000]}
+  {t:'جاكيت جلد «بني»',nm:'جاكيت جلد «بني»',pr:'3,950 ج.م',price:3950,sub:'جلد طبيعي · تفصيل مزدوج',col:'بني',img:'hero-brown-leather-fig',th:'thumb-brown-leather',sw:'#4a2f22',box:[640,120,800,1000]},
+  {t:'جاكيت جلد «زيتي»',nm:'جاكيت جلد «زيتي»',pr:'4,200 ج.م',price:4200,sub:'جلد طبيعي · بطانة قطن',col:'زيتي',img:'hero-green-leather-fig',th:'thumb-green-leather',sw:'#3f4a37',box:[640,120,800,1000]}
 ];
 const N=P.length, PW=2048, PH=1360;
 // garment region on the plates (plate px): centre + width, used as the landing target
 const TORSO={cx:1040,cy:620,w:800};
 // the hero photo panel, in stage px (the photos are 4:5, same as the panel)
-const PANEL={x:640,y:120,w:800,h:1000};
+const PANEL={x:640,y:120,w:800,h:1240};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=id=>document.getElementById(id);
 const hero=$('hero'),plates=$('plates'),rail=$('rail'),dots=$('dots'),titleEl=$('title'),priceEl=$('price');
