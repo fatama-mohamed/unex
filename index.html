@@ -56,7 +56,7 @@ img{display:block}
 /* rail */
 .rail{position:absolute;inset:0;z-index:2;pointer-events:none}
 .pk{position:absolute;left:0;top:0;background-repeat:no-repeat;pointer-events:auto;cursor:pointer;will-change:transform,opacity;-webkit-mask-image:linear-gradient(to right,#000 90%,rgba(0,0,0,.45) 100%);mask-image:linear-gradient(to right,#000 90%,rgba(0,0,0,.45) 100%);opacity:.96}
-.fly{z-index:4;pointer-events:none}
+.fly{z-index:4;pointer-events:none}.pk.fly{-webkit-mask-image:none;mask-image:none;opacity:1}
 .dots{position:absolute;display:flex;gap:calc(5*var(--u));z-index:2}
 .dots i{display:block;height:calc(2*var(--u));width:calc(5*var(--u));background:rgba(24,34,45,.22);border-radius:2px;transition:width .35s var(--ease-out),background .35s}
 .dots i.on{width:calc(20*var(--u));background:var(--ink)}
@@ -540,8 +540,8 @@ const BASE=CDN+'hf_20261115_071307_1d0f42d5-b05f-4e21-bf76-f52fb4b12bb5.png';
 const SHEET=CDN+'hf_20261115_071304_55f839b8-7976-43af-8b07-b439c6be0936.png';
 const P=[
   {t:'جاكيت «زيتي»',nm:'جاكيت «زيتي»',pr:'1,250 ج.م',price:1250,sub:'قماش · بطانة قطن',col:'زيتي',img:'hero-olive-fig',th:'g-olive',sw:'#8b8f6a',box:[640,120,420,470]},
-  {t:'جاكيت «أسود»',nm:'جاكيت «أسود»',pr:'1,250 ج.م',price:1250,sub:'قماش · بطانة قطن',col:'أسود',img:'hero-olive-fig',th:'g-black',sw:'#20232a',box:[640,120,420,470]},
-  {t:'جاكيت «بيج»',nm:'جاكيت «بيج»',pr:'1,250 ج.م',price:1250,sub:'قماش · بطانة قطن',col:'بيج',img:'hero-olive-fig',th:'g-beige',sw:'#d8bfa3',box:[640,120,420,470]},
+  {t:'جاكيت «أسود»',nm:'جاكيت «أسود»',pr:'1,250 ج.م',price:1250,sub:'قماش · بطانة قطن',col:'أسود',img:'hero-black-fig',th:'g-black',sw:'#20232a',box:[640,120,420,470]},
+  {t:'جاكيت «بيج»',nm:'جاكيت «بيج»',pr:'1,250 ج.م',price:1250,sub:'قماش · بطانة قطن',col:'بيج',img:'hero-beige-fig',th:'g-beige',sw:'#d8bfa3',box:[640,120,420,470]},
   {t:'جاكيت جلد «بني»',nm:'جاكيت جلد «بني»',pr:'3,950 ج.م',price:3950,sub:'جلد طبيعي · تفصيل مزدوج',col:'بني',img:'hero-olive-fig',th:'g-brown-leather',sw:'#4a2f22',box:[640,120,420,470]},
   {t:'جاكيت جلد «أسود»',nm:'جاكيت جلد «أسود»',pr:'4,200 ج.م',price:4200,sub:'جلد طبيعي · بطانة قطن',col:'أسود',img:'hero-olive-fig',th:'g-black-leather',sw:'#17181a',box:[640,120,420,470]}
 ];
@@ -661,18 +661,37 @@ function go(target,fromEl){
   const wo=wears[prev],wn=wears[target];
   wears.forEach(w=>w.style.zIndex='');wo.style.zIndex=1;wn.style.zIndex=2;
   wn.classList.add('on');
-  wn.style.opacity='1';
-  setTimeout(()=>{if(active!==prev){wo.classList.remove('on');wo.style.opacity='0'}},420);
+  wn.animate([{opacity:0},{opacity:1}],{duration:760,delay:420,easing:'cubic-bezier(.45,0,.25,1)',fill:'backwards'})
+    .finished.then(()=>{if(active!==prev){wo.classList.remove('on');wo.style.opacity='0'}}).catch(()=>{});
   setTimeout(()=>{roll(titleEl,P[target].t,0);roll(priceEl,P[target].pr,0);fitTitle()},140);
-  const tk=++pillTok;setTimeout(()=>{if(tk===pillTok)setPill(target)},350);
+  // the packshot lifts out of the rail and glides onto his torso, then melts into the worn jacket
+  let fly=(fromEl&&fromEl._p===target)?fromEl:[...rail.children].find(e=>e._p===target);
+  let spawned=false;
+  if(!fly){fly=makePk(target,0);spawned=true}
+  rail.querySelectorAll('.pk').forEach(e=>{if(e!==fly)e.animate([{opacity:1},{opacity:0}],{duration:200,delay:100,fill:'forwards'})});
+  fly.classList.add('fly');
+  const [fx0,fy0]=slotXY(fly._slot,target), fbw=P[target].box[2], fbh=P[target].box[3];
+  hero.appendChild(fly);
+  // where the worn jacket actually sits: the photo is object-fit:contain, 50% 100%
+  const wEl=wears[target], wr=wEl.getBoundingClientRect();
+  const natW=522, natH=1524, kf=Math.min(wr.width/natW,wr.height/natH);
+  const iw=natW*kf, ih=natH*kf, ix=wr.left+(wr.width-iw)/2, iy=wr.top+(wr.height-ih);
+  const jcx=ix+iw*0.50, jcy=iy+ih*0.295, jw=iw*0.94;
+  const kk=jw/(fbw*L.s), ftx=jcx-fbw*L.s/2, fty=jcy-fbh*L.s/2;
+  fly.style.transformOrigin='50% 50%';
+  fly.animate([{transform:`translate(${fx0}px,${fy0}px) scale(1)`},{transform:`translate(${ftx}px,${fty}px) scale(${kk})`}],
+    {duration:950,delay:60,easing:'cubic-bezier(.22,.9,.3,1)',fill:'forwards'});
+  fly.animate([{opacity:spawned?0:1},{opacity:1,offset:.18},{opacity:1,offset:.45},{opacity:.6,offset:.72},{opacity:0}],
+    {duration:1010,delay:60,easing:'ease-in-out',fill:'forwards'}).finished.then(()=>fly.remove()).catch(()=>fly.remove());
+  const tk=++pillTok;setTimeout(()=>{if(tk===pillTok)setPill(target)},600);
   // rail refills with the next two looks, fading in from the right
   setTimeout(()=>{
     fillRail();updDots();
     [...rail.children].forEach(el=>{const to=el.style.transform,from=prevT[el._p]||to.replace(/translate\(([-\d.]+)px/,(m,a)=>`translate(${+a+45*L.u}px`);
-      el.animate([{transform:from},{transform:to}],{duration:380,easing:EO,fill:'backwards'})});
-  },240);
+      el.animate([{transform:from},{transform:to}],{duration:350,easing:EO,fill:'backwards'})});
+  },600);
   clearTimeout(timer);
-  setTimeout(()=>{busy=false;if(queued){const q=queued;queued=null;go(q[0],q[1])}else sched()},900);
+  setTimeout(()=>{busy=false;if(queued){const q=queued;queued=null;go(q[0],q[1])}else sched()},1150);
 }
 // autoplay: each look holds 2 s, then the next one swaps in; loops forever.
 // Paused while the visitor hovers a packshot / the cart pill / Shop Now, while dragging, and while the tab is hidden.
