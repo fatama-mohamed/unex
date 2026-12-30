@@ -291,7 +291,7 @@ img{display:block}
 
   <section class="copy">
     <div class="eyebrow">New season</div>
-    <h1 class="title mask" id="title"><span>Black Bomber</span></h1>
+    <h1 class="title mask" id="title"><span>UNEX Puffer</span></h1>
     <div class="price mask" id="price"><span>1250 EGP</span></div>
     <a class="shop" href="#">Shop Now <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
   </section>
@@ -302,7 +302,7 @@ img{display:block}
 
   <div class="pill" id="pill">
     <div class="thumb swapc" id="pThumb"></div>
-    <div class="meta swapc"><div class="nm" id="pName">Black Bomber Jacket</div><div class="sub" id="pSub">Black</div></div>
+    <div class="meta swapc"><div class="nm" id="pName">UNEX Puffer — Silver</div><div class="sub" id="pSub">Quilted nylon</div></div>
     <div class="pr swapc" id="pPrice">1250 EGP</div>
     <button class="add" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3.5 5.5h9l-.7 8h-7.6z"/><path d="M6 7V4.6a2 2 0 0 1 4 0V7"/></svg>Add to cart</button>
   </div>
@@ -512,10 +512,10 @@ const CDN='https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P
 const BASE=CDN+'hf_20261115_071307_1d0f42d5-b05f-4e21-bf76-f52fb4b12bb5.png';
 const SHEET=CDN+'hf_20261115_071304_55f839b8-7976-43af-8b07-b439c6be0936.png';
 const P=[
-  {t:'Black Bomber',pr:'1250 EGP',nm:'Black Bomber Jacket',sub:'Black',sw:'#141414',wear:'hf_20261115_071402_80cf9c12-dd74-45cf-a639-1f8580543ff3.png',box:[134,79,760,863]},
-  {t:'Olive Fleece',pr:'1250 EGP',nm:'Olive Fleece Jacket',sub:'Olive',sw:'#5f6b4a',wear:'hf_20261115_071402_63307d14-96fd-4b18-bae5-034018df0692.png',box:[1138,79,790,863]},
-  {t:'Grey Shell',pr:'1250 EGP',nm:'Grey Shell Jacket',sub:'Light Grey',sw:'#c2c8cd',wear:'hf_20261115_071402_01ef6ea1-a2e6-4d0d-83ce-cbae31202ccc.png',box:[137,1024,748,901]},
-  {t:'Navy Parka',pr:'1250 EGP',nm:'Navy Parka',sub:'Navy',sw:'#1e2a44',wear:'hf_20261115_071400_47a4d43c-8f7c-4f0a-b860-1dc753202b92.png',box:[1146,1011,776,966]}
+  {t:'UNEX Puffer',pr:'1250 EGP',nm:'UNEX Puffer — Silver',sub:'Quilted nylon',col:'Silver',sw:'#d3d6d9',wear:'hf_20261115_071402_80cf9c12-dd74-45cf-a639-1f8580543ff3.png',box:[134,79,760,863]},
+  {t:'UNEX Fleece',pr:'1250 EGP',nm:'UNEX Fleece — Olive',sub:'Brushed fleece',col:'Olive',sw:'#5f6b4a',wear:'hf_20261115_071402_63307d14-96fd-4b18-bae5-034018df0692.png',box:[1138,79,790,863]},
+  {t:'UNEX Shell',pr:'1250 EGP',nm:'UNEX Shell — Grey',sub:'Ripstop shell',col:'Light Grey',sw:'#c2c8cd',wear:'hf_20261115_071402_01ef6ea1-a2e6-4d0d-83ce-cbae31202ccc.png',box:[137,1024,748,901]},
+  {t:'UNEX Parka',pr:'1250 EGP',nm:'UNEX Parka — Navy',sub:'Padded nylon',col:'Navy',sw:'#1e2a44',wear:'hf_20261115_071400_47a4d43c-8f7c-4f0a-b860-1dc753202b92.png',box:[1146,1011,776,966]}
 ];
 const N=P.length, PW=2048, PH=1360;
 // garment region on the plates (plate px): centre + width, used as the landing target
@@ -697,9 +697,15 @@ addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown','PageDown'].includes
 // jackets change by drag, swipe, arrow keys, the rail and autoplay.
 hero.addEventListener('dragstart',e=>e.preventDefault());
 
+// the same plate crop the pill uses, sized for the cart drawer's 56x70 thumb
+function thumbCSS(box){
+  const [x,y,w,h]=box,tw=56,thh=70,k=Math.min(tw/w,thh/h)*.92;
+  const size=(PW*k)+'px '+(PW*k)+'px', pos=(-x*k+(tw-w*k)/2)+'px '+(-y*k+(thh-h*k)/2)+'px';
+  return "background-image:url('"+sheetURL+"');background-repeat:no-repeat;background-size:"+size+";background-position:"+pos;
+}
 document.querySelector('.pill .add').addEventListener('click',()=>{
   const p=P[active];
-  if(window.UNEX)window.UNEX.addHero({id:'hero-'+active,name:p.nm,price:parseInt(p.pr,10),size:'M',color:p.sub,swatch:p.sw});
+  if(window.UNEX)window.UNEX.addHero({id:'hero-'+active,name:p.nm,price:parseInt(p.pr,10),size:'M',color:p.col,swatch:p.sw,th:thumbCSS(p.box)});
 });
 // stop the hero autoplay while the visitor is reading the shop below
 new IntersectionObserver(es=>{es.forEach(en=>{en.isIntersecting?(!busy&&sched()):clearTimeout(timer)})},{threshold:.15}).observe(hero);
@@ -754,7 +760,7 @@ setTimeout(start,1800); // failsafe
     var found = null;
     for (var i = 0; i < cart.length; i++) if (cart[i].key === k) found = cart[i];
     if (found) found.qty += item.qty || 1;
-    else cart.push({ key: k, id: item.id, name: item.name, price: item.price, size: item.size, color: item.color || '', img: item.img || '', swatch: item.swatch || '', qty: item.qty || 1 });
+    else cart.push({ key: k, id: item.id, name: item.name, price: item.price, size: item.size, color: item.color || '', img: item.img || '', th: item.th || '', swatch: item.swatch || '', qty: item.qty || 1 });
     save(); paintBadge(); paintDrawer();
   }
 
@@ -771,7 +777,7 @@ setTimeout(start,1800); // failsafe
       paintBadge(); return;
     }
     body.innerHTML = cart.map(function (l, i) {
-      var th = l.img ? '<img class="th" src="' + l.img + '.webp" alt="" loading="lazy">' : '<div class="sw" style="background:' + (l.swatch || '#18222D') + '"></div>';
+      var th = l.img ? '<img class="th" src="' + l.img + '.webp" alt="" loading="lazy">' : (l.th ? '<div class="th" style="' + l.th + '"></div>' : '<div class="sw" style="background:' + (l.swatch || '#18222D') + '"></div>');
       var meta = [l.size ? 'مقاس ' + l.size : '', l.color || ''].filter(Boolean).join(' · ');
       return '<div class="line">' + th +
         '<div class="info"><div class="nm">' + l.name + '</div>' +
@@ -869,7 +875,7 @@ setTimeout(start,1800); // failsafe
   /* ---------- hero quick add ---------- */
   window.UNEX = {
     addHero: function (item) {
-      addLine({ id: item.id, name: item.name, price: item.price, size: item.size || 'M', color: item.color || '', swatch: item.swatch });
+      addLine({ id: item.id, name: item.name, price: item.price, size: item.size || 'M', color: item.color || '', swatch: item.swatch, th: item.th || '' });
       openDrawer();
       toast('اتضافت للسلة');
     },
