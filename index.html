@@ -429,19 +429,19 @@ img{display:block}
 #offer .o-pics img{width:clamp(84px,15vw,150px);aspect-ratio:4/5;object-fit:cover;border-radius:12px;border:3px solid rgba(255,255,255,.9);background:#fff}
 @media(max-width:640px){#offer .wrap{flex-direction:column;align-items:flex-start}#offer .o-pics{width:100%}}
 
-/* phone: the packshot strip lives in the clear pale band under the price block, right of the buy
-   button and above the model's shoulder, so it never sits on him */
+/* phone: the packshot strip sits on the buy button's own line, in the pale space to its right,
+   so it never covers the title and never sits on the model */
 @media (max-width:819px){
-  .rail.q{inset:auto !important;left:auto !important;bottom:auto !important;right:16px !important;top:var(--rtop,216px) !important;width:0 !important;height:0 !important}
-  .rail.q .pk{transform:none !important;position:absolute !important;left:auto !important;top:0 !important;width:34px !important;height:38px !important;border-radius:4px;background-color:#fff !important;background-size:contain !important;background-position:50% 50% !important;background-repeat:no-repeat !important;box-shadow:0 1px 4px rgba(24,34,45,.14);opacity:1 !important;-webkit-mask-image:none !important;mask-image:none !important;transition:box-shadow .25s ease}
+  .rail.q{inset:auto !important;left:auto !important;bottom:auto !important;right:16px !important;top:var(--rtop,212px) !important;width:0 !important;height:0 !important}
+  .rail.q .pk{transform:none !important;position:absolute !important;left:auto !important;top:0 !important;width:var(--tw,32px) !important;height:var(--th,36px) !important;border-radius:4px;background-color:#fff !important;background-size:contain !important;background-position:50% 50% !important;background-repeat:no-repeat !important;box-shadow:0 1px 4px rgba(24,34,45,.14);opacity:1 !important;-webkit-mask-image:none !important;mask-image:none !important;transition:box-shadow .25s ease}
   .rail.q .pk.next{right:0}
-  .rail.q .pk.front{right:38px}
-  .rail.q .pk.back{right:76px}
+  .rail.q .pk.front{right:calc(var(--tw,32px) + 4px)}
+  .rail.q .pk.back{right:calc((var(--tw,32px) + 4px)*2)}
   .rail.q .pk.back{opacity:1 !important}
   .rail.q .pk.front{box-shadow:0 0 0 1px var(--ink),0 1px 4px rgba(24,34,45,.18)}
 }
-.pkx{position:absolute;display:none;gap:4px;z-index:6;pointer-events:none}
-.pkx i{display:block;width:34px;height:38px;border-radius:4px;background:#fff;box-shadow:0 1px 4px rgba(24,34,45,.14);background-repeat:no-repeat;background-position:50% 50%;background-size:contain}
+.pkx{position:absolute;display:none;gap:4px;z-index:6;pointer-events:none;right:calc(16px + (var(--tw,32px) + 4px)*3)}
+.pkx i{display:block;width:var(--tw,32px);height:var(--th,36px);border-radius:4px;background:#fff;box-shadow:0 1px 4px rgba(24,34,45,.14);background-repeat:no-repeat;background-position:50% 50%;background-size:contain}
 .sec.secslider{padding-bottom:0}
 
 .grid-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:24px 0 12px}
@@ -1297,14 +1297,20 @@ window.__settle=function(){document.getAnimations().forEach(function(a){try{a.fi
   if(sec) sec.classList.add('secslider');
   function place(){
     var phone=innerWidth<=819;
-    if(!phone){box.style.display='none';document.documentElement.style.removeProperty('--rtop');return}
+    var root=document.documentElement.style;
+    if(!phone){box.style.display='none';root.removeProperty('--rtop');root.removeProperty('--tw');root.removeProperty('--th');return}
     var btn=document.querySelector('.shop');
-    var bottom=btn?btn.getBoundingClientRect().bottom:254;
-    var top=Math.round(bottom-48-44);
-    document.documentElement.style.setProperty('--rtop',top+'px');
+    var r=btn?btn.getBoundingClientRect():{top:206,height:48,right:190,bottom:254};
+    var G=4, N=5, pad=16, gap=8;
+    var avail=innerWidth-pad-(Math.round(r.right)+gap);
+    var tw=Math.floor((avail-(N-1)*G)/N);
+    tw=Math.max(22,Math.min(34,tw));
+    var th=Math.round(tw*1.125);
+    root.setProperty('--tw',tw+'px'); root.setProperty('--th',th+'px');
+    var top=Math.round(r.top+(r.height-th)/2);
+    root.setProperty('--rtop',top+'px');
     box.style.display='flex';
     box.style.top=top+'px';
-    box.style.right='130px';
   }
   place(); addEventListener('resize',place); addEventListener('load',place); setInterval(place,1500);
 })();
