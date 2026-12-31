@@ -430,8 +430,8 @@ img{display:block}
 @media(max-width:640px){#offer .wrap{flex-direction:column;align-items:flex-start}#offer .o-pics{width:100%}}
 
 /* the hero packshot stack: the one behind the worn jacket is faint and blurred */
-.rail.q .pk.back{filter:blur(7px) saturate(.92)}
-@media (max-width:560px){.rail.q .pk.back{opacity:.22 !important;filter:blur(5px) saturate(.9)}}
+.rail.q .pk.back{filter:blur(6px) saturate(.92);-webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,0) 0%,rgba(0,0,0,.30) 24%,#000 48%);mask-image:linear-gradient(to bottom,rgba(0,0,0,0) 0%,rgba(0,0,0,.30) 24%,#000 48%)}
+@media (max-width:560px){.rail.q .pk.back{opacity:.24 !important;filter:blur(6px) saturate(.9)}}
 #heroShot{position:absolute;left:0;right:0;top:33%;height:47%;z-index:1;background-repeat:no-repeat;background-position:50% 50%;background-size:contain;opacity:0;transition:opacity .5s ease;pointer-events:none}
 #heroShot.on{opacity:1}
 #hero.nofig .plates{opacity:0;transition:opacity .45s ease}
@@ -450,6 +450,12 @@ img{display:block}
 .storewrap{display:flex;justify-content:center}
 .storevid{display:block;width:100%;max-width:300px;aspect-ratio:420/742;border-radius:8px;background:#0b0b0c;object-fit:cover;box-shadow:0 12px 34px rgba(8,12,16,.16)}
 @media(max-width:420px){.storevid{max-width:270px}}
+
+.ftr-pay{display:flex;flex-direction:column;gap:10px;margin-top:24px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12)}
+.ftr-pay .fp-label{font-size:11.5px;letter-spacing:.05em;color:#78838b}
+.ftr-pay .fp-row{display:flex;flex-wrap:wrap;gap:8px}
+.ftr-pay .fp-badge{display:inline-flex;align-items:center;height:27px;padding:0 11px;border:1px solid rgba(255,255,255,.16);border-radius:4px;font-size:11.5px;line-height:1;letter-spacing:.02em;color:#c8d0d6;background:rgba(255,255,255,.03);white-space:nowrap}
+.ftr-pay .fp-latin{font-family:'Archivo',sans-serif;font-weight:700;letter-spacing:.09em;font-size:10.5px;padding:0 12px}
 </style>
 </head>
 <body>
@@ -650,6 +656,15 @@ img{display:block}
         </div>
       </div>
       <img class="ftr-mark" src="logo-light.webp" alt="" aria-hidden="true">
+      <div class="ftr-pay">
+        <span class="fp-label">طرق الدفع</span>
+        <div class="fp-row">
+          <span class="fp-badge fp-latin">VISA</span>
+          <span class="fp-badge fp-latin">MASTERCARD</span>
+          <span class="fp-badge">إنستاباي</span>
+          <span class="fp-badge">الدفع عند الاستلام</span>
+        </div>
+      </div>
       <p class="ftr-copy">© ٢٠٢٦ UNEX جميع الحقوق محفوظة.</p>
     </div>
   </footer>
@@ -676,11 +691,9 @@ const CDN='https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P
 const BASE=CDN+'hf_20261115_071307_1d0f42d5-b05f-4e21-bf76-f52fb4b12bb5.png';
 const SHEET=CDN+'hf_20261115_071304_55f839b8-7976-43af-8b07-b439c6be0936.png';
 const P=[
-  {t:'\u062c\u0627\u0643\u064a\u062a \u062c\u0644\u062f \u0623\u0633\u0648\u062f',nm:'\u062c\u0627\u0643\u064a\u062a \u062c\u0644\u062f \u0623\u0633\u0648\u062f',pr:'1,550 \u062c.\u0645',price:1550,sub:'\u062c\u0644\u062f \u0637\u0628\u064a\u0639\u064a \u00b7 \u0628\u0637\u0627\u0646\u0629 \u0642\u0637\u0646',col:'\u0623\u0633\u0648\u062f',img:'',th:'g-black-leather',sw:'#17181a',box:[640,120,420,470]},
-  {t:'\u062c\u0627\u0643\u064a\u062a \u062c\u0644\u062f \u0628\u0646\u064a',nm:'\u062c\u0627\u0643\u064a\u062a \u062c\u0644\u062f \u0628\u0646\u064a',pr:'1,550 \u062c.\u0645',price:1550,sub:'\u062c\u0644\u062f \u0637\u0628\u064a\u0639\u064a \u00b7 \u062a\u0641\u0635\u064a\u0644 \u0645\u0632\u062f\u0648\u062c',col:'\u0628\u0646\u064a',img:'',th:'g-brown-leather',sw:'#4a2f22',box:[640,120,420,470]},
-  {t:'\u062c\u0627\u0643\u064a\u062a \u0632\u064a\u062a\u064a',nm:'\u062c\u0627\u0643\u064a\u062a \u0632\u064a\u062a\u064a',pr:'1,250 \u062c.\u0645',price:1250,sub:'\u0642\u0645\u0627\u0634 \u00b7 \u0628\u0637\u0627\u0646\u0629 \u0642\u0637\u0646',col:'\u0632\u064a\u062a\u064a',img:'hero-olive-fig',th:'g-olive',sw:'#8b8f6a',box:[640,120,420,470]},
-  {t:'\u062c\u0627\u0643\u064a\u062a \u0623\u0633\u0648\u062f',nm:'\u062c\u0627\u0643\u064a\u062a \u0623\u0633\u0648\u062f',pr:'1,250 \u062c.\u0645',price:1250,sub:'\u0642\u0645\u0627\u0634 \u00b7 \u0628\u0637\u0627\u0646\u0629 \u0642\u0637\u0646',col:'\u0623\u0633\u0648\u062f',img:'hero-black-fig',th:'g-black',sw:'#20232a',box:[640,120,420,470]},
-  {t:'\u062c\u0627\u0643\u064a\u062a \u0628\u064a\u062c',nm:'\u062c\u0627\u0643\u064a\u062a \u0628\u064a\u062c',pr:'1,250 \u062c.\u0645',price:1250,sub:'\u0642\u0645\u0627\u0634 \u00b7 \u0628\u0637\u0627\u0646\u0629 \u0642\u0637\u0646',col:'\u0628\u064a\u062c',img:'hero-beige-fig',th:'g-beige',sw:'#d8bfa3',box:[640,120,420,470]}
+  {t:'جاكيت زيتي',nm:'جاكيت زيتي',pr:'1,250 ج.م',price:1250,sub:'قماش · بطانة قطن',col:'زيتي',img:'hero-olive-fig',th:'g-olive',sw:'#8b8f6a',box:[640,120,420,470]},
+  {t:'جاكيت أسود',nm:'جاكيت أسود',pr:'1,250 ج.م',price:1250,sub:'قماش · بطانة قطن',col:'أسود',img:'hero-black-fig',th:'g-black',sw:'#20232a',box:[640,120,420,470]},
+  {t:'جاكيت بيج',nm:'جاكيت بيج',pr:'1,250 ج.م',price:1250,sub:'قماش · بطانة قطن',col:'بيج',img:'hero-beige-fig',th:'g-beige',sw:'#d8bfa3',box:[640,120,420,470]}
 ];
 const N=P.length, PW=2048, PH=1360;
 // garment region on the plates (plate px): centre + width, used as the landing target
@@ -763,7 +776,7 @@ function layout(){
     L.vert=0; L.horiz=0; L.gap=0;
     L.baseW=baseW; L.baseH=baseH; L.cyChest=figTop+IH*.215; L.fcx=vw-14*u-baseW/2;
     L.q={front:{k:1,dx:0,dy:0,op:1},
-         back:{k:2,dx:-baseW*.75,dy:-20*u,op:.17},
+         back:{k:2,dx:-baseW*.75,dy:10*u,op:.17},
          next:{k:.92,dx:baseW*.96,dy:4*u,op:.55}};
     pos=[L.fcx]; cy=L.cyChest;
     wears.forEach(w=>{w.style.left=(PANEL.x+(PANEL.w-iw/ps)/2+shiftX/ps)+'px';w.style.width=(iw/ps)+'px';w.style.top=((figTop-oy)/ps)+'px';w.style.height=(IH/ps)+'px';const cutm='linear-gradient(to bottom,#000 '+(visH/ps)+'px,transparent '+(visH/ps)+'px)';w.style.webkitMaskImage=cutm;w.style.maskImage=cutm});
@@ -794,7 +807,7 @@ function makePk(i,slot){const el=document.createElement('div');el.className='pk'
 const prevT={};
 // the phone line: the crisp packshot is always the jacket in the hero, the one behind it is the
 // jacket he had on a moment ago, and the next one waits at the right edge.
-const Q=[0,1,2,3,4];let qEls=null;
+const Q=[0,1,2];let qEls=null;
 function qIdx(){const i=Q.indexOf(active);return i<0?0:i}
 function qLook(sl){const i=qIdx();
   return sl==='back'?Q[i]:(sl==='front'?Q[i]:Q[(i+1)%Q.length])}
@@ -928,7 +941,7 @@ function go(target,fromEl){
 }
 // autoplay: each look holds 2 s, then the next one swaps in; loops forever.
 // Paused while the visitor hovers a packshot / the cart pill / Shop Now, while dragging, and while the tab is hidden.
-const AUTO=[0,1,2,3,4];const HOLD=isPhone()?1500:1400;let timer=0,hovering=false,holding=false,auto=false,__still=location.search.indexOf('still')>-1;
+const AUTO=[0,1,2];const HOLD=isPhone()?1500:1400;let timer=0,hovering=false,holding=false,auto=false,__still=location.search.indexOf('still')>-1;
 function sched(){if(__still)return;clearTimeout(timer);if(!auto||hovering||holding||document.hidden)return;
   timer=setTimeout(()=>{if(performance.now()<userUntil)return sched();
     if(isPhone())advanceQueue();else go(AUTO[(AUTO.indexOf(active)+1)%AUTO.length])},Math.max(HOLD,userUntil-performance.now()))}
@@ -1294,9 +1307,7 @@ window.__settle=function(){document.getAnimations().forEach(function(a){try{a.fi
 (function(){
   var shot=document.getElementById('heroShot'), hero=document.getElementById('hero'), t=document.getElementById('title');
   if(!shot||!hero||!t) return;
-  var MAP={'جاكيت جلد أسود':'g-black-leather',
-           'جاكيت جلد بني':'g-brown-leather',
-           'جاكيت جلد زيتي':'g-green-leather'};
+  var MAP={};
   function sync(){
     var txt=(t.textContent||'').trim(), f=MAP[txt];
     if(f){shot.style.backgroundImage='url('+f+'.webp)';shot.classList.add('on');hero.classList.add('nofig')}
