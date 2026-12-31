@@ -1264,7 +1264,7 @@ window.__settle=function(){document.getAnimations().forEach(function(a){try{a.fi
   var coversEl = $('#covers');
   if (coversEl) {
     coversEl.innerHTML = CATS.map(function (c) {
-      var n = PRODUCTS.filter(function (p) { return p.cat === c.f; }).length;
+      var n = PRODUCTS.filter(function (p) { return !HIDDEN[p.id] && p.cat === c.f; }).length;
       return '<button class="cover" type="button" data-cat="' + c.f + '" aria-label="' + c.label + '" style="--z:' + c.z + ';--o:' + c.o + '">' +
         '<span class="cover-shard tl"></span><span class="cover-shard br"></span>' +
         '<span class="cover-media"><img src="' + c.img + '.webp" alt="' + c.label + '" width="820" height="1025" loading="lazy" decoding="async">' +
