@@ -688,6 +688,7 @@ function go(target,fromEl){
   busy=true;
   const oneStep=isPhone()&&qEls&&Q.indexOf(target)>=0&&Q.indexOf(target)===(qIdx()+1)%Q.length;
   const prev=active;active=target;
+  if(isPhone()){if(oneStep)rotateQueue();else fillRail()}
   const EO='cubic-bezier(.22,.61,.36,1)';
   if(reduce){wears[prev].classList.remove('on');wears[target].classList.add('on');
     titleEl.firstElementChild.textContent=P[target].t;priceEl.firstElementChild.textContent=P[target].pr;
@@ -732,7 +733,7 @@ function go(target,fromEl){
   const tk=++pillTok;setTimeout(()=>{if(tk===pillTok)setPill(target)},520);
   // rail refills with the next two looks, fading in from the right
   setTimeout(()=>{
-    if(isPhone()){if(oneStep)rotateQueue();else fillRail();return}
+    if(isPhone())return;
     fillRail();updDots();
     [...rail.children].forEach(el=>{const to=el.style.transform,from=prevT[el._p]||to.replace(/translate\(([-\d.]+)px/,(m,a)=>`translate(${+a+120*L.u}px`);
       el.animate([{transform:from},{transform:to}],{duration:460,easing:EO,fill:'backwards'})});
@@ -742,7 +743,7 @@ function go(target,fromEl){
 }
 // autoplay: each look holds 2 s, then the next one swaps in; loops forever.
 // Paused while the visitor hovers a packshot / the cart pill / Shop Now, while dragging, and while the tab is hidden.
-const AUTO=[0,1,2];const HOLD=isPhone()?2600:1400;let timer=0,hovering=false,holding=false,auto=false,__still=location.search.indexOf('still')>-1;
+const AUTO=[0,1,2];const HOLD=isPhone()?1500:1400;let timer=0,hovering=false,holding=false,auto=false,__still=location.search.indexOf('still')>-1;
 function sched(){if(__still)return;clearTimeout(timer);if(!auto||hovering||holding||document.hidden)return;
   timer=setTimeout(()=>{if(performance.now()<userUntil)return sched();
     if(isPhone())advanceQueue();else go(AUTO[(AUTO.indexOf(active)+1)%AUTO.length])},Math.max(HOLD,userUntil-performance.now()))}
