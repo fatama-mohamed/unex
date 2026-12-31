@@ -392,7 +392,7 @@ img{display:block}
 
 
 /* ---- the hero headline runs as its own rtl run: the closing letter of the accent word was dropped ---- */
-.title span{unicode-bidi:isolate;direction:rtl}
+.title span{unicode-bidi:isolate;direction:rtl;text-align:left}
 
 
 /* ---- an empty section: the grid keeps its frame and says so ---- */
@@ -428,6 +428,9 @@ img{display:block}
 #offer .o-pics{display:flex;gap:10px;flex:0 0 auto}
 #offer .o-pics img{width:clamp(84px,15vw,150px);aspect-ratio:4/5;object-fit:cover;border-radius:12px;border:3px solid rgba(255,255,255,.9);background:#fff}
 @media(max-width:640px){#offer .wrap{flex-direction:column;align-items:flex-start}#offer .o-pics{width:100%}}
+
+.pkx{position:absolute;display:none;gap:8px;z-index:4;pointer-events:none}
+.pkx i{display:block;width:40px;height:50px;border-radius:6px;background:#fff;box-shadow:0 1px 4px rgba(24,34,45,.10);background-repeat:no-repeat;background-position:center;background-size:contain;opacity:.92}
 </style>
 </head>
 <body>
@@ -458,7 +461,7 @@ img{display:block}
     <a class="shop" href="#">اشترى دلوقتى <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
   </section>
 
-  <div class="rail" id="rail"></div>
+  <div class="rail" id="rail"></div><div class="pkx" id="pkx" aria-hidden="true"></div>
   <div class="dots" id="dots"></div>
   <div class="scroller" aria-hidden="true"></div>
 
@@ -1257,6 +1260,25 @@ window.__settle=function(){document.getAnimations().forEach(function(a){try{a.fi
   Array.prototype.forEach.call(pn.querySelectorAll('button[data-cat]'), function(r){
     r.addEventListener('click', function(){ apply(r.getAttribute('data-cat')); close(); });
   });
+})();
+</script>
+
+<script>
+(function(){
+  var box=document.getElementById('pkx'); if(!box) return;
+  ['g-black-leather.webp','g-brown-leather.webp','g-green-leather.webp'].forEach(function(s){
+    var i=document.createElement('i'); i.style.backgroundImage='url('+s+')'; box.appendChild(i);
+  });
+  function place(){
+    if(innerWidth>819){box.style.display='none';return}
+    var tiles=[].slice.call(document.querySelectorAll('#rail .pk')), left=1e9, top=1e9, h=0;
+    tiles.forEach(function(t){var r=t.getBoundingClientRect(); if(r.width>2&&r.height>2){left=Math.min(left,r.left);top=Math.min(top,r.top);h=Math.max(h,r.height)}});
+    if(left===1e9){box.style.display='none';return}
+    box.style.display='flex';
+    box.style.top=(top+h/2-25)+'px';
+    box.style.right=(innerWidth-left+10)+'px';
+  }
+  place(); addEventListener('resize',place); setInterval(place,1200);
 })();
 </script>
 
