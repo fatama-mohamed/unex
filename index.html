@@ -149,27 +149,31 @@ img{display:block}
 .cat-label b{font-weight:600}
 .cat-label i{font-style:normal;font-size:12px;opacity:.95}
 
+.feats{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,2vw,26px);margin:clamp(18px,2.6vw,30px) 0 0;padding:0;list-style:none}
+.feats li{display:flex;flex-direction:column;gap:9px;font-family:var(--ar);font-size:13px;color:var(--ink);border-top:1px solid var(--line);padding-top:13px;line-height:1.4}
+.feats svg{width:22px;height:22px;opacity:.8}
+@media (max-width:640px){.feats{grid-template-columns:repeat(2,1fr);gap:10px 14px}.feats li{font-size:12.5px}}
 /* 03 collection */
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:clamp(18px,2.4vw,28px)}
 .chip{font-family:var(--ar);font-size:13.5px;color:var(--ink);border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
 .chip:hover{border-color:rgba(24,34,45,.32)}
 .chip.is-on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.shop-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.5vw,22px)}
-.card{background:var(--card);border:1px solid rgba(24,34,45,.08);display:flex;flex-direction:column;overflow:hidden}
-.card-media{overflow:hidden;background:#e9edf0}
-.card-media img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;transition:transform .7s var(--ease-out)}
-.card:hover .card-media img{transform:scale(1.035)}
-.card-b{padding:13px 13px 15px;display:flex;flex-direction:column;gap:9px;flex:1}
-.card h3{font-family:var(--ar);font-size:15px;font-weight:600;margin:0;line-height:1.5}
-.card .fab{font-size:12px;color:var(--muted);margin:0;line-height:1.6}
-.card .pr{font-family:'Inter',sans-serif;font-size:14px;font-weight:500;letter-spacing:-.01em;margin:0}
-.sizes{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto;padding-top:4px}
-.sizes button{font-family:'Inter',sans-serif;font-size:11.5px;min-width:29px;height:27px;padding:0 6px;border:1px solid var(--line);background:#fff;border-radius:2px;cursor:pointer;color:var(--ink);transition:background .2s,color .2s,border-color .2s}
-.sizes button:hover{border-color:rgba(24,34,45,.4)}
-.sizes button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.card .add{height:34px;border:1px solid var(--ink);background:var(--ink);color:#fff;font-family:var(--ar);font-size:13px;cursor:pointer;border-radius:2px;transition:opacity .2s}
-.card .add:hover{opacity:.85}
-.card .add[data-need="1"]{background:transparent;color:var(--ink)}
+.shop-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(22px,2.6vw,40px) clamp(10px,1.5vw,22px)}
+.card{background:transparent;border:0;display:flex;flex-direction:column;overflow:visible;cursor:pointer}
+.card-media{position:relative;overflow:hidden;background:#e9edf0;aspect-ratio:3/4}
+.card-media img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.22,.61,.36,1)}
+.card:hover .card-media img{transform:scale(1.045)}
+.card .quick{position:absolute;left:9px;right:9px;bottom:9px;height:38px;border:0;background:var(--ink);color:#fff;font-family:var(--ar);font-size:12.5px;border-radius:2px;cursor:pointer;opacity:0;transform:translateY(10px);transition:opacity .3s ease,transform .34s cubic-bezier(.22,.61,.36,1),background .2s;pointer-events:none}
+.card:hover .quick,.card.tap .quick{opacity:1;transform:none;pointer-events:auto}
+.card .quick:hover{background:#0d151d}
+.card-b{padding:13px 0 0;margin-top:13px;border-top:1px solid rgba(24,34,45,.10);display:flex;flex-direction:column;gap:4px;transition:border-top-color .4s}
+.card:hover .card-b{border-top-color:rgba(24,34,45,.30)}
+.card h3{font-family:var(--ar);font-size:14.5px;font-weight:600;margin:0;line-height:1.45}
+.card .fab{font-size:11.5px;color:var(--muted);margin:0;line-height:1.5}
+.card-row{display:flex;align-items:baseline;justify-content:space-between;gap:6px 10px;margin-top:5px;flex-wrap:wrap}
+.card .pr{font-family:'Inter',sans-serif;font-size:13.5px;font-weight:500;letter-spacing:-.01em;margin:0;font-variant-numeric:tabular-nums;white-space:nowrap}
+.size-line{font-family:'Inter',sans-serif;font-size:10.5px;letter-spacing:.14em;color:var(--muted);direction:ltr;opacity:.85;white-space:nowrap}
+@media (hover:none){.card:hover .card-media img{transform:none}.card:hover .card-b{border-top-color:rgba(24,34,45,.10)}}
 
 /* 04 craft */
 .craft{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(22px,4vw,56px);align-items:center}
@@ -218,10 +222,10 @@ img{display:block}
 .ftr-bottom{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:clamp(28px,4vw,52px);padding-top:18px;border-top:1px solid rgba(255,255,255,.12);color:#8e99a1;font-size:12px}
 .ftr .fine{color:#78838b;font-size:11.5px;line-height:1.8;max-width:62ch}
 .ftr-logo{height:34px;width:auto;display:block;margin:0 0 16px}
-.ftr-soc{display:flex;align-items:center;gap:16px;margin-top:16px}
-.ftr-soc a{display:inline-flex;align-items:center;gap:8px;padding:0;font-size:12.5px;color:#c8d0d6}
+.ftr-soc{display:flex;align-items:center;gap:10px;margin-top:18px}
+.ftr-soc a{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:0;font-size:12.5px;color:#c8d0d6;transition:color .2s,border-color .2s}
 .ftr-soc a:hover{color:#fff}
-.ftr-soc svg{width:17px;height:17px;flex:none}
+.ftr-soc svg{width:18px;height:18px;flex:none}
 
 /* cart drawer */
 .scrim{position:fixed;inset:0;background:rgba(12,18,24,.42);opacity:0;pointer-events:none;transition:opacity .35s;z-index:40}
@@ -314,7 +318,7 @@ img{display:block}
 
   <section class="copy">
     <div class="eyebrow">New season</div>
-    <h1 class="title mask" id="title"><span>جاكيت «زيتي»</span></h1>
+    <h1 class="title mask" id="title"><span>جاكيت زيتي</span></h1>
     <div class="price mask" id="price"><span>1,250 ج.م</span></div>
     <a class="shop" href="#">اتسوق <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
   </section>
@@ -325,7 +329,7 @@ img{display:block}
 
   <div class="pill" id="pill">
     <div class="thumb swapc" id="pThumb"></div>
-    <div class="meta swapc"><div class="nm" id="pName">بومبر «رمل»</div><div class="sub" id="pSub">قطن مبطّن</div></div>
+    <div class="meta swapc"><div class="nm" id="pName">بومبر رمل</div><div class="sub" id="pSub">قطن مبطّن</div></div>
     <div class="pr swapc" id="pPrice">2,550 ج.م</div>
     <button class="add" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3.5 5.5h9l-.7 8h-7.6z"/><path d="M6 7V4.6a2 2 0 0 1 4 0V7"/></svg>أضف للسلة</button>
   </div>
@@ -337,19 +341,14 @@ img{display:block}
     <div class="wrap">
       <div class="sec-head">
         <div class="sec-num"><span>٠١</span> الفكرة</div>
-        <p class="sec-note">اللي بنشتغل بيه، باختصار.</p>
       </div>
-      <div class="idea-grid">
-        <div>
-          <h2 class="disp">بنشتغل القطعة من أول القماش لآخر <em>خيط</em>.</h2>
-          <p>UNEX بتعمل جاكيتات وبناطيل شتوي بس: جلد طبيعي بنختاره بإيدينا، وقطن تقيل مبطّن بقَصّة واسعة. كل قطعة بتتقفل بسحّاب معدني وخياطة مزدوجة عند الأكتاف والكوع — مفيش لوجو كبير على الضهر ومفيش تفاصيل زيادة.</p>
-        </div>
-        <div>
-          <ul class="mini-list"><li>جلد طبيعي مدبوغ</li>
-          <li>بطانة قطن ١٠٠٪</li>
-          <li>خياطة مزدوجة</li></ul>
-        </div>
-      </div>
+      <h2 class="disp">بنشتغل القطعة من أول القماش لآخر <em>خيط</em>.</h2>
+      <ul class="feats">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><path d="M12 3 3 7.5 12 12l9-4.5z"/><path d="M3 12l9 4.5 9-4.5"/><path d="M3 16.5 12 21l9-4.5"/></svg><span>جلد طبيعي</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><path d="M8.5 4 5 5.8l1.4 3.4 1.6-.7V20h8V8.5l1.6.7L19 5.8 15.5 4a3.5 3.5 0 0 1-7 0z"/></svg><span>بطانة قطن</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><path d="M3 9h4M9.5 9h4M16 9h5"/><path d="M3 15h4M9.5 15h4M16 15h5"/></svg><span>خياطة مزدوجة</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><path d="M12 2v15"/><path d="M9 5h6M9 8h6M9 11h6M9 14h6"/><rect x="10" y="17.5" width="4" height="4.5" rx="1"/></svg><span>سحّاب معدن</span></li>
+      </ul>
     </div>
   </section>
 
@@ -357,7 +356,6 @@ img{display:block}
     <div class="wrap">
       <div class="sec-head">
         <div class="sec-num"><span>٠٢</span> الأقسام</div>
-        <p class="sec-note">ابدأ من اللي بتلبسه أكتر.</p>
       </div>
       <div class="cat-grid"><a class="cat" href="#collection" data-cat="jackets">
         <img src="c-jackets.webp" width="900" height="1200" alt="جاكيتات" loading="lazy" decoding="async">
@@ -378,7 +376,7 @@ img{display:block}
     <div class="wrap">
       <div class="sec-head">
         <div class="sec-num"><span>٠٣</span> المجموعة</div>
-        <p class="sec-note">١٢ قطعة معروضة هنا — كلها من شوت UNEX. الأسعار توضيحية.</p>
+        <p class="sec-note">١٢ قطعة من شوت UNEX.</p>
       </div>
       <div class="filters" role="group" aria-label="فلترة المجموعة">
         <button class="chip is-on" data-filter="all">الكل</button>
@@ -397,12 +395,10 @@ img{display:block}
         <div>
           <div class="sec-num"><span>٠٤</span> التفصيل</div>
           <h2 class="disp" style="margin-top:16px">التفصيل اللي مش باين في الصورة.</h2>
-          <p>البطانة قطن مش بوليستر. الخياطة مزدوجة عند الأكتاف والكوع. السحّاب معدني تقيل. والجلد الطبيعي بيظبط شكله مع الوقت على كتفك — بيبقى قطعتك انت، مش قطعة من الشوت.</p>
           <ul class="spec"><li><span>الجلد</span><b>طبيعي مدبوغ</b></li>
         <li><span>البطانة</span><b>قطن ١٠٠٪</b></li>
         <li><span>السحّاب</span><b>معدن تقيل</b></li>
         <li><span>الخياطة</span><b>مزدوجة</b></li></ul>
-          <p class="demo-note"><b>المواصفات دي توضيحية</b> — مكتوبة لشكل الصفحة، مش مواصفات متأكدة من المتجر.</p>
         </div>
       </div>
     </div>
@@ -431,16 +427,6 @@ img{display:block}
           <div class="field">
             <label for="f-city">المحافظة</label>
             <input id="f-city" name="city" type="text" autocomplete="address-level1" placeholder="القاهرة">
-          </div>
-          <div class="field">
-            <label for="f-size">المقاس</label>
-            <select id="f-size" name="size">
-              <option value="S">S</option>
-              <option value="M">M</option>
-              <option value="L" selected>L</option>
-              <option value="XL">XL</option>
-              <option value="XXL">XXL</option>
-            </select>
           </div>
           <div class="field wide">
             <label for="f-note">ملاحظات</label>
@@ -474,7 +460,7 @@ img{display:block}
       </details>
       <details>
         <summary>الدفع إزاي؟</summary>
-        <p>الطلب بيتأكد على واتساب الأول (٠١١٢٢٤٣٣٤٨٠)، وبعدها الدفع عند الاستلام أو تحويل. الصفحة دي عرض تصميمي: مفيش دفع أونلاين.</p>
+        <p>الطلب بيتأكد على واتساب الأول، وبعدها الدفع عند الاستلام أو تحويل. الصفحة دي عرض تصميمي: مفيش دفع أونلاين.</p>
       </details></div>
     </div>
   </section>
@@ -486,11 +472,11 @@ img{display:block}
           <img class="ftr-logo" src="logo-light.webp" alt="UNEX" width="132" height="34">
           <p>القاهرة، مصر.</p>
           <div class="ftr-soc">
-            <a href="https://www.instagram.com/unexcityactive/" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg><span>@unexcityactive</span>
+            <a href="https://www.instagram.com/unexcityactive/" target="_blank" rel="noopener" aria-label="إنستجرام UNEX">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
             </a>
             <a href="https://wa.me/201122433480" target="_blank" rel="noopener" aria-label="واتساب UNEX">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.6-4.4A8.4 8.4 0 1 1 20.5 11.6z"/><path d="M9 9.2c0 3 2.3 5.3 5.2 5.3.6 0 1.2-.5 1.2-1.1l-1.5-.8-.9.9c-1-.4-1.8-1.2-2.2-2.2l.9-.9-.8-1.5c-.7 0-1.1.6-1.1 1.2z" fill="currentColor" stroke="none"/></svg><span>01122433480</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.6-4.4A8.4 8.4 0 1 1 20.5 11.6z"/><path d="M9 9.2c0 3 2.3 5.3 5.2 5.3.6 0 1.2-.5 1.2-1.1l-1.5-.8-.9.9c-1-.4-1.8-1.2-2.2-2.2l.9-.9-.8-1.5c-.7 0-1.1.6-1.1 1.2z" fill="currentColor" stroke="none"/></svg>
             </a>
           </div>
         </div>
@@ -543,11 +529,11 @@ const CDN='https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P
 const BASE=CDN+'hf_20261115_071307_1d0f42d5-b05f-4e21-bf76-f52fb4b12bb5.png';
 const SHEET=CDN+'hf_20261115_071304_55f839b8-7976-43af-8b07-b439c6be0936.png';
 const P=[
-  {t:'جاكيت «زيتي»',nm:'جاكيت «زيتي»',pr:'1,250 ج.م',price:1250,sub:'قماش · بطانة قطن',col:'زيتي',img:'hero-olive-fig',th:'g-olive',sw:'#8b8f6a',box:[640,120,420,470]},
-  {t:'جاكيت «أسود»',nm:'جاكيت «أسود»',pr:'1,250 ج.م',price:1250,sub:'قماش · بطانة قطن',col:'أسود',img:'hero-black-fig',th:'g-black',sw:'#20232a',box:[640,120,420,470]},
-  {t:'جاكيت «بيج»',nm:'جاكيت «بيج»',pr:'1,250 ج.م',price:1250,sub:'قماش · بطانة قطن',col:'بيج',img:'hero-beige-fig',th:'g-beige',sw:'#d8bfa3',box:[640,120,420,470]},
-  {t:'جاكيت جلد «بني»',nm:'جاكيت جلد «بني»',pr:'1,550 ج.م',price:1550,sub:'جلد طبيعي · تفصيل مزدوج',col:'بني',img:'hero-olive-fig',th:'g-brown-leather',sw:'#4a2f22',box:[640,120,420,470]},
-  {t:'جاكيت جلد «أسود»',nm:'جاكيت جلد «أسود»',pr:'1,550 ج.م',price:1550,sub:'جلد طبيعي · بطانة قطن',col:'أسود',img:'hero-olive-fig',th:'g-black-leather',sw:'#17181a',box:[640,120,420,470]}
+  {t:'جاكيت زيتي',nm:'جاكيت زيتي',pr:'1,250 ج.م',price:1250,sub:'قماش · بطانة قطن',col:'زيتي',img:'hero-olive-fig',th:'g-olive',sw:'#8b8f6a',box:[640,120,420,470]},
+  {t:'جاكيت أسود',nm:'جاكيت أسود',pr:'1,250 ج.م',price:1250,sub:'قماش · بطانة قطن',col:'أسود',img:'hero-black-fig',th:'g-black',sw:'#20232a',box:[640,120,420,470]},
+  {t:'جاكيت بيج',nm:'جاكيت بيج',pr:'1,250 ج.م',price:1250,sub:'قماش · بطانة قطن',col:'بيج',img:'hero-beige-fig',th:'g-beige',sw:'#d8bfa3',box:[640,120,420,470]},
+  {t:'جاكيت جلد بني',nm:'جاكيت جلد بني',pr:'1,550 ج.م',price:1550,sub:'جلد طبيعي · تفصيل مزدوج',col:'بني',img:'hero-olive-fig',th:'g-brown-leather',sw:'#4a2f22',box:[640,120,420,470]},
+  {t:'جاكيت جلد أسود',nm:'جاكيت جلد أسود',pr:'1,550 ج.م',price:1550,sub:'جلد طبيعي · بطانة قطن',col:'أسود',img:'hero-olive-fig',th:'g-black-leather',sw:'#17181a',box:[640,120,420,470]}
 ];
 const N=P.length, PW=2048, PH=1360;
 // garment region on the plates (plate px): centre + width, used as the landing target
@@ -614,7 +600,9 @@ function layout(){
     const w0=P[0].box[2]*s, x1=vw-m-w0;
     pos=[x1]; L.vert=1; L.gap=gap;
     cy=top+avail*.36;
-    const figTop=Math.max(top,vh*0.36), figW=vw*0.73, figH=figW*2.92, cutCss=(vh-53)-figTop;
+    const cut=vh-53;
+    const figTop=Math.min(Math.max(top+26*u,vh*0.26),cut-320);
+    const figW=Math.min((cut-figTop)/2.92,vw*0.52), figH=figW*2.92, cutCss=cut-figTop;
     wears.forEach(w=>{w.style.left=PANEL.x+'px';w.style.width=PANEL.w+'px';w.style.top=((figTop-oy)/ps)+'px';w.style.height=(figH/ps)+'px';const cut='linear-gradient(to bottom,#000 '+(cutCss/ps)+'px,transparent '+(cutCss/ps)+'px)';w.style.webkitMaskImage=cut;w.style.maskImage=cut});
     L.dots=[vw/2-34*u, top+avail-26];
   }
@@ -641,7 +629,7 @@ function place(el,slot){pkSprite(el,el._p,L.s);const [x,y]=slotXY(slot,el._p);el
 function makePk(i,slot){const el=document.createElement('div');el.className='pk';el._p=i;el.setAttribute('role','button');el.setAttribute('aria-label','Try on '+P[i].t);
   el.addEventListener('click',e=>{e.stopPropagation();if(!dragMoved){userNav();go(el._p,el)}});rail.appendChild(el);place(el,slot);return el}
 const prevT={};
-function fillRail(){rail.querySelectorAll('.pk').forEach(e=>{prevT[e._p]=e.style.transform});rail.innerHTML='';for(var i=0;i<N;i++)makePk(i,i)}
+function fillRail(){rail.querySelectorAll('.pk').forEach(e=>{prevT[e._p]=e.style.transform});rail.innerHTML='';makePk((active+1)%N,0)}
 
 // text roll inside a mask
 function roll(el,txt,t0){
@@ -679,34 +667,20 @@ function go(target,fromEl){
   const wo=wears[prev],wn=wears[target];
   wears.forEach(w=>w.style.zIndex='');wo.style.zIndex=1;wn.style.zIndex=2;
   wn.classList.add('on');
-  wn.animate([{opacity:0},{opacity:1}],{duration:640,delay:350,easing:'cubic-bezier(.45,0,.25,1)',fill:'backwards'})
-    .finished.then(()=>{if(active!==prev){wo.classList.remove('on');wo.style.opacity='0'}}).catch(()=>{});
+  // he never moves or dims: the shots are the same body pixel for pixel, so the two cross-fade
+  // together and only the jacket colour changes on him.
+  const XF={duration:560,easing:'cubic-bezier(.4,0,.2,1)',fill:'both'};
+  wn.animate([{opacity:0},{opacity:1}],XF);
+  wo.animate([{opacity:1},{opacity:0}],XF).finished
+    .then(()=>{if(active!==prev){wo.classList.remove('on');wo.getAnimations().forEach(a=>a.cancel())}}).catch(()=>{});
   setTimeout(()=>{write(titleEl,P[target].t);roll(priceEl,P[target].pr,0);fitTitle();if(!reduce)priceEl.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:420,delay:120,easing:'cubic-bezier(.22,.61,.36,1)',fill:'backwards'})},110);
-  // the packshot lifts out of the rail and glides onto his torso, then melts into the worn jacket
-  let fly=(fromEl&&fromEl._p===target)?fromEl:[...rail.children].find(e=>e._p===target);
-  let spawned=false;
-  if(!fly){fly=makePk(target,0);spawned=true}
-  rail.querySelectorAll('.pk').forEach(e=>{if(e!==fly)e.animate([{opacity:1},{opacity:0}],{duration:200,delay:100,fill:'forwards'})});
-  fly.classList.add('fly');
-  const [fx0,fy0]=slotXY(fly._slot,target), fbw=P[target].box[2], fbh=P[target].box[3];
-  hero.appendChild(fly);
-  // where the worn jacket actually sits: the photo is object-fit:contain, 50% 100%
-  const wEl=wears[target], wr=wEl.getBoundingClientRect();
-  const natW=522, natH=1524, kf=Math.min(wr.width/natW,wr.height/natH);
-  const iw=natW*kf, ih=natH*kf, ix=wr.left+(wr.width-iw)/2, iy=wr.top+(wr.height-ih);
-  const jcx=ix+iw*0.50, jcy=iy+ih*0.295, jw=iw*0.94;
-  const kk=jw/(fbw*L.s), ftx=jcx-fbw*L.s/2, fty=jcy-fbh*L.s/2;
-  fly.style.transformOrigin='50% 50%';
-  fly.animate([{transform:`translate(${fx0}px,${fy0}px) scale(1)`},{transform:`translate(${ftx}px,${fty}px) scale(${kk})`}],
-    {duration:800,delay:50,easing:'cubic-bezier(.22,.9,.3,1)',fill:'forwards'});
-  fly.animate([{opacity:spawned?0:1},{opacity:1,offset:.18},{opacity:1,offset:.45},{opacity:.6,offset:.72},{opacity:0}],
-    {duration:860,delay:50,easing:'ease-in-out',fill:'forwards'}).finished.then(()=>fly.remove()).catch(()=>fly.remove());
+  // (the packshot no longer flies over him: the jacket just changes on his body)
   const tk=++pillTok;setTimeout(()=>{if(tk===pillTok)setPill(target)},520);
   // rail refills with the next two looks, fading in from the right
   setTimeout(()=>{
     fillRail();updDots();
-    [...rail.children].forEach(el=>{const to=el.style.transform,from=prevT[el._p]||to.replace(/translate\(([-\d.]+)px/,(m,a)=>`translate(${+a+45*L.u}px`);
-      el.animate([{transform:from},{transform:to}],{duration:350,easing:EO,fill:'backwards'})});
+    [...rail.children].forEach(el=>{const to=el.style.transform,from=prevT[el._p]||to.replace(/translate\(([-\d.]+)px/,(m,a)=>`translate(${+a+120*L.u}px`);
+      el.animate([{transform:from},{transform:to}],{duration:460,easing:EO,fill:'backwards'})});
   },600);
   clearTimeout(timer);
   setTimeout(()=>{busy=false;if(queued){const q=queued;queued=null;go(q[0],q[1])}else sched()},1150);
@@ -809,7 +783,7 @@ window.__settle=function(){document.getAnimations().forEach(function(a){try{a.fi
 })();
 })();
 </script>
-<script>window.UNEX_PRODUCTS=[{"id": "olive-bomber", "name": "بومبر «سيدج»", "cat": "jackets", "catLabel": "جاكيتات", "price": 2450, "fabric": "قطن مبطّن · قَصّة واسعة", "img": "p-olive-bomber", "sizes": ["S", "M", "L", "XL", "XXL"], "colors": [{"n": "سيدج", "h": "#8b8b62"}, {"n": "أسود", "h": "#141414"}], "desc": "بومبر قطن تقيل بلون سيدج، بياقة عالية وسحّاب معدني. واسع من غير ما يبقى مبلبلة، وبيستحمل الشتا."}, {"id": "green-leather", "name": "جاكيت جلد «زيتي»", "cat": "jackets", "catLabel": "جاكيتات", "price": 4200, "fabric": "جلد طبيعي · بطانة قطن", "img": "p-green-leather", "sizes": ["M", "L", "XL", "XXL"], "colors": [{"n": "زيتي", "h": "#3f4a37"}, {"n": "أسود", "h": "#141414"}], "desc": "جاكيت جلد طبيعي بلون زيتي غامق. قَصّة مستقيمة، بطانة قطن، وسحّاب معدني تقيل. الجلد بيظبط على كتفك مع الوقت."}, {"id": "black-leather", "name": "جاكيت جلد «ليل»", "cat": "jackets", "catLabel": "جاكيتات", "price": 4350, "fabric": "جلد طبيعي مدبوغ · بطانة قطن", "img": "p-black-leather", "sizes": ["M", "L", "XL", "XXL"], "colors": [{"n": "أسود", "h": "#111"}, {"n": "بني غامق", "h": "#3a2b22"}], "desc": "القطعة الأساسية في الكابسول. جلد طبيعي أسود، بياقة مقلوبة وسحّاب مخفي. بتلبسها فوق تيشيرت أو قميص وتقفل اللوك."}, {"id": "brown-leather", "name": "جاكيت جلد «بني»", "cat": "jackets", "catLabel": "جاكيتات", "price": 3950, "fabric": "جلد طبيعي · تفصيل مزدوج", "img": "p-brown-leather", "sizes": ["M", "L", "XL", "XXL"], "colors": [{"n": "بني", "h": "#4a2f22"}, {"n": "أسود", "h": "#141414"}], "desc": "بني دافي بلمعة خفيفة، بياخد شكل أحسن كل ما تلبسه أكتر. خياطة مزدوجة عند الأكتاف والكوع."}, {"id": "brown-bomber", "name": "بومبر «بني»", "cat": "jackets", "catLabel": "جاكيتات", "price": 2650, "fabric": "قطن تقيل · بطانة مبطّنة", "img": "p-brown-bomber", "sizes": ["S", "M", "L", "XL"], "colors": [{"n": "بني", "h": "#6a4a33"}], "desc": "بومبر بقَصّة واسعة ولون بني محروق. مبطّن من جوه، بيستحمل برد القاهرة الصبح."}, {"id": "sand-bomber", "name": "بومبر «رمل»", "cat": "jackets", "catLabel": "جاكيتات", "price": 2550, "fabric": "قطن مبطّن · سحّاب معدني", "img": "p-sand-bomber", "sizes": ["S", "M", "L", "XL"], "colors": [{"n": "رمل", "h": "#cbb59a"}], "desc": "لون رمل هادي بيطلع أحسن مع أسود ودنيم غامق. قَصّة واسعة وكتف مسطّح."}, {"id": "black-bomber", "name": "بومبر «أسود»", "cat": "jackets", "catLabel": "جاكيتات", "price": 2750, "fabric": "قطن تقيل · تفصيل مزدوج", "img": "p-black-bomber", "sizes": ["S", "M", "L", "XL", "XXL"], "colors": [{"n": "أسود", "h": "#111"}], "desc": "بومبر أسود مطفي، تفصيل بسيط من غير زحمة. القطعة اللي تلبسها كل يوم ومش بتبان مكررة."}, {"id": "denim-hoodie", "name": "هودي دنيم", "cat": "denim", "catLabel": "دنيم", "price": 1850, "fabric": "دنيم مغسول · نصف سحّاب", "img": "p-denim-hoodie", "sizes": ["S", "M", "L", "XL"], "colors": [{"n": "أزرق مغسول", "h": "#7f97b0"}], "desc": "هودي دنيم بنصف سحّاب وكابوشة. مغسول قبل ما توصلك، فبيجي طري من أول لبسة."}, {"id": "brown-trouser", "name": "بنطال سويت «بني»", "cat": "trousers", "catLabel": "بناطيل", "price": 950, "fabric": "قطن مبطن · قَصّة واسعة", "img": "p-brown-trouser", "sizes": ["S", "M", "L", "XL"], "colors": [{"n": "بني", "h": "#5a3a2c"}, {"n": "أسود", "h": "#141414"}], "desc": "بنطال سويت تقيل بقَصّة واسعة ورباط خصر. بيقع على الحذاء صح من غير تعديل."}, {"id": "navy-trouser", "name": "بنطال سويت «كحلي»", "cat": "trousers", "catLabel": "بناطيل", "price": 950, "fabric": "قطن مبطن · قَصّة واسعة", "img": "p-navy-trouser", "sizes": ["S", "M", "L", "XL"], "colors": [{"n": "كحلي", "h": "#22304a"}], "desc": "كحلي غامق بيتماشى مع الجلد الأسود والبني. نفس قَصّة البنطال البني، خامة تقيلة."}, {"id": "grey-trouser", "name": "بنطال سويت «رمادي»", "cat": "trousers", "catLabel": "بناطيل", "price": 890, "fabric": "قطن مبطن · قَصّة واسعة", "img": "p-grey-trouser", "sizes": ["S", "M", "L", "XL"], "colors": [{"n": "رمادي فاتح", "h": "#c9c4b8"}], "desc": "رمادي فاتح بلمسة دافية. أسهل بنطال تلبسه مع أي جاكيت في الكابسول."}, {"id": "wine-trouser", "name": "بنطال سويت «نبيتي»", "cat": "trousers", "catLabel": "بناطيل", "price": 950, "fabric": "قطن مبطن · قَصّة واسعة", "img": "p-wine-trouser", "sizes": ["S", "M", "L", "XL"], "colors": [{"n": "نبيتي", "h": "#5e1b25"}], "desc": "نبيتي غامق، لون UNEX الأساسي. بيقفل اللوك مع بومبر أسود أو جاكيت جلد."}];</script>
+<script>window.UNEX_PRODUCTS=[{"id": "olive-bomber", "name": "بومبر سيدج", "cat": "jackets", "catLabel": "جاكيتات", "price": 2450, "fabric": "قطن مبطّن · قَصّة واسعة", "img": "p-olive-bomber", "sizes": ["S", "M", "L", "XL", "XXL"], "colors": [{"n": "سيدج", "h": "#8b8b62"}, {"n": "أسود", "h": "#141414"}], "desc": "بومبر قطن تقيل بلون سيدج، بياقة عالية وسحّاب معدني. واسع من غير ما يبقى مبلبلة، وبيستحمل الشتا."}, {"id": "green-leather", "name": "جاكيت جلد زيتي", "cat": "jackets", "catLabel": "جاكيتات", "price": 4200, "fabric": "جلد طبيعي · بطانة قطن", "img": "p-green-leather", "sizes": ["M", "L", "XL", "XXL"], "colors": [{"n": "زيتي", "h": "#3f4a37"}, {"n": "أسود", "h": "#141414"}], "desc": "جاكيت جلد طبيعي بلون زيتي غامق. قَصّة مستقيمة، بطانة قطن، وسحّاب معدني تقيل. الجلد بيظبط على كتفك مع الوقت."}, {"id": "black-leather", "name": "جاكيت جلد ليل", "cat": "jackets", "catLabel": "جاكيتات", "price": 4350, "fabric": "جلد طبيعي مدبوغ · بطانة قطن", "img": "p-black-leather", "sizes": ["M", "L", "XL", "XXL"], "colors": [{"n": "أسود", "h": "#111"}, {"n": "بني غامق", "h": "#3a2b22"}], "desc": "القطعة الأساسية في الكابسول. جلد طبيعي أسود، بياقة مقلوبة وسحّاب مخفي. بتلبسها فوق تيشيرت أو قميص وتقفل اللوك."}, {"id": "brown-leather", "name": "جاكيت جلد بني", "cat": "jackets", "catLabel": "جاكيتات", "price": 3950, "fabric": "جلد طبيعي · تفصيل مزدوج", "img": "p-brown-leather", "sizes": ["M", "L", "XL", "XXL"], "colors": [{"n": "بني", "h": "#4a2f22"}, {"n": "أسود", "h": "#141414"}], "desc": "بني دافي بلمعة خفيفة، بياخد شكل أحسن كل ما تلبسه أكتر. خياطة مزدوجة عند الأكتاف والكوع."}, {"id": "brown-bomber", "name": "بومبر بني", "cat": "jackets", "catLabel": "جاكيتات", "price": 2650, "fabric": "قطن تقيل · بطانة مبطّنة", "img": "p-brown-bomber", "sizes": ["S", "M", "L", "XL"], "colors": [{"n": "بني", "h": "#6a4a33"}], "desc": "بومبر بقَصّة واسعة ولون بني محروق. مبطّن من جوه، بيستحمل برد القاهرة الصبح."}, {"id": "sand-bomber", "name": "بومبر رمل", "cat": "jackets", "catLabel": "جاكيتات", "price": 2550, "fabric": "قطن مبطّن · سحّاب معدني", "img": "p-sand-bomber", "sizes": ["S", "M", "L", "XL"], "colors": [{"n": "رمل", "h": "#cbb59a"}], "desc": "لون رمل هادي بيطلع أحسن مع أسود ودنيم غامق. قَصّة واسعة وكتف مسطّح."}, {"id": "black-bomber", "name": "بومبر أسود", "cat": "jackets", "catLabel": "جاكيتات", "price": 2750, "fabric": "قطن تقيل · تفصيل مزدوج", "img": "p-black-bomber", "sizes": ["S", "M", "L", "XL", "XXL"], "colors": [{"n": "أسود", "h": "#111"}], "desc": "بومبر أسود مطفي، تفصيل بسيط من غير زحمة. القطعة اللي تلبسها كل يوم ومش بتبان مكررة."}, {"id": "denim-hoodie", "name": "هودي دنيم", "cat": "denim", "catLabel": "دنيم", "price": 1850, "fabric": "دنيم مغسول · نصف سحّاب", "img": "p-denim-hoodie", "sizes": ["S", "M", "L", "XL"], "colors": [{"n": "أزرق مغسول", "h": "#7f97b0"}], "desc": "هودي دنيم بنصف سحّاب وكابوشة. مغسول قبل ما توصلك، فبيجي طري من أول لبسة."}, {"id": "brown-trouser", "name": "بنطال سويت بني", "cat": "trousers", "catLabel": "بناطيل", "price": 950, "fabric": "قطن مبطن · قَصّة واسعة", "img": "p-brown-trouser", "sizes": ["S", "M", "L", "XL"], "colors": [{"n": "بني", "h": "#5a3a2c"}, {"n": "أسود", "h": "#141414"}], "desc": "بنطال سويت تقيل بقَصّة واسعة ورباط خصر. بيقع على الحذاء صح من غير تعديل."}, {"id": "navy-trouser", "name": "بنطال سويت كحلي", "cat": "trousers", "catLabel": "بناطيل", "price": 950, "fabric": "قطن مبطن · قَصّة واسعة", "img": "p-navy-trouser", "sizes": ["S", "M", "L", "XL"], "colors": [{"n": "كحلي", "h": "#22304a"}], "desc": "كحلي غامق بيتماشى مع الجلد الأسود والبني. نفس قَصّة البنطال البني، خامة تقيلة."}, {"id": "grey-trouser", "name": "بنطال سويت رمادي", "cat": "trousers", "catLabel": "بناطيل", "price": 890, "fabric": "قطن مبطن · قَصّة واسعة", "img": "p-grey-trouser", "sizes": ["S", "M", "L", "XL"], "colors": [{"n": "رمادي فاتح", "h": "#c9c4b8"}], "desc": "رمادي فاتح بلمسة دافية. أسهل بنطال تلبسه مع أي جاكيت في الكابسول."}, {"id": "wine-trouser", "name": "بنطال سويت نبيتي", "cat": "trousers", "catLabel": "بناطيل", "price": 950, "fabric": "قطن مبطن · قَصّة واسعة", "img": "p-wine-trouser", "sizes": ["S", "M", "L", "XL"], "colors": [{"n": "نبيتي", "h": "#5e1b25"}], "desc": "نبيتي غامق، لون UNEX الأساسي. بيقفل اللوك مع بومبر أسود أو جاكيت جلد."}];</script>
 <script>
 (function () {
   var PRODUCTS = window.UNEX_PRODUCTS || [];
@@ -898,38 +872,29 @@ window.__settle=function(){document.getAnimations().forEach(function(a){try{a.fi
 
   /* ---------- grid ---------- */
   function card(p) {
-    var sizes = p.sizes.map(function (s) { return '<button data-size="' + s + '">' + s + '</button>'; }).join('');
     return '<article class="card" data-cat="' + p.cat + '">' +
-      '<div class="card-media"><img src="' + p.img + '.webp" alt="' + p.name + '" loading="lazy" decoding="async" width="820" height="1025"></div>' +
-      '<div class="card-b"><h3>' + p.name + '</h3><p class="fab">' + p.fabric + '</p><p class="pr">' + money(p.price) + '</p>' +
-      '<div class="sizes" data-id="' + p.id + '">' + sizes + '</div>' +
-      '<button class="add" type="button">أضف للسلة</button></div></article>';
+      '<div class="card-media"><img src="' + p.img + '.webp" alt="' + p.name + '" loading="lazy" decoding="async" width="820" height="1025">' +
+      '<button class="quick" type="button">أضف للسلة</button></div>' +
+      '<div class="card-b"><h3>' + p.name + '</h3><p class="fab">' + p.fabric + '</p>' +
+      '<div class="card-row"><p class="pr">' + money(p.price) + '</p><span class="size-line">' + p.sizes.join(' · ') + '</span></div>' +
+      '</div></article>';
   }
 
   function render(filter) {
     var list = PRODUCTS.filter(function (p) { return filter === 'all' || p.cat === filter; });
     var grid = $('#grid');
     grid.innerHTML = list.map(card).join('');
-    $$('.sizes', grid).forEach(function (box) {
-      var id = box.dataset.id;
-      var p = PRODUCTS.filter(function (x) { return x.id === id; })[0];
-      $$('button', box).forEach(function (b) {
-        b.onclick = function () {
-          $$('button', box).forEach(function (x) { x.classList.remove('on'); });
-          b.classList.add('on'); box.dataset.picked = b.dataset.size;
-          var add = box.parentNode.querySelector('.add'); add.dataset.need = '0';
-        };
-      });
-      var add = box.parentNode.querySelector('.add');
-      add.onclick = function () {
-        var size = box.dataset.picked;
-        if (!size) {
-          add.dataset.need = '1'; add.textContent = 'اختار المقاس';
-          setTimeout(function () { add.dataset.need = '0'; add.textContent = 'أضف للسلة'; }, 1800);
-          return;
-        }
-        addLine({ id: p.id, name: p.name, price: p.price, size: size, color: (p.colors && p.colors[0] && p.colors[0].n) || '', img: p.img });
+    $$('.card', grid).forEach(function (c, i) {
+      var p = list[i], q = c.querySelector('.quick');
+      q.onclick = function (e) {
+        e.stopPropagation();
+        addLine({ id: p.id, name: p.name, price: p.price, size: '', color: (p.colors && p.colors[0] && p.colors[0].n) || '', img: p.img });
         toast('اتضافت للسلة');
+      };
+      c.querySelector('.card-media').onclick = function () {
+        $$('.card', grid).forEach(function (x) { if (x !== c) x.classList.remove('tap'); });
+        c.classList.add('tap');
+        clearTimeout(c._t); c._t = setTimeout(function () { c.classList.remove('tap'); }, 3200);
       };
     });
   }
