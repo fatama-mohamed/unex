@@ -405,6 +405,29 @@ img{display:block}
 /* ---- the sections panel covers the hero button; nothing of it may peek out beside the panel ---- */
 .hero.panelOpen .shop{opacity:0;pointer-events:none}
 
+
+/* --- shipping table --- */
+#shipping .ship{background:var(--nav);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+#shipping table{width:100%;border-collapse:collapse;font-size:14px}
+#shipping th,#shipping td{padding:13px 16px;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}
+#shipping thead th{font-size:12px;letter-spacing:.04em;color:var(--muted);font-weight:600;background:rgba(24,34,45,.04)}
+#shipping td.zone{color:var(--ink);line-height:1.5}
+#shipping td.cost{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+#shipping td.time{color:var(--muted);white-space:nowrap}
+#shipping tr:last-child td{border-bottom:0}
+#shipping .ship-note{margin-top:14px;font-size:13px;color:var(--muted);line-height:1.7}
+/* --- offer band --- */
+#offer{background:#E11D2E;color:#fff;padding:clamp(26px,4vw,54px) 0;margin-top:clamp(30px,5vw,60px)}
+#offer .wrap{display:flex;align-items:center;gap:clamp(18px,3vw,44px);flex-wrap:wrap;justify-content:space-between}
+#offer .o-k{font-size:12px;letter-spacing:.14em;opacity:.85;margin-bottom:10px}
+#offer h2{font-size:clamp(26px,4.4vw,46px);margin:0;color:#fff}
+#offer .o-sub{margin:10px 0 0;font-size:14px;opacity:.9}
+#offer .o-price{font-size:clamp(30px,5vw,54px);font-weight:800;margin-top:12px;font-variant-numeric:tabular-nums}
+#offer .o-price span{font-size:.45em;font-weight:600;margin-right:6px}
+#offer .o-btn{margin-top:18px;background:#fff;color:#E11D2E;border:0;border-radius:999px;padding:13px 26px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
+#offer .o-pics{display:flex;gap:10px;flex:0 0 auto}
+#offer .o-pics img{width:clamp(84px,15vw,150px);aspect-ratio:4/5;object-fit:cover;border-radius:12px;border:3px solid rgba(255,255,255,.9);background:#fff}
+@media(max-width:640px){#offer .wrap{flex-direction:column;align-items:flex-start}#offer .o-pics{width:100%}}
 </style>
 </head>
 <body>
@@ -475,6 +498,24 @@ img{display:block}
     </div>
   </section>
 
+
+  <section id="offer">
+    <div class="wrap">
+      <div>
+        <div class="o-k">عرض الكابسول</div>
+        <h2 class="disp">تلاتة على جبل واحد.</h2>
+        <p class="o-sub">٣ شراويل، قطن تقيل، سعر واحد</p>
+        <div class="o-price">1,399 <span>ج.م</span></div>
+        <button class="o-btn" data-goto="trousers">شوف الشراويل</button>
+      </div>
+      <div class="o-pics">
+        <img src="p-navy-trouser.webp" alt="بنطال كحلي" loading="lazy" decoding="async">
+        <img src="p-wine-trouser.webp" alt="بنطال نبيتي" loading="lazy" decoding="async">
+        <img src="p-grey-trouser.webp" alt="بنطال رمادي" loading="lazy" decoding="async">
+      </div>
+    </div>
+  </section>
+
   <section class="sec" id="craft">
     <div class="wrap">
       <div class="craft">
@@ -488,6 +529,33 @@ img{display:block}
         <li><span>الخياطة</span><b>مزدوجة</b></li></ul>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="sec" id="shipping">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-num"><span>٠٥</span> الشحن</div>
+        <p class="sec-note">أسعار الشحن لكل محافظة، والتسليم ٢٤ لـ٤٨ ساعة.</p>
+      </div>
+      <div class="ship">
+        <table>
+          <thead><tr><th>المنطقة</th><th>السعر</th><th>التسليم</th></tr></thead>
+          <tbody>
+            <tr><td class="zone">مترو</td><td class="cost">65 ج.م</td><td class="time">24 ساعة</td></tr>
+            <tr><td class="zone">القاهرة والجيزة</td><td class="cost">75 ج.م</td><td class="time">24 ساعة</td></tr>
+            <tr><td class="zone">القاهرة الكبرى وضواحيها</td><td class="cost">80 ج.م</td><td class="time">24 ساعة</td></tr>
+            <tr><td class="zone">العبور، مدينتي، الشروق، بدر، العاشر من رمضان، الصف، أطفيح، حلوان الجديدة، المستقبل</td><td class="cost">85 ج.م</td><td class="time">24 ساعة</td></tr>
+            <tr><td class="zone">الإسكندرية، الإسماعيلية، السويس، بورسعيد</td><td class="cost">90 ج.م</td><td class="time">24–48 ساعة</td></tr>
+            <tr><td class="zone">الدقهلية، الغربية، الشرقية، دمياط، كفر الشيخ، البحيرة، المنوفية</td><td class="cost">95 ج.م</td><td class="time">24–48 ساعة</td></tr>
+            <tr><td class="zone">الفيوم، بني سويف، المنيا، أسيوط، سوهاج، قنا، الأقصر، أسوان</td><td class="cost">105 ج.م</td><td class="time">24–48 ساعة</td></tr>
+            <tr><td class="zone">مرسى مطروح، الغردقة، الساحل الشمالي، العلمين، سيدي عبد الرحمن، مدينة الحمام</td><td class="cost">115 ج.م</td><td class="time">24–48 ساعة</td></tr>
+            <tr><td class="zone">شرم الشيخ</td><td class="cost">130 ج.م</td><td class="time">24–48 ساعة</td></tr>
+            <tr><td class="zone">سفاجا، رأس غارب، مرسى علم، خليج مكادي، دهب، الطور</td><td class="cost">135 ج.م</td><td class="time">24–48 ساعة</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="ship-note">السعر بيتحدد على المحافظة. الشحن مجاني فوق 3,000 ج.م.</p>
     </div>
   </section>
 
@@ -929,7 +997,7 @@ window.__settle=function(){document.getAnimations().forEach(function(a){try{a.fi
 })();
 })();
 </script>
-<script>window.UNEX_PRODUCTS=[{"id": "olive-bomber", "name": "بومبر سيدج", "cat": "jackets", "catLabel": "جاكيتات", "price": 1250, "fabric": "قطن مبطّن · قَصّة واسعة", "img": "p-olive-bomber", "sizes": ["S", "M", "L", "XL", "XXL"], "colors": [{"n": "سيدج", "h": "#8b8b62"}, {"n": "أسود", "h": "#141414"}], "desc": "بومبر قطن تقيل بلون سيدج، بياقة عالية وسحّاب معدني. واسع من غير ما يبقى مبلبلة، وبيستحمل الشتا."}, {"id": "green-leather", "name": "جاكيت جلد زيتي", "cat": "jackets", "catLabel": "جاكيتات", "price": 1550, "fabric": "جلد طبيعي · بطانة قطن", "img": "p-green-leather", "sizes": ["M", "L", "XL", "XXL"], "colors": [{"n": "زيتي", "h": "#3f4a37"}, {"n": "أسود", "h": "#141414"}], "desc": "جاكيت جلد طبيعي بلون زيتي غامق. قَصّة مستقيمة، بطانة قطن، وسحّاب معدني تقيل. الجلد بيظبط على كتفك مع الوقت."}, {"id": "black-leather", "name": "جاكيت جلد ليل", "cat": "jackets", "catLabel": "جاكيتات", "price": 1550, "fabric": "جلد طبيعي مدبوغ · بطانة قطن", "img": "p-black-leather", "sizes": ["M", "L", "XL", "XXL"], "colors": [{"n": "أسود", "h": "#111"}, {"n": "بني غامق", "h": "#3a2b22"}], "desc": "القطعة الأساسية في الكابسول. جلد طبيعي أسود، بياقة مقلوبة وسحّاب مخفي. بتلبسها فوق تيشيرت أو قميص وتقفل اللوك."}, {"id": "brown-leather", "name": "جاكيت جلد بني", "cat": "jackets", "catLabel": "جاكيتات", "price": 1550, "fabric": "جلد طبيعي · تفصيل مزدوج", "img": "p-brown-leather", "sizes": ["M", "L", "XL", "XXL"], "colors": [{"n": "بني", "h": "#4a2f22"}, {"n": "أسود", "h": "#141414"}], "desc": "بني دافي بلمعة خفيفة، بياخد شكل أحسن كل ما تلبسه أكتر. خياطة مزدوجة عند الأكتاف والكوع."}, {"id": "brown-bomber", "name": "بومبر بني", "cat": "jackets", "catLabel": "جاكيتات", "price": 1250, "fabric": "قطن تقيل · بطانة مبطّنة", "img": "p-brown-bomber", "sizes": ["S", "M", "L", "XL"], "colors": [{"n": "بني", "h": "#6a4a33"}], "desc": "بومبر بقَصّة واسعة ولون بني محروق. مبطّن من جوه، بيستحمل برد القاهرة الصبح."}, {"id": "sand-bomber", "name": "بومبر رمل", "cat": "jackets", "catLabel": "جاكيتات", "price": 1250, "fabric": "قطن مبطّن · سحّاب معدني", "img": "p-sand-bomber", "sizes": ["S", "M", "L", "XL"], "colors": [{"n": "رمل", "h": "#cbb59a"}], "desc": "لون رمل هادي بيطلع أحسن مع أسود ودنيم غامق. قَصّة واسعة وكتف مسطّح."}, {"id": "black-bomber", "name": "بومبر أسود", "cat": "jackets", "catLabel": "جاكيتات", "price": 1250, "fabric": "قطن تقيل · تفصيل مزدوج", "img": "p-black-bomber", "sizes": ["S", "M", "L", "XL", "XXL"], "colors": [{"n": "أسود", "h": "#111"}], "desc": "بومبر أسود مطفي، تفصيل بسيط من غير زحمة. القطعة اللي تلبسها كل يوم ومش بتبان مكررة."}, {"id": "denim-hoodie", "name": "هودي دنيم", "cat": "hoodies", "catLabel": "هوديز", "price": 1850, "fabric": "دنيم مغسول · نصف سحّاب", "img": "p-denim-hoodie", "sizes": ["S", "M", "L", "XL"], "colors": [{"n": "أزرق مغسول", "h": "#7f97b0"}], "desc": "هودي دنيم بنصف سحّاب وكابوشة. مغسول قبل ما توصلك، فبيجي طري من أول لبسة."}, {"id": "brown-trouser", "name": "بنطال سويت بني", "cat": "trousers", "catLabel": "بناطيل", "price": 950, "fabric": "قطن مبطن · قَصّة واسعة", "img": "p-brown-trouser", "sizes": ["S", "M", "L", "XL"], "colors": [{"n": "بني", "h": "#5a3a2c"}, {"n": "أسود", "h": "#141414"}], "desc": "بنطال سويت تقيل بقَصّة واسعة ورباط خصر. بيقع على الحذاء صح من غير تعديل."}, {"id": "navy-trouser", "name": "بنطال سويت كحلي", "cat": "trousers", "catLabel": "بناطيل", "price": 950, "fabric": "قطن مبطن · قَصّة واسعة", "img": "p-navy-trouser", "sizes": ["S", "M", "L", "XL"], "colors": [{"n": "كحلي", "h": "#22304a"}], "desc": "كحلي غامق بيتماشى مع الجلد الأسود والبني. نفس قَصّة البنطال البني، خامة تقيلة."}, {"id": "grey-trouser", "name": "بنطال سويت رمادي", "cat": "trousers", "catLabel": "بناطيل", "price": 890, "fabric": "قطن مبطن · قَصّة واسعة", "img": "p-grey-trouser", "sizes": ["S", "M", "L", "XL"], "colors": [{"n": "رمادي فاتح", "h": "#c9c4b8"}], "desc": "رمادي فاتح بلمسة دافية. أسهل بنطال تلبسه مع أي جاكيت في الكابسول."}, {"id": "wine-trouser", "name": "بنطال سويت نبيتي", "cat": "trousers", "catLabel": "بناطيل", "price": 950, "fabric": "قطن مبطن · قَصّة واسعة", "img": "p-wine-trouser", "sizes": ["S", "M", "L", "XL"], "colors": [{"n": "نبيتي", "h": "#5e1b25"}], "desc": "نبيتي غامق، لون UNEX الأساسي. بيقفل اللوك مع بومبر أسود أو جاكيت جلد."},{"id":"hoodie-grey-wmrc","name":"هودي رمادي ME RCY","cat":"hoodies","catLabel":"هوديز","price":1650,"fabric":"قطن تقيل · سحّاب كامل","img":"p-hoodie-grey-wmrc","sizes":["S","M","L","XL","XXL"],"colors":[{"n":"رمادي","h":"#c9c9c9"}],"desc":"هودي رمادي بسحّاب كامل وطبع أبيض على الصدر والأكمام. تقيل ومبطّن من جوه، بيقفل اللوك فوق أي حاجة."},{"id":"hoodie-black-wmrc","name":"هودي أسود ME RCY","cat":"hoodies","catLabel":"هوديز","price":1650,"fabric":"قطن تقيل · سحّاب كامل","img":"p-hoodie-black-wmrc","sizes":["S","M","L","XL","XXL"],"colors":[{"n":"أسود","h":"#111"}],"desc":"نفس الهودي بالأسود، طبع أبيض على الصدر والأكمام. أسهل قطعة تلبسها كل يوم في الشتا."},{"id":"hoodie-green-luffy","name":"هودي LUFFY أخضر","cat":"hoodies","catLabel":"هوديز","price":1750,"fabric":"قطن مبطّن · قَصّة واسعة","img":"p-hoodie-green-luffy","sizes":["S","M","L","XL"],"colors":[{"n":"أخضر غامق","h":"#1f3a2c"}],"desc":"أخضر غامق بتطريز LUFFY على الصدر والكابوشة. قَصّة واسعة وكتف مسطّح."},{"id":"hoodie-grey-luffy","name":"هودي LUFFY رمادي","cat":"hoodies","catLabel":"هوديز","price":1750,"fabric":"قطن مبطّن · قَصّة واسعة","img":"p-hoodie-grey-luffy","sizes":["S","M","L","XL"],"colors":[{"n":"رمادي","h":"#b9b9b9"}],"desc":"رمادي فاتح بتطريز LUFFY بسيط على الصدر. بيتماشى مع الجينز الغامق والبناطيل السويت."},{"id":"hoodie-black-luffy","name":"هودي LUFFY أسود","cat":"hoodies","catLabel":"هوديز","price":1750,"fabric":"قطن مبطّن · قَصّة واسعة","img":"p-hoodie-black-luffy","sizes":["S","M","L","XL"],"colors":[{"n":"أسود","h":"#111"}],"desc":"أسود مطفي بتطريز LUFFY أسود على أسود. هادي من بعيد، تفصيله بيبان قريب."},{"id":"hoodie-cream-balenciaga","name":"هودي BALENCIAGA كريمي","cat":"hoodies","catLabel":"هوديز","price":1850,"fabric":"قطن مبطّن · طبع كاب","img":"p-hoodie-cream-balenciaga","sizes":["S","M","L","XL"],"colors":[{"n":"كريمي","h":"#efe9dc"}],"desc":"كريمي بطبعة كاب BALENCIAGA على الصدر. لون دافي وهادي، أحسن مع بنطال غامق."},{"id":"hoodie-wine-ny","name":"هودي NY نبيتي","cat":"hoodies","catLabel":"هوديز","price":1650,"fabric":"قطن تقيل · سحّاب كامل","img":"p-hoodie-wine-ny","sizes":["S","M","L","XL"],"colors":[{"n":"نبيتي","h":"#5e1b25"}],"desc":"نبيتي غامق بحروف NY كبيرة وطبعة ALL MEN SPORT S TEAM S CLUB. سحّاب كامل وجيبين."},{"id":"sweat-lv-brown","name":"سويتشرت LV بني","cat":"sweatshirts","catLabel":"سويتشرتات","price":1450,"fabric":"قطن مبطن · تطريز","img":"p-sweat-lv-brown","sizes":["S","M","L","XL"],"colors":[{"n":"بني","h":"#4a3327"}],"desc":"سويتشرت بني غامق بتطريز Louis Vuitton على الصدر. رقبة دائرية وقَصّة مستقيمة."},{"id":"cargo-grey","name":"كارجو جوجر رمادي","cat":"trousers","catLabel":"شراويل","price":950,"fabric":"قطن مغسول · رقبة رباط","img":"p-cargo-grey","sizes":["S","M","L","XL"],"colors":[{"n":"رمادي غامق","h":"#4a4a4a"}],"desc":"كارجو جوجر رمادي مغسول برقبة رباط وجيوب على الرجل. تقطيع وتفاصيل مقطّعة عند الركبة."},{"id":"jeans-blue-distressed","name":"جينز أزرق فاتح","cat":"jeans","catLabel":"جينز","price":950,"fabric":"دنيم مغسول · قَصّة واسعة","img":"p-jeans-blue-distressed","sizes":["S","M","L","XL"],"colors":[{"n":"أزرق فاتح","h":"#9db4cc"}],"desc":"جينز أزرق فاتح بقَصّة واسعة وتفاصيل مقطّعة عند الركبة. مغسول قبل ما يوصلك."}];</script>
+<script>window.UNEX_PRODUCTS=[{"id": "olive-bomber", "name": "بومبر سيدج", "cat": "jackets", "catLabel": "جاكيتات", "price": 1250, "fabric": "قطن مبطّن · قَصّة واسعة", "img": "p-olive-bomber", "sizes": ["S", "M", "L", "XL", "XXL"], "colors": [{"n": "سيدج", "h": "#8b8b62"}, {"n": "أسود", "h": "#141414"}], "desc": "بومبر قطن تقيل بلون سيدج، بياقة عالية وسحّاب معدني. واسع من غير ما يبقى مبلبلة، وبيستحمل الشتا."}, {"id": "green-leather", "name": "جاكيت جلد زيتي", "cat": "jackets", "catLabel": "جاكيتات", "price": 1550, "fabric": "جلد طبيعي · بطانة قطن", "img": "p-green-leather", "sizes": ["M", "L", "XL", "XXL"], "colors": [{"n": "زيتي", "h": "#3f4a37"}, {"n": "أسود", "h": "#141414"}], "desc": "جاكيت جلد طبيعي بلون زيتي غامق. قَصّة مستقيمة، بطانة قطن، وسحّاب معدني تقيل. الجلد بيظبط على كتفك مع الوقت."}, {"id": "black-leather", "name": "جاكيت جلد ليل", "cat": "jackets", "catLabel": "جاكيتات", "price": 1550, "fabric": "جلد طبيعي مدبوغ · بطانة قطن", "img": "p-black-leather", "sizes": ["M", "L", "XL", "XXL"], "colors": [{"n": "أسود", "h": "#111"}, {"n": "بني غامق", "h": "#3a2b22"}], "desc": "القطعة الأساسية في الكابسول. جلد طبيعي أسود، بياقة مقلوبة وسحّاب مخفي. بتلبسها فوق تيشيرت أو قميص وتقفل اللوك."}, {"id": "brown-leather", "name": "جاكيت جلد بني", "cat": "jackets", "catLabel": "جاكيتات", "price": 1550, "fabric": "جلد طبيعي · تفصيل مزدوج", "img": "p-brown-leather", "sizes": ["M", "L", "XL", "XXL"], "colors": [{"n": "بني", "h": "#4a2f22"}, {"n": "أسود", "h": "#141414"}], "desc": "بني دافي بلمعة خفيفة، بياخد شكل أحسن كل ما تلبسه أكتر. خياطة مزدوجة عند الأكتاف والكوع."}, {"id": "brown-bomber", "name": "بومبر بني", "cat": "jackets", "catLabel": "جاكيتات", "price": 1250, "fabric": "قطن تقيل · بطانة مبطّنة", "img": "p-brown-bomber", "sizes": ["S", "M", "L", "XL"], "colors": [{"n": "بني", "h": "#6a4a33"}], "desc": "بومبر بقَصّة واسعة ولون بني محروق. مبطّن من جوه، بيستحمل برد القاهرة الصبح."}, {"id": "sand-bomber", "name": "بومبر رمل", "cat": "jackets", "catLabel": "جاكيتات", "price": 1250, "fabric": "قطن مبطّن · سحّاب معدني", "img": "p-sand-bomber", "sizes": ["S", "M", "L", "XL"], "colors": [{"n": "رمل", "h": "#cbb59a"}], "desc": "لون رمل هادي بيطلع أحسن مع أسود ودنيم غامق. قَصّة واسعة وكتف مسطّح."}, {"id": "black-bomber", "name": "بومبر أسود", "cat": "jackets", "catLabel": "جاكيتات", "price": 1250, "fabric": "قطن تقيل · تفصيل مزدوج", "img": "p-black-bomber", "sizes": ["S", "M", "L", "XL", "XXL"], "colors": [{"n": "أسود", "h": "#111"}], "desc": "بومبر أسود مطفي، تفصيل بسيط من غير زحمة. القطعة اللي تلبسها كل يوم ومش بتبان مكررة."}, {"id": "denim-hoodie", "name": "هودي دنيم", "cat": "hoodies", "catLabel": "هوديز", "price": 1850, "fabric": "دنيم مغسول · نصف سحّاب", "img": "p-denim-hoodie", "sizes": ["S", "M", "L", "XL"], "colors": [{"n": "أزرق مغسول", "h": "#7f97b0"}], "desc": "هودي دنيم بنصف سحّاب وكابوشة. مغسول قبل ما توصلك، فبيجي طري من أول لبسة."}, {"id": "brown-trouser", "name": "بنطال سويت بني", "cat": "trousers", "catLabel": "بناطيل", "price": 950, "fabric": "قطن مبطن · قَصّة واسعة", "img": "p-brown-trouser", "sizes": ["S", "M", "L", "XL"], "colors": [{"n": "بني", "h": "#5a3a2c"}, {"n": "أسود", "h": "#141414"}], "desc": "بنطال سويت تقيل بقَصّة واسعة ورباط خصر. بيقع على الحذاء صح من غير تعديل."}, {"id": "navy-trouser", "name": "بنطال سويت كحلي", "cat": "trousers", "catLabel": "بناطيل", "price": 950, "fabric": "قطن مبطن · قَصّة واسعة", "img": "p-navy-trouser", "sizes": ["S", "M", "L", "XL"], "colors": [{"n": "كحلي", "h": "#22304a"}], "desc": "كحلي غامق بيتماشى مع الجلد الأسود والبني. نفس قَصّة البنطال البني، خامة تقيلة."}, {"id": "grey-trouser", "name": "بنطال سويت رمادي", "cat": "trousers", "catLabel": "بناطيل", "price": 890, "fabric": "قطن مبطن · قَصّة واسعة", "img": "p-grey-trouser", "sizes": ["S", "M", "L", "XL"], "colors": [{"n": "رمادي فاتح", "h": "#c9c4b8"}], "desc": "رمادي فاتح بلمسة دافية. أسهل بنطال تلبسه مع أي جاكيت في الكابسول."}, {"id": "wine-trouser", "name": "بنطال سويت نبيتي", "cat": "trousers", "catLabel": "بناطيل", "price": 950, "fabric": "قطن مبطن · قَصّة واسعة", "img": "p-wine-trouser", "sizes": ["S", "M", "L", "XL"], "colors": [{"n": "نبيتي", "h": "#5e1b25"}], "desc": "نبيتي غامق، لون UNEX الأساسي. بيقفل اللوك مع بومبر أسود أو جاكيت جلد."},{"id":"hoodie-grey-wmrc","name":"هودي رمادي ME RCY","cat":"hoodies","catLabel":"هوديز","price":1650,"fabric":"قطن تقيل · سحّاب كامل","img":"p-hoodie-grey-wmrc","sizes":["S","M","L","XL","XXL"],"colors":[{"n":"رمادي","h":"#c9c9c9"}],"desc":"هودي رمادي بسحّاب كامل وطبع أبيض على الصدر والأكمام. تقيل ومبطّن من جوه، بيقفل اللوك فوق أي حاجة."},{"id":"hoodie-black-wmrc","name":"هودي أسود ME RCY","cat":"hoodies","catLabel":"هوديز","price":1650,"fabric":"قطن تقيل · سحّاب كامل","img":"p-hoodie-black-wmrc","sizes":["S","M","L","XL","XXL"],"colors":[{"n":"أسود","h":"#111"}],"desc":"نفس الهودي بالأسود، طبع أبيض على الصدر والأكمام. أسهل قطعة تلبسها كل يوم في الشتا."},{"id":"hoodie-green-luffy","name":"هودي LUFFY أخضر","cat":"hoodies","catLabel":"هوديز","price":1750,"fabric":"قطن مبطّن · قَصّة واسعة","img":"p-hoodie-green-luffy","sizes":["S","M","L","XL"],"colors":[{"n":"أخضر غامق","h":"#1f3a2c"}],"desc":"أخضر غامق بتطريز LUFFY على الصدر والكابوشة. قَصّة واسعة وكتف مسطّح."},{"id":"hoodie-grey-luffy","name":"هودي LUFFY رمادي","cat":"hoodies","catLabel":"هوديز","price":1750,"fabric":"قطن مبطّن · قَصّة واسعة","img":"p-hoodie-grey-luffy","sizes":["S","M","L","XL"],"colors":[{"n":"رمادي","h":"#b9b9b9"}],"desc":"رمادي فاتح بتطريز LUFFY بسيط على الصدر. بيتماشى مع الجينز الغامق والبناطيل السويت."},{"id":"hoodie-black-luffy","name":"هودي LUFFY أسود","cat":"hoodies","catLabel":"هوديز","price":1750,"fabric":"قطن مبطّن · قَصّة واسعة","img":"p-hoodie-black-luffy","sizes":["S","M","L","XL"],"colors":[{"n":"أسود","h":"#111"}],"desc":"أسود مطفي بتطريز LUFFY أسود على أسود. هادي من بعيد، تفصيله بيبان قريب."},{"id":"hoodie-cream-balenciaga","name":"هودي BALENCIAGA كريمي","cat":"hoodies","catLabel":"هوديز","price":1850,"fabric":"قطن مبطّن · طبع كاب","img":"p-hoodie-cream-balenciaga","sizes":["S","M","L","XL"],"colors":[{"n":"كريمي","h":"#efe9dc"}],"desc":"كريمي بطبعة كاب BALENCIAGA على الصدر. لون دافي وهادي، أحسن مع بنطال غامق."},{"id":"hoodie-wine-ny","name":"هودي NY نبيتي","cat":"hoodies","catLabel":"هوديز","price":1650,"fabric":"قطن تقيل · سحّاب كامل","img":"p-hoodie-wine-ny","sizes":["S","M","L","XL"],"colors":[{"n":"نبيتي","h":"#5e1b25"}],"desc":"نبيتي غامق بحروف NY كبيرة وطبعة ALL MEN SPORT S TEAM S CLUB. سحّاب كامل وجيبين."},{"id":"sweat-lv-brown","name":"سويتشرت LV بني","cat":"sweatshirts","catLabel":"سويتشرتات","price":1450,"fabric":"قطن مبطن · تطريز","img":"p-sweat-lv-brown","sizes":["S","M","L","XL"],"colors":[{"n":"بني","h":"#4a3327"}],"desc":"سويتشرت بني غامق بتطريز Louis Vuitton على الصدر. رقبة دائرية وقَصّة مستقيمة."},{"id":"cargo-grey","name":"كارجو جوجر رمادي","cat":"trousers","catLabel":"شراويل","price":950,"fabric":"قطن مغسول · رقبة رباط","img":"p-cargo-grey","sizes":["S","M","L","XL"],"colors":[{"n":"رمادي غامق","h":"#4a4a4a"}],"desc":"كارجو جوجر رمادي مغسول برقبة رباط وجيوب على الرجل. تقطيع وتفاصيل مقطّعة عند الركبة."},{"id":"jeans-blue-distressed","name":"جينز أزرق فاتح","cat":"jeans","catLabel":"جينز","price":950,"fabric":"دنيم مغسول · قَصّة واسعة","img":"p-jeans-blue-distressed","sizes":["S","M","L","XL"],"colors":[{"n":"أزرق فاتح","h":"#9db4cc"}],"desc":"جينز أزرق فاتح بقَصّة واسعة وتفاصيل مقطّعة عند الركبة. مغسول قبل ما يوصلك."},{"id":"sweat-halfzip-9","name":"سويتشرت هاف زيب ٩ ألوان","cat":"sweatshirts","catLabel":"سويتشرتات","price":1450,"fabric":"قطن تقيل، هاف زيب","img":"p-sweat-halfzip-9","sizes":["S","M","L","XL","XXL"],"colors":[{"n":"لبني","h":"#9cc3e6"},{"n":"زيتي","h":"#6b6f4a"},{"n":"تركواز","h":"#0f5f6b"},{"n":"رمادي فاتح","h":"#d5d7d9"},{"n":"نبيتي","h":"#7a1f2b"},{"n":"أسود","h":"#141414"},{"n":"رمادي","h":"#9aa0a4"},{"n":"أبيض","h":"#f2f2f0"},{"n":"بني غامق","h":"#4a2f22"}],"desc":"سويتشرت هاف زيب بقَصّة مريحة وخامة قطن تقيل. تسعة ألوان، كل لون بيتباع لوحده، والصور فيها التشكيلة كاملة."},{"id":"jacket-tan-collar","name":"جاكيت بني بياقة","cat":"jackets","catLabel":"جواكت","price":1550,"fabric":"قماش تقيل، سحّاب معدني","img":"p-jacket-tan","sizes":["S","M","L","XL"],"colors":[{"n":"بني","h":"#7a4a2c"}],"desc":"جاكيت بني بياقة عالية وسحّاب معدني وزرار على الكم. خامة تقيله تقف لوحدها، وتتلبس فوق تي شيرت أبيض."},];</script>
 <script>
 (function () {
   var PRODUCTS = window.UNEX_PRODUCTS || [];
@@ -1192,6 +1260,14 @@ window.__settle=function(){document.getAnimations().forEach(function(a){try{a.fi
     r.addEventListener('click', function(){ apply(r.getAttribute('data-cat')); close(); });
   });
 })();
+</script>
+
+<script>
+(function(){document.querySelectorAll('[data-goto]').forEach(function(b){b.addEventListener('click',function(){
+var row=document.querySelector('#catPanel [data-cat="'+b.dataset.goto+'"]');
+if(row){row.click();}
+var g=document.getElementById('grid'); if(g){g.scrollIntoView({behavior:'smooth',block:'start'});}
+});});})();
 </script>
 </body>
 </html>
