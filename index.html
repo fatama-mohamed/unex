@@ -607,10 +607,12 @@ function place(el,slot){pkSprite(el,el._p,L.s);const [x,y]=slotXY(slot,el._p);el
 function makePk(i,slot){const el=document.createElement('div');el.className='pk';el._p=i;el.setAttribute('role','button');el.setAttribute('aria-label','Try on '+P[i].t);
   el.addEventListener('click',e=>{e.stopPropagation();if(!dragMoved){userNav();go(el._p,el)}});rail.appendChild(el);place(el,slot);return el}
 const prevT={};
-// the phone line: three jackets that come and go one behind the other, the front one crisp.
-// Only the three cloth looks share the same body photo, so only they can dress him.
-const Q=[0,1,2];let qf=1,qEls=null;
-function qLook(sl){return sl==='back'?Q[(qf+Q.length-1)%Q.length]:(sl==='front'?Q[qf]:Q[(qf+1)%Q.length])}
+// the phone line: the crisp packshot is always the jacket in the hero, the one behind it is the
+// jacket he had on a moment ago, and the next one waits at the right edge.
+const Q=[0,1,2];let qEls=null;
+function qIdx(){const i=Q.indexOf(active);return i<0?0:i}
+function qLook(sl){const i=qIdx();
+  return sl==='back'?Q[(i+Q.length-1)%Q.length]:(sl==='front'?Q[i]:Q[(i+1)%Q.length])}
 function qTf(sl){const b=(L.q&&L.q[sl])||{k:1,dx:0,dy:0};
   return 'translate('+(L.fcx+b.dx-L.baseW/2).toFixed(1)+'px,'+(L.cyChest+b.dy-L.baseH/2).toFixed(1)+'px) scale('+b.k+')'}
 function qSync(){if(!qEls||!L.q)return;
@@ -627,21 +629,22 @@ function qBuild(){rail.classList.add('q');rail.innerHTML='';qEls={};
   qSync();
   requestAnimationFrame(function(){if(qEls)['back','front','next'].forEach(function(sl){qEls[sl].classList.remove('noanim')})});
 }
-function advanceQueue(){if(!qEls||!L.q||!L.fcx)return;
+// one step forward: the jacket at the right edge comes forward onto him and sharpens, the one he
+// was wearing goes back and fades, the oldest slips away and re-enters at the right edge
+function rotateQueue(){if(!qEls||!L.q||!L.fcx)return;
   const b=qEls.back,f=qEls.front,n=qEls.next;if(!b||!f||!n)return;
-  qf=(qf+1)%Q.length;qEls={front:n,back:f,next:b};
-  // the oldest slips away where it stands, then re-enters at the right edge
+  qEls={front:n,back:f,next:b};
   b.classList.add('noanim');b._slot='next';b._p=qLook('next');pkSprite(b,b._p,L.s);
   b.style.zIndex=3;b.style.transform=qTf('next');b.style.opacity='0';void b.offsetWidth;
   setTimeout(function(){if(qEls&&qEls.next===b){b.classList.remove('noanim');b.style.opacity=L.q.next.op}},420);
-  // the crisp one goes back and fades, the one at the edge comes forward and sharpens
-  f._slot='back';f.style.zIndex=1;f.style.transform=qTf('back');f.style.opacity=L.q.back.op;
-  n._slot='front';n.style.zIndex=3;n.style.transform=qTf('front');n.style.opacity='1';
+  f._slot='back';f._p=qLook('back');f.style.zIndex=1;f.style.transform=qTf('back');f.style.opacity=L.q.back.op;
+  n._slot='front';n._p=qLook('front');n.style.zIndex=3;n.style.transform=qTf('front');n.style.opacity='1';
   updDots();
   setTimeout(sched,700);
 }
+function advanceQueue(){if(!qEls||!L.q||!L.fcx)return;go(Q[(qIdx()+1)%Q.length])}
 function fillRail(){
-  if(isPhone()){qf=(Q.indexOf(active)+1)%Q.length;qBuild();return}
+  if(isPhone()){qBuild();return}
   rail.classList.remove('q');
   rail.querySelectorAll('.pk').forEach(e=>{prevT[e._p]=e.style.transform});rail.innerHTML='';
   const el=makePk((active+1)%N,0);
@@ -683,6 +686,7 @@ function go(target,fromEl){
   if(busy){queued=target===active?null:[target,null];return}
   if(target===active)return;
   busy=true;
+  const oneStep=isPhone()&&qEls&&Q.indexOf(target)>=0&&Q.indexOf(target)===(qIdx()+1)%Q.length;
   const prev=active;active=target;
   const EO='cubic-bezier(.22,.61,.36,1)';
   if(reduce){wears[prev].classList.remove('on');wears[target].classList.add('on');
@@ -700,8 +704,9 @@ function go(target,fromEl){
   wo.animate([{opacity:1},{opacity:0}],XF).finished
     .then(()=>{if(active!==prev){wo.classList.remove('on');wo.getAnimations().forEach(a=>a.cancel())}}).catch(()=>{});
   setTimeout(()=>{write(titleEl,P[target].t);roll(priceEl,P[target].pr,0);fitTitle();if(!reduce)priceEl.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:420,delay:120,easing:'cubic-bezier(.22,.61,.36,1)',fill:'backwards'})},110);
-  // the packshot leaves its place in the line at its own size, travels to his chest and grows to
+  // on a tap the packshot leaves its place in the line at its own size, travels to his chest and grows to
   // the width of the jacket he is wearing, then hands over to the new photo as it fades out
+  if(fromEl||!isPhone()){
   const srcEl=(fromEl&&fromEl._p===target)?fromEl:[...rail.children].find(e=>e._p===target);
   let fly;
   if(srcEl){fly=srcEl.cloneNode(true);fly.className='pk fly';fly.style.opacity='1'}
@@ -723,9 +728,11 @@ function go(target,fromEl){
                {transform:`translate(${(jcx-jw/2).toFixed(1)}px,${(jcy-jh/2).toFixed(1)}px) scale(${kk.toFixed(3)})`,opacity:0,offset:.94},
                {transform:`translate(${(jcx-jw/2).toFixed(1)}px,${(jcy-jh/2).toFixed(1)}px) scale(${kk.toFixed(3)})`,opacity:0,offset:1}],
     {duration:780,easing:'cubic-bezier(.32,.72,.28,1)',fill:'forwards'}).finished.then(()=>fly.remove()).catch(()=>fly.remove());
+  }
   const tk=++pillTok;setTimeout(()=>{if(tk===pillTok)setPill(target)},520);
   // rail refills with the next two looks, fading in from the right
   setTimeout(()=>{
+    if(isPhone()){if(oneStep)rotateQueue();else fillRail();return}
     fillRail();updDots();
     [...rail.children].forEach(el=>{const to=el.style.transform,from=prevT[el._p]||to.replace(/translate\(([-\d.]+)px/,(m,a)=>`translate(${+a+120*L.u}px`);
       el.animate([{transform:from},{transform:to}],{duration:460,easing:EO,fill:'backwards'})});
@@ -739,7 +746,7 @@ const AUTO=[0,1,2];const HOLD=isPhone()?2600:1400;let timer=0,hovering=false,hol
 function sched(){if(__still)return;clearTimeout(timer);if(!auto||hovering||holding||document.hidden)return;
   timer=setTimeout(()=>{if(performance.now()<userUntil)return sched();
     if(isPhone())advanceQueue();else go(AUTO[(AUTO.indexOf(active)+1)%AUTO.length])},Math.max(HOLD,userUntil-performance.now()))}
-function updDots(){[...dots.children].forEach((d,i)=>d.classList.toggle('on',isPhone()?i===qf:i===active))}
+function updDots(){[...dots.children].forEach((d,i)=>d.classList.toggle('on',isPhone()?i===qIdx():i===active))}
 // user navigation (scroll, swipe, drag, keys, rail click): the visitor takes control, so autoplay
 // waits USER_HOLD ms after their last input before it moves on again (it no longer undoes a scroll-back).
 const USER_HOLD=6000;let userUntil=0;
