@@ -558,7 +558,7 @@ function layout(){
     // her reference: the jacket takes about half the screen width, his head sits just under
     // the copy, and the bottom edge cuts him at the thigh behind the cart bar.
     const cut=vh-53;
-    const iw=Math.min(vw*.58,(cut-(top+16*u))/2.92/0.60);
+    const iw=Math.min(vw*.72,(cut-(top+16*u))/2.92/0.60);
     const IH=iw/0.3425;
     // her reference: the cart bar covers his thighs, so the cut edge sits behind the bar and the
     // photo keeps its own colour right down to it. No fade over the product.
@@ -566,12 +566,12 @@ function layout(){
     const pillTop=pillEl?pillEl.getBoundingClientRect().top:(vh-70);
     const visH=IH*.62;
     const figTop=pillTop+26*u-visH;
-    const shiftX=-vw*.12;
+    const shiftX=-vw*.115;
     // three ghosted packshots at chest height: two clear, the third running off the right edge
     const gw=vw*.19, gh=gw*(P[0].box[3]/P[0].box[2]);
     s=gw/P[0].box[2];
     L.vert=0; L.horiz=1; L.gap=0;
-    L.gstep=gw*.62; L.gx=vw*.69; L.gy=figTop+IH*.215-gh*.5;
+    L.gstep=gw*.62; L.gx=vw/2+shiftX+iw/2-8*u; L.gy=figTop+IH*.215-gh*.5;
     pos=[L.gx]; cy=L.gy;
     wears.forEach(w=>{w.style.left=(PANEL.x+(PANEL.w-iw/ps)/2+shiftX/ps)+'px';w.style.width=(iw/ps)+'px';w.style.top=((figTop-oy)/ps)+'px';w.style.height=(IH/ps)+'px';const cutm='linear-gradient(to bottom,#000 '+(visH/ps)+'px,transparent '+(visH/ps)+'px)';w.style.webkitMaskImage=cutm;w.style.maskImage=cutm});
     L.dots=[vw/2-34*u, top+avail-26];
