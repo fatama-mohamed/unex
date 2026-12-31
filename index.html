@@ -381,8 +381,12 @@ img{display:block}
 #idea .feats svg{width:16px;height:16px;flex:0 0 16px;opacity:.75}
 
 
-/* ---- card crops: one framing each, set per card ---- */
-.card.cropped .card-media img{transform-origin:var(--o,50% 50%);transform:scale(var(--z,1));transition:transform .8s var(--ease-out)}
+/* ---- phone: the third packshot sits past the right edge, so it never shows ---- */
+@media(max-width:560px){.rail.q .pk.back{opacity:0 !important}}
+/* ---- idea strip: 18px icons, full width, evenly spread ---- */
+#idea .feats{margin:22px -8px 0;width:calc(100% + 16px);gap:6px}
+#idea .feats li{gap:4px}
+#idea .feats svg{width:18px;height:18px;flex:0 0 18px}
 
 </style>
 </head>
@@ -437,8 +441,8 @@ img{display:block}
       <ul class="feats">
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><path d="M12 3 3 7.5 12 12l9-4.5z"/><path d="M3 12l9 4.5 9-4.5"/><path d="M3 16.5 12 21l9-4.5"/></svg><span>جلد طبيعي</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><path d="M8.5 4 5 5.8l1.4 3.4 1.6-.7V20h8V8.5l1.6.7L19 5.8 15.5 4a3.5 3.5 0 0 1-7 0z"/></svg><span>بطانة قطن</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><path d="M3 9h4M9.5 9h4M16 9h5"/><path d="M3 15h4M9.5 15h4M16 15h5"/></svg><span>خياطة مزدوجة</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><path d="M12 2v15"/><path d="M9 5h6M9 8h6M9 11h6M9 14h6"/><rect x="10" y="17.5" width="4" height="4.5" rx="1"/></svg><span>سحّاب معدن</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><path d="M20.4 3.6 21.6 4.8 8.4 18 4.6 19.4 6 15.6 20.4 3.6z" stroke-linejoin="round"/><circle cx="19.1" cy="4.9" r="1"/></svg><span>خياطة مزدوجة</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><rect x="8.8" y="2.4" width="6.4" height="5.4" rx="1.4"/><path d="M12 7.8v13"/><path d="M7 11.2h10M7 14.8h10M7 18.4h10"/></svg><span>سحّاب معدن</span></li>
       </ul>
     </div>
   </section>
@@ -1002,25 +1006,8 @@ window.__settle=function(){document.getAnimations().forEach(function(a){try{a.fi
   }
 
   /* ---------- grid ---------- */
-  /* one framing per card: no two cards in the grid share a crop.
-     full frame, three-quarter, waist-up, and a tight detail on the piece */
-  var CROP = {
-    'p-olive-bomber':  [1.00, '50% 42%'],
-    'p-green-leather': [1.00, '50% 45%'],
-    'p-black-leather': [1.50, '50% 12%'],
-    'p-brown-leather': [1.15, '50% 35%'],
-    'p-brown-bomber':  [1.40, '50% 15%'],
-    'p-sand-bomber':   [1.15, '50% 32%'],
-    'p-black-bomber':  [1.90, '50% 92%'],
-    'p-denim-hoodie':  [1.55, '50% 20%'],
-    'p-brown-trouser': [1.70, '50% 10%'],
-    'p-navy-trouser':  [1.00, '50% 50%'],
-    'p-grey-trouser':  [1.30, '50% 62%'],
-    'p-wine-trouser':  [1.75, '50% 82%']
-  };
   function card(p) {
-    var cr = CROP[p.img] || [1, '50% 50%'];
-    return '<article class="card cropped" data-cat="' + p.cat + '" style="--z:' + cr[0] + ';--o:' + cr[1] + '">' +
+    return '<article class="card" data-cat="' + p.cat + '">' +
       '<div class="card-media"><img src="' + p.img + '.webp" alt="' + p.name + '" loading="lazy" decoding="async" width="820" height="1025">' +
       '<button class="quick" type="button" aria-label="أضف للسلة">+</button>' +
       '</div>' +
@@ -1049,9 +1036,9 @@ window.__settle=function(){document.getAnimations().forEach(function(a){try{a.fi
 
   /* ---------- the categories as cover cards ---------- */
   var CATS = [
-    { f: 'jackets',  label: 'جاكتات', img: 'p-sand-bomber',  z: 1.22, o: '50% 8%' },
-    { f: 'trousers', label: 'بناطيل', img: 'p-grey-trouser', z: 1.00, o: '50% 50%' },
-    { f: 'denim',    label: 'دنيم',   img: 'p-denim-hoodie', z: 1.90, o: '50% 12%' }
+    { f: 'jackets',  label: 'جاكتات', img: 'p-brown-bomber', z: 1.10, o: '50% 30%' },
+    { f: 'trousers', label: 'بناطيل', img: 'p-wine-trouser', z: 1.06, o: '50% 46%' },
+    { f: 'denim',    label: 'دنيم',   img: 'p-denim-hoodie', z: 1.38, o: '50% 34%' }
   ];
   var AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
   function arNum(n) { return String(n).split('').map(function (d) { return AR[+d]; }).join(''); }
