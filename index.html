@@ -429,8 +429,20 @@ img{display:block}
 #offer .o-pics img{width:clamp(84px,15vw,150px);aspect-ratio:4/5;object-fit:cover;border-radius:12px;border:3px solid rgba(255,255,255,.9);background:#fff}
 @media(max-width:640px){#offer .wrap{flex-direction:column;align-items:flex-start}#offer .o-pics{width:100%}}
 
-.pkx{position:absolute;display:none;gap:0;z-index:4;pointer-events:none}
-.pkx i{display:block;width:76px;height:85px;border-radius:4px;background:#fff;box-shadow:0 1px 4px rgba(24,34,45,.10);background-repeat:no-repeat;background-position:center;background-size:contain;opacity:.95}
+/* phone: the packshot strip lives in the clear pale band under the price block, right of the buy
+   button and above the model's shoulder, so it never sits on him */
+@media (max-width:819px){
+  .rail.q{inset:auto !important;left:auto !important;bottom:auto !important;right:16px !important;top:var(--rtop,216px) !important;width:0 !important;height:0 !important}
+  .rail.q .pk{transform:none !important;position:absolute !important;left:auto !important;top:0 !important;width:34px !important;height:38px !important;border-radius:4px;background-color:#fff !important;background-size:contain !important;background-position:50% 50% !important;background-repeat:no-repeat !important;box-shadow:0 1px 4px rgba(24,34,45,.14);opacity:1 !important;-webkit-mask-image:none !important;mask-image:none !important;transition:box-shadow .25s ease}
+  .rail.q .pk.next{right:0}
+  .rail.q .pk.front{right:38px}
+  .rail.q .pk.back{right:76px}
+  .rail.q .pk.back{opacity:1 !important}
+  .rail.q .pk.front{box-shadow:0 0 0 1px var(--ink),0 1px 4px rgba(24,34,45,.18)}
+}
+.pkx{position:absolute;display:none;gap:4px;z-index:6;pointer-events:none}
+.pkx i{display:block;width:34px;height:38px;border-radius:4px;background:#fff;box-shadow:0 1px 4px rgba(24,34,45,.14);background-repeat:no-repeat;background-position:50% 50%;background-size:contain}
+.sec.secslider{padding-bottom:0}
 
 .grid-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:24px 0 12px}
 .grid-head h2{font-family:var(--ard);font-size:clamp(22px,5.4vw,30px);font-weight:700;color:#0B0B0C;margin:0;letter-spacing:-.01em}
@@ -1276,25 +1288,25 @@ window.__settle=function(){document.getAnimations().forEach(function(a){try{a.fi
 
 <script>
 (function(){
-  var box=document.getElementById('pkx'); if(!box) return;
+  var rail=document.getElementById('rail'), box=document.getElementById('pkx');
+  if(!rail||!box) return;
   ['g-black-leather.webp','g-brown-leather.webp'].forEach(function(s){
     var i=document.createElement('i'); i.style.backgroundImage='url('+s+')'; box.appendChild(i);
   });
+  var sec=document.getElementById('grid')&&document.getElementById('grid').closest('.sec');
+  if(sec) sec.classList.add('secslider');
   function place(){
-    if(innerWidth>819){box.style.display='none';return}
-    var tiles=[].slice.call(document.querySelectorAll('#rail .pk')), best=null;
-    tiles.forEach(function(t){
-      var r=t.getBoundingClientRect();
-      if(r.width>2&&r.height>2&&parseFloat(getComputedStyle(t).opacity)>0.15){ if(!best||r.left<best.left) best=r; }
-    });
-    if(!best){box.style.display='none';return}
-    var w=Math.min(Math.round(best.width),80), h=Math.round(w*1.12);
+    var phone=innerWidth<=819;
+    if(!phone){box.style.display='none';document.documentElement.style.removeProperty('--rtop');return}
+    var btn=document.querySelector('.shop');
+    var bottom=btn?btn.getBoundingClientRect().bottom:254;
+    var top=Math.round(bottom-48-44);
+    document.documentElement.style.setProperty('--rtop',top+'px');
     box.style.display='flex';
-    box.style.top=Math.round(best.bottom-h)+'px';
-    box.style.right=Math.round(innerWidth-best.left)+'px';
-    [].slice.call(box.children).forEach(function(c){c.style.width=w+'px';c.style.height=h+'px'});
+    box.style.top=top+'px';
+    box.style.right='130px';
   }
-  place(); addEventListener('resize',place); setInterval(place,1200);
+  place(); addEventListener('resize',place); addEventListener('load',place); setInterval(place,1500);
 })();
 </script>
 
