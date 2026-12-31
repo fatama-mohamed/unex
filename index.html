@@ -21,7 +21,7 @@ img{display:block}
 .hero{position:relative;height:100svh;min-height:600px;overflow:hidden;background:var(--bg);touch-action:pan-y}
 
 /* plates */
-.plates{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none}
+.plates{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none;z-index:2}
 .plates img{position:absolute;inset:0;width:100%;height:100%;user-select:none;-webkit-user-drag:none}
 .plates.soft{}
 .plates .wear{opacity:0}
@@ -54,7 +54,11 @@ img{display:block}
 .shop:hover{background:var(--ink);color:#fff}
 
 /* rail */
-.rail{position:absolute;inset:0;z-index:2;pointer-events:none}
+.rail{position:absolute;inset:0;z-index:auto;pointer-events:none}
+/* the packshot line at his chest: front crisp, the previous one larger and faded behind him,
+   the next one entering at the right edge cut by the screen */
+.rail.q .pk{transition:transform .62s cubic-bezier(.22,.61,.36,1),opacity .62s cubic-bezier(.22,.61,.36,1);-webkit-mask-image:none;mask-image:none;will-change:transform,opacity}
+.rail.q .pk.noanim{transition:none}
 .pk{position:absolute;left:0;top:0;background-repeat:no-repeat;pointer-events:auto;cursor:pointer;will-change:transform,opacity;-webkit-mask-image:linear-gradient(to right,#000 90%,rgba(0,0,0,.45) 100%);mask-image:linear-gradient(to right,#000 90%,rgba(0,0,0,.45) 100%);opacity:.96}
 .fly{z-index:4;pointer-events:none}.pk.fly{-webkit-mask-image:none;mask-image:none;opacity:1}
 .dots{position:absolute;display:flex;gap:calc(5*var(--u));z-index:2}
@@ -509,7 +513,7 @@ const sheetURL=HG(SHEET,isPhone()?1024:2048);
 const pw=isPhone()?1280:2048;
 
 const wears=P.map((p,i)=>{const im=new Image();im.src=p.img+'.webp';im.alt=p.t;im.className='wear'+(i===0?' on':'');plates.appendChild(im);return im});
-P.forEach((_,i)=>{const d=document.createElement('i');if(!i)d.className='on';dots.appendChild(d)});
+for(let di=0;di<3;di++){const d=document.createElement('i');if(!di)d.className='on';dots.appendChild(d)}
 
 // the headline is fitted to its own column, and re-fitted whenever the title changes
 function fitTitle(){
@@ -567,21 +571,25 @@ function layout(){
     const visH=IH*.62;
     const figTop=pillTop+26*u-visH;
     const shiftX=-vw*.115;
-    // three ghosted packshots at chest height: two clear, the third running off the right edge
-    const gw=vw*.19, gh=gw*(P[0].box[3]/P[0].box[2]);
-    s=gw/P[0].box[2];
-    L.vert=0; L.horiz=1; L.gap=0;
-    L.gstep=gw*.62; L.gx=vw/2+shiftX+iw/2-8*u; L.gy=figTop+IH*.215-gh*.5;
-    pos=[L.gx]; cy=L.gy;
+    // the line of jackets at his chest: one crisp in front, the previous one larger and faded
+    // behind it, the next one entering at the right edge cut by the screen
+    const baseW=vw*.20, baseH=baseW*(P[0].box[3]/P[0].box[2]);
+    s=baseW/P[0].box[2];
+    L.vert=0; L.horiz=0; L.gap=0;
+    L.baseW=baseW; L.baseH=baseH; L.cyChest=figTop+IH*.215; L.fcx=vw-14*u-baseW/2;
+    L.q={front:{k:1,dx:0,dy:0,op:1},
+         back:{k:1.26,dx:-baseW*.474,dy:2*u,op:.40},
+         next:{k:.92,dx:baseW*.96,dy:4*u,op:.55}};
+    pos=[L.fcx]; cy=L.cyChest;
     wears.forEach(w=>{w.style.left=(PANEL.x+(PANEL.w-iw/ps)/2+shiftX/ps)+'px';w.style.width=(iw/ps)+'px';w.style.top=((figTop-oy)/ps)+'px';w.style.height=(IH/ps)+'px';const cutm='linear-gradient(to bottom,#000 '+(visH/ps)+'px,transparent '+(visH/ps)+'px)';w.style.webkitMaskImage=cutm;w.style.maskImage=cutm});
-    L.dots=[vw/2-34*u, top+avail-26];
+    L.dots=[L.fcx, L.cyChest+baseH*.5+16*u];
   }
   plates.classList.toggle('soft',ph);
   Object.assign(L,{vw,vh,ps,ox,oy,u,s,pos,cy});
   plates.style.width=PW+'px';plates.style.height=PH+'px';
   plates.style.transform=`translate(${ox}px,${oy}px) scale(${ps})`;
   dots.style.left=L.dots[0]+'px';dots.style.top=L.dots[1]+'px';
-  [...rail.children].forEach(el=>{if(el._slot!=null)place(el,el._slot)});
+  if(isPhone())qSync();else[...rail.children].forEach(el=>{if(el._slot!=null)place(el,el._slot)});
   sprite($('pThumb'),active,null,true);
   fitTitle();
   hero3Fit();
@@ -599,9 +607,44 @@ function place(el,slot){pkSprite(el,el._p,L.s);const [x,y]=slotXY(slot,el._p);el
 function makePk(i,slot){const el=document.createElement('div');el.className='pk';el._p=i;el.setAttribute('role','button');el.setAttribute('aria-label','Try on '+P[i].t);
   el.addEventListener('click',e=>{e.stopPropagation();if(!dragMoved){userNav();go(el._p,el)}});rail.appendChild(el);place(el,slot);return el}
 const prevT={};
-function fillRail(){rail.querySelectorAll('.pk').forEach(e=>{prevT[e._p]=e.style.transform});rail.innerHTML='';
-  const n=isPhone()?3:1;
-  for(let k=0;k<n;k++){const el=makePk((active+1+k)%N,k);if(n>1)el.style.opacity=[.55,.38,.26][k]}
+// the phone line: three jackets that come and go one behind the other, the front one crisp.
+// Only the three cloth looks share the same body photo, so only they can dress him.
+const Q=[0,1,2];let qf=1,qEls=null;
+function qLook(sl){return sl==='back'?Q[(qf+Q.length-1)%Q.length]:(sl==='front'?Q[qf]:Q[(qf+1)%Q.length])}
+function qTf(sl){const b=(L.q&&L.q[sl])||{k:1,dx:0,dy:0};
+  return 'translate('+(L.fcx+b.dx-L.baseW/2).toFixed(1)+'px,'+(L.cyChest+b.dy-L.baseH/2).toFixed(1)+'px) scale('+b.k+')'}
+function qSync(){if(!qEls||!L.q)return;
+  ['back','front','next'].forEach(function(sl){const el=qEls[sl];if(!el)return;
+    el._slot=sl;el._p=qLook(sl);el.style.zIndex=sl==='back'?1:3;
+    el.setAttribute('aria-label','Try on '+P[el._p].t);
+    pkSprite(el,el._p,L.s);el.style.transform=qTf(sl);el.style.opacity=L.q[sl].op});
+  updDots()}
+function qBuild(){rail.classList.add('q');rail.innerHTML='';qEls={};
+  ['back','front','next'].forEach(function(sl){const el=document.createElement('div');
+    el.className='pk noanim '+sl;el._slot=sl;
+    el.addEventListener('click',function(e){e.stopPropagation();if(!dragMoved){userNav();go(el._p,el)}});
+    rail.appendChild(el);qEls[sl]=el});
+  qSync();
+  requestAnimationFrame(function(){if(qEls)['back','front','next'].forEach(function(sl){qEls[sl].classList.remove('noanim')})});
+}
+function advanceQueue(){if(!qEls||!L.q||!L.fcx)return;
+  const b=qEls.back,f=qEls.front,n=qEls.next;if(!b||!f||!n)return;
+  qf=(qf+1)%Q.length;qEls={front:n,back:f,next:b};
+  // the oldest slips away where it stands, then re-enters at the right edge
+  b.classList.add('noanim');b._slot='next';b._p=qLook('next');pkSprite(b,b._p,L.s);
+  b.style.zIndex=3;b.style.transform=qTf('next');b.style.opacity='0';void b.offsetWidth;
+  setTimeout(function(){if(qEls&&qEls.next===b){b.classList.remove('noanim');b.style.opacity=L.q.next.op}},420);
+  // the crisp one goes back and fades, the one at the edge comes forward and sharpens
+  f._slot='back';f.style.zIndex=1;f.style.transform=qTf('back');f.style.opacity=L.q.back.op;
+  n._slot='front';n.style.zIndex=3;n.style.transform=qTf('front');n.style.opacity='1';
+  updDots();
+  setTimeout(sched,700);
+}
+function fillRail(){
+  if(isPhone()){qf=(Q.indexOf(active)+1)%Q.length;qBuild();return}
+  rail.classList.remove('q');
+  rail.querySelectorAll('.pk').forEach(e=>{prevT[e._p]=e.style.transform});rail.innerHTML='';
+  const el=makePk((active+1)%N,0);
 }
 
 // text roll inside a mask
@@ -642,32 +685,34 @@ function go(target,fromEl){
   wn.classList.add('on');
   // the jacket travels in from the right edge, lands on his chest and dresses him; he never
   // moves or dims, because both shots are the same body pixel for pixel.
-  const XF={duration:520,delay:470,easing:'cubic-bezier(.4,0,.2,1)',fill:'both'};
+  const XF={duration:460,delay:330,easing:'cubic-bezier(.4,0,.2,1)',fill:'both'};
   wn.animate([{opacity:0},{opacity:1}],XF);
   wo.animate([{opacity:1},{opacity:0}],XF).finished
     .then(()=>{if(active!==prev){wo.classList.remove('on');wo.getAnimations().forEach(a=>a.cancel())}}).catch(()=>{});
   setTimeout(()=>{write(titleEl,P[target].t);roll(priceEl,P[target].pr,0);fitTitle();if(!reduce)priceEl.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:420,delay:120,easing:'cubic-bezier(.22,.61,.36,1)',fill:'backwards'})},110);
-  // the packshot itself travels across the frame and lands on him
-  let fly=(fromEl&&fromEl._p===target)?fromEl:[...rail.children].find(e=>e._p===target);
-  const spawned=!fly;
-  if(!fly){fly=makePk(target,0)}
-  rail.querySelectorAll('.pk').forEach(e=>{if(e!==fly)e.animate([{opacity:1},{opacity:0}],{duration:180,fill:'forwards'})});
-  fly.classList.add('fly');
-  const fbw=P[target].box[2], fbh=P[target].box[3];
+  // the packshot leaves its place in the line at its own size, travels to his chest and grows to
+  // the width of the jacket he is wearing, then hands over to the new photo as it fades out
+  const srcEl=(fromEl&&fromEl._p===target)?fromEl:[...rail.children].find(e=>e._p===target);
+  let fly;
+  if(srcEl){fly=srcEl.cloneNode(true);fly.className='pk fly';fly.style.opacity='1'}
+  else{fly=document.createElement('div');fly.className='pk fly';pkSprite(fly,target,L.s);
+    fly.style.transform=(L.q&&isPhone())?qTf('front'):('translate('+(L.gx||0)+'px,'+(L.gy||0)+'px)');
+    fly.style.opacity='1'}
+  if(!isPhone())rail.querySelectorAll('.pk').forEach(e=>{if(e!==srcEl)e.animate([{opacity:1},{opacity:0}],{duration:180,fill:'forwards'})});
   hero.appendChild(fly);
+  const fb=fly.getBoundingClientRect();
+  const curK=(L.baseW&&fb.width)?Math.max(fb.width/L.baseW,.2):1;
   const wEl=wears[target], wr=wEl.getBoundingClientRect();
   const natW=522,natH=1524,kf=Math.min(wr.width/natW,wr.height/natH);
   const iw2=natW*kf, ih2=natH*kf, ix2=wr.left+(wr.width-iw2)/2, iy2=wr.top;
-  const jcx=ix2+iw2*0.50, jcy=iy2+ih2*0.215, jw=iw2*0.92;
-  const kk=jw/(fbw*L.s), ftx=jcx-fbw*L.s/2, fty=jcy-fbh*L.s/2;
-  const sx0=innerWidth+fbw*L.s*0.6;
+  const jcx=ix2+iw2*0.497, jcy=iy2+ih2*0.275, jw=iw2*0.79, jh=jw*(470/420);
+  const kk=jw/Math.max(fb.width,1);
   fly.style.transformOrigin='50% 50%';
-  fly.animate([{transform:`translate(${sx0}px,${fty}px) scale(${kk*0.92})`,opacity:spawned?0:1},
-               {opacity:1,offset:.14},
-               {transform:`translate(${ftx}px,${fty}px) scale(${kk})`,opacity:1}],
-    {duration:700,easing:'cubic-bezier(.18,.72,.28,1)',fill:'forwards'});
-  fly.animate([{opacity:1},{opacity:1,offset:.72},{opacity:0}],
-    {duration:1000,easing:'ease-in-out',fill:'forwards'}).finished.then(()=>fly.remove()).catch(()=>fly.remove());
+  fly.animate([{transform:`translate(${fb.left.toFixed(1)}px,${fb.top.toFixed(1)}px) scale(${curK.toFixed(3)})`,opacity:1,offset:0},
+               {transform:`translate(${(jcx-jw/2).toFixed(1)}px,${(jcy-jh/2).toFixed(1)}px) scale(${kk.toFixed(3)})`,opacity:1,offset:.56},
+               {transform:`translate(${(jcx-jw/2).toFixed(1)}px,${(jcy-jh/2).toFixed(1)}px) scale(${kk.toFixed(3)})`,opacity:0,offset:.94},
+               {transform:`translate(${(jcx-jw/2).toFixed(1)}px,${(jcy-jh/2).toFixed(1)}px) scale(${kk.toFixed(3)})`,opacity:0,offset:1}],
+    {duration:780,easing:'cubic-bezier(.32,.72,.28,1)',fill:'forwards'}).finished.then(()=>fly.remove()).catch(()=>fly.remove());
   const tk=++pillTok;setTimeout(()=>{if(tk===pillTok)setPill(target)},520);
   // rail refills with the next two looks, fading in from the right
   setTimeout(()=>{
@@ -680,10 +725,11 @@ function go(target,fromEl){
 }
 // autoplay: each look holds 2 s, then the next one swaps in; loops forever.
 // Paused while the visitor hovers a packshot / the cart pill / Shop Now, while dragging, and while the tab is hidden.
-const AUTO=[0,1,2];const HOLD=1400;let timer=0,hovering=false,holding=false,auto=false,__still=location.search.indexOf('still')>-1;
+const AUTO=[0,1,2];const HOLD=isPhone()?2600:1400;let timer=0,hovering=false,holding=false,auto=false,__still=location.search.indexOf('still')>-1;
 function sched(){if(__still)return;clearTimeout(timer);if(!auto||hovering||holding||document.hidden)return;
-  timer=setTimeout(()=>{if(performance.now()<userUntil)return sched();go(AUTO[(AUTO.indexOf(active)+1)%AUTO.length])},Math.max(HOLD,userUntil-performance.now()))}
-function updDots(){[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===active))}
+  timer=setTimeout(()=>{if(performance.now()<userUntil)return sched();
+    if(isPhone())advanceQueue();else go(AUTO[(AUTO.indexOf(active)+1)%AUTO.length])},Math.max(HOLD,userUntil-performance.now()))}
+function updDots(){[...dots.children].forEach((d,i)=>d.classList.toggle('on',isPhone()?i===qf:i===active))}
 // user navigation (scroll, swipe, drag, keys, rail click): the visitor takes control, so autoplay
 // waits USER_HOLD ms after their last input before it moves on again (it no longer undoes a scroll-back).
 const USER_HOLD=6000;let userUntil=0;
@@ -766,7 +812,7 @@ window.__settle=function(){document.getAnimations().forEach(function(a){try{a.fi
   try{var i=active,t=document.querySelector('#title span'),pr=document.querySelector('#price span');
     if(t)t.textContent=P[i].t; if(pr)pr.textContent=P[i].pr; }catch(e){}};
 (function h3(){
-  if(!reduce&&L.ps){
+  if(!reduce&&L.ps&&!isPhone()){
     __t+=.005;
     const p=1+.03*(.5-.5*Math.cos(__t)),s=L.ps*p;
     const cx=PANEL.x+PANEL.w/2,cy=PANEL.y+PANEL.h/2;
