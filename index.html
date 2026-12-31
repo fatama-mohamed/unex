@@ -384,7 +384,7 @@ img{display:block}
 
 
 /* ---- phone: the third packshot sits past the right edge, so it never shows ---- */
-@media(max-width:560px){.rail.q .pk.back{opacity:0 !important}}
+
 /* ---- idea strip: 18px icons, full width, evenly spread ---- */
 #idea .feats{margin:22px -8px 0;width:calc(100% + 16px);gap:6px}
 #idea .feats li{gap:4px}
@@ -430,8 +430,8 @@ img{display:block}
 @media(max-width:640px){#offer .wrap{flex-direction:column;align-items:flex-start}#offer .o-pics{width:100%}}
 
 /* the hero packshot stack: the one behind the worn jacket is faint and blurred */
-.rail.q .pk.back{filter:blur(6px) saturate(.92);-webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,0) 0%,rgba(0,0,0,.30) 24%,#000 48%);mask-image:linear-gradient(to bottom,rgba(0,0,0,0) 0%,rgba(0,0,0,.30) 24%,#000 48%)}
-@media (max-width:560px){.rail.q .pk.back{opacity:.24 !important;filter:blur(6px) saturate(.9)}}
+.rail.q .pk.ghost{filter:blur(1.6px) saturate(.98);-webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,0) 0%,rgba(0,0,0,.55) 14%,#000 34%);mask-image:linear-gradient(to bottom,rgba(0,0,0,0) 0%,rgba(0,0,0,.55) 14%,#000 34%)}
+@media (max-width:560px){.rail.q .pk.ghost{opacity:.45 !important;filter:blur(1.6px) saturate(.98)}}
 #heroShot{position:absolute;left:0;right:0;top:33%;height:47%;z-index:1;background-repeat:no-repeat;background-position:50% 50%;background-size:contain;opacity:0;transition:opacity .5s ease;pointer-events:none}
 #heroShot.on{opacity:1}
 #hero.nofig .plates{opacity:0;transition:opacity .45s ease}
@@ -776,7 +776,7 @@ function layout(){
     L.vert=0; L.horiz=0; L.gap=0;
     L.baseW=baseW; L.baseH=baseH; L.cyChest=figTop+IH*.215; L.fcx=vw-14*u-baseW/2;
     L.q={front:{k:1,dx:0,dy:0,op:1},
-         back:{k:2,dx:-baseW*.75,dy:10*u,op:.17},
+         back:{k:2.7,dx:-baseW*.72,dy:30*u,op:.75},
          next:{k:.92,dx:baseW*.96,dy:4*u,op:.55}};
     pos=[L.fcx]; cy=L.cyChest;
     wears.forEach(w=>{w.style.left=(PANEL.x+(PANEL.w-iw/ps)/2+shiftX/ps)+'px';w.style.width=(iw/ps)+'px';w.style.top=((figTop-oy)/ps)+'px';w.style.height=(IH/ps)+'px';const cutm='linear-gradient(to bottom,#000 '+(visH/ps)+'px,transparent '+(visH/ps)+'px)';w.style.webkitMaskImage=cutm;w.style.maskImage=cutm});
@@ -1338,6 +1338,16 @@ var g=document.getElementById('grid'); if(g){g.scrollIntoView({behavior:'smooth'
     })},{rootMargin:'250px 0px'});
     io.observe(v);
   } else {load()}
+})();
+</script>
+
+<script>
+(function(){
+  function mark(){
+    var els=document.querySelectorAll('.rail.q .pk'),i;
+    for(i=0;i<els.length;i++){els[i].classList.toggle('ghost', els[i]._slot==='back')}
+  }
+  setInterval(mark,60); mark();
 })();
 </script>
 </body>
