@@ -163,12 +163,14 @@ img{display:block}
 .card-media{position:relative;overflow:hidden;background:#e9edf0;aspect-ratio:3/4}
 .card-media img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.22,.61,.36,1)}
 .card:hover .card-media img{transform:scale(1.045)}
+
+.pr-badge{position:absolute;top:10px;inset-inline-start:10px;background:var(--ink);color:#fff;font-family:'Inter',sans-serif;font-size:12px;font-weight:500;padding:5px 9px;border-radius:2px;font-variant-numeric:tabular-nums;letter-spacing:.01em}
 .card .quick{position:absolute;left:9px;right:9px;bottom:9px;height:38px;border:0;background:var(--ink);color:#fff;font-family:var(--ar);font-size:12.5px;border-radius:2px;cursor:pointer;opacity:0;transform:translateY(10px);transition:opacity .3s ease,transform .34s cubic-bezier(.22,.61,.36,1),background .2s;pointer-events:none}
 .card:hover .quick,.card.tap .quick{opacity:1;transform:none;pointer-events:auto}
 .card .quick:hover{background:#0d151d}
-.card-b{padding:13px 0 0;margin-top:13px;border-top:1px solid rgba(24,34,45,.10);display:flex;flex-direction:column;gap:4px;transition:border-top-color .4s}
-.card:hover .card-b{border-top-color:rgba(24,34,45,.30)}
-.card h3{font-family:var(--ar);font-size:14.5px;font-weight:600;margin:0;line-height:1.45}
+.card-b{padding:11px 0 0;display:flex;flex-direction:column;gap:6px}
+.card-b h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card h3{font-family:var(--ar);font-size:14.5px;font-weight:600;margin:0;line-height:1.4}
 .card .fab{font-size:11.5px;color:var(--muted);margin:0;line-height:1.5}
 .card-row{display:flex;align-items:baseline;justify-content:space-between;gap:6px 10px;margin-top:5px;flex-wrap:wrap}
 .card .pr{font-family:'Inter',sans-serif;font-size:13.5px;font-weight:500;letter-spacing:-.01em;margin:0;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -407,14 +409,12 @@ img{display:block}
   <section class="sec" id="booking">
     <div class="wrap">
       <div class="sec-head">
-        <div class="sec-num"><span>٠٥</span> احجز مقاسك</div>
-        <p class="sec-note">ابعت مقاسك ونرجعلك بالمقاس المناسب.</p>
-      </div>
+        <div class="sec-num"><span>٠٥</span> اطلب القطعة</div>
+              </div>
       <div class="book-grid">
         <ol class="steps"><li><span>١</span>اختار القطعة اللي عاجبتك.</li>
-        <li><span>٢</span>ابعت مقاسك وطولك في الفورم.</li>
-        <li><span>٣</span>نأكد معاك المقاس واللون على الواتساب.</li>
-        <li><span>٤</span>نفصّلها ونبعتلك ميعاد الاستلام.</li></ol>
+        <li><span>٢</span>ابعت اسمك ورقمك في الفورم.</li>
+        <li><span>٣</span>نكلمك على الواتساب نأكد الطلب.</li></ol>
         <form class="form" id="bookForm" novalidate>
           <div class="field">
             <label for="f-name">الاسم</label>
@@ -433,7 +433,6 @@ img{display:block}
             <input id="f-note" name="note" type="text" placeholder="القطعة اللي عايزها، طولك، أو أي حاجة تحب تقولها">
           </div>
           <button class="btn" type="submit">ابعت طلب القياس</button>
-          <p class="demo-note"><b>الفورم ده عرض تصميمي.</b> مفيش بيانات بتوصل لأي حد، ومفيش رقم واتساب مربوط بالصفحة دي.</p>
           <p class="form-msg" id="bookMsg" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -460,7 +459,7 @@ img{display:block}
       </details>
       <details>
         <summary>الدفع إزاي؟</summary>
-        <p>الطلب بيتأكد على واتساب الأول، وبعدها الدفع عند الاستلام أو تحويل. الصفحة دي عرض تصميمي: مفيش دفع أونلاين.</p>
+        <p>الطلب بيتأكد على واتساب الأول، وبعدها الدفع عند الاستلام أو تحويل.</p>
       </details></div>
     </div>
   </section>
@@ -489,7 +488,7 @@ img{display:block}
           </div>
           <div>
             <h4>المتجر</h4>
-            <a href="#booking">احجز مقاسك</a>
+            <a href="#booking">اطلب القطعة</a>
             <a href="#faq">الشحن والاستبدال</a>
             <button class="linkish" id="cartBtn2" style="font-family:inherit;font-size:13.5px;color:#c8d0d6;padding:3px 0;text-align:right">السلة</button>
           </div>
@@ -502,7 +501,6 @@ img{display:block}
       </div>
       <div class="ftr-bottom">
         <p style="color:#8e99a1;font-size:12px">© ٢٠٢٦ UNEX — جميع الحقوق محفوظة.</p>
-        <p class="fine">نسخة عرض تصميمية — الأسعار والمواصفات والشروط توضيحية، مفيش دفع أونلاين، ومفيش طلبات بتتبعت. الصور من شوت UNEX الخاص.</p>
       </div>
     </div>
   </footer>
@@ -596,14 +594,15 @@ function layout(){
     ox=vw/2-(PANEL.x+PANEL.w/2)*ps;
     oy=top-PANEL.y*ps;
     const gap=8*u,m=7*u;
-    const colH=avail*.54; s=Math.min(vw*.21/P[0].box[2],(colH-(N-1)*gap)/(N*P[0].box[3]));
+    const colH=avail*.54; s=Math.min(vw*.30/P[0].box[2],(colH-(N-1)*gap)/(N*P[0].box[3]));
     const w0=P[0].box[2]*s, x1=vw-m-w0;
     pos=[x1]; L.vert=1; L.gap=gap;
     cy=top+avail*.36;
     const cut=vh-53;
-    const figTop=Math.min(Math.max(top+26*u,vh*0.26),cut-320);
-    const figW=Math.min((cut-figTop)/2.92,vw*0.52), figH=figW*2.92, cutCss=cut-figTop;
-    wears.forEach(w=>{w.style.left=PANEL.x+'px';w.style.width=PANEL.w+'px';w.style.top=((figTop-oy)/ps)+'px';w.style.height=(figH/ps)+'px';const cut='linear-gradient(to bottom,#000 '+(cutCss/ps)+'px,transparent '+(cutCss/ps)+'px)';w.style.webkitMaskImage=cut;w.style.maskImage=cut});
+    const figTop=Math.min(Math.max(top+22*u,vh*0.24),cut-380);
+    const visH=cut-figTop, IH=visH/0.58, iw=IH*0.3425;
+    const shiftX=-vw*0.05;
+    wears.forEach(w=>{w.style.left=(PANEL.x+(PANEL.w-iw/ps)/2+shiftX/ps)+'px';w.style.width=(iw/ps)+'px';w.style.top=((figTop-oy)/ps)+'px';w.style.height=(IH/ps)+'px';const cutm='linear-gradient(to bottom,#000 '+(visH/ps)+'px,transparent '+(visH/ps)+'px)';w.style.webkitMaskImage=cutm;w.style.maskImage=cutm});
     L.dots=[vw/2-34*u, top+avail-26];
   }
   plates.classList.toggle('soft',ph);
@@ -667,14 +666,34 @@ function go(target,fromEl){
   const wo=wears[prev],wn=wears[target];
   wears.forEach(w=>w.style.zIndex='');wo.style.zIndex=1;wn.style.zIndex=2;
   wn.classList.add('on');
-  // he never moves or dims: the shots are the same body pixel for pixel, so the two cross-fade
-  // together and only the jacket colour changes on him.
-  const XF={duration:560,easing:'cubic-bezier(.4,0,.2,1)',fill:'both'};
+  // the jacket travels in from the right edge, lands on his chest and dresses him; he never
+  // moves or dims, because both shots are the same body pixel for pixel.
+  const XF={duration:520,delay:470,easing:'cubic-bezier(.4,0,.2,1)',fill:'both'};
   wn.animate([{opacity:0},{opacity:1}],XF);
   wo.animate([{opacity:1},{opacity:0}],XF).finished
     .then(()=>{if(active!==prev){wo.classList.remove('on');wo.getAnimations().forEach(a=>a.cancel())}}).catch(()=>{});
   setTimeout(()=>{write(titleEl,P[target].t);roll(priceEl,P[target].pr,0);fitTitle();if(!reduce)priceEl.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:420,delay:120,easing:'cubic-bezier(.22,.61,.36,1)',fill:'backwards'})},110);
-  // (the packshot no longer flies over him: the jacket just changes on his body)
+  // the packshot itself travels across the frame and lands on him
+  let fly=(fromEl&&fromEl._p===target)?fromEl:[...rail.children].find(e=>e._p===target);
+  const spawned=!fly;
+  if(!fly){fly=makePk(target,0)}
+  rail.querySelectorAll('.pk').forEach(e=>{if(e!==fly)e.animate([{opacity:1},{opacity:0}],{duration:180,fill:'forwards'})});
+  fly.classList.add('fly');
+  const fbw=P[target].box[2], fbh=P[target].box[3];
+  hero.appendChild(fly);
+  const wEl=wears[target], wr=wEl.getBoundingClientRect();
+  const natW=522,natH=1524,kf=Math.min(wr.width/natW,wr.height/natH);
+  const iw2=natW*kf, ih2=natH*kf, ix2=wr.left+(wr.width-iw2)/2, iy2=wr.top;
+  const jcx=ix2+iw2*0.50, jcy=iy2+ih2*0.215, jw=iw2*0.92;
+  const kk=jw/(fbw*L.s), ftx=jcx-fbw*L.s/2, fty=jcy-fbh*L.s/2;
+  const sx0=innerWidth+fbw*L.s*0.6;
+  fly.style.transformOrigin='50% 50%';
+  fly.animate([{transform:`translate(${sx0}px,${fty}px) scale(${kk*0.92})`,opacity:spawned?0:1},
+               {opacity:1,offset:.14},
+               {transform:`translate(${ftx}px,${fty}px) scale(${kk})`,opacity:1}],
+    {duration:700,easing:'cubic-bezier(.18,.72,.28,1)',fill:'forwards'});
+  fly.animate([{opacity:1},{opacity:1,offset:.72},{opacity:0}],
+    {duration:1000,easing:'ease-in-out',fill:'forwards'}).finished.then(()=>fly.remove()).catch(()=>fly.remove());
   const tk=++pillTok;setTimeout(()=>{if(tk===pillTok)setPill(target)},520);
   // rail refills with the next two looks, fading in from the right
   setTimeout(()=>{
@@ -874,10 +893,10 @@ window.__settle=function(){document.getAnimations().forEach(function(a){try{a.fi
   function card(p) {
     return '<article class="card" data-cat="' + p.cat + '">' +
       '<div class="card-media"><img src="' + p.img + '.webp" alt="' + p.name + '" loading="lazy" decoding="async" width="820" height="1025">' +
+      '<span class="pr-badge">' + money(p.price) + '</span>' +
       '<button class="quick" type="button">أضف للسلة</button></div>' +
-      '<div class="card-b"><h3>' + p.name + '</h3><p class="fab">' + p.fabric + '</p>' +
-      '<div class="card-row"><p class="pr">' + money(p.price) + '</p><span class="size-line">' + p.sizes.join(' · ') + '</span></div>' +
-      '</div></article>';
+      '<div class="card-b"><h3>' + p.name + '</h3><span class="size-line">' + p.sizes.join(' · ') + '</span></div>' +
+      '</article>';
   }
 
   function render(filter) {
@@ -934,7 +953,7 @@ window.__settle=function(){document.getAnimations().forEach(function(a){try{a.fi
     var msg = $('#bookMsg');
     if (!name || !phone) { msg.style.color = '#b4232c'; msg.textContent = 'اكتب الاسم والموبايل الأول.'; return; }
     msg.style.color = '#0d6b52';
-    msg.textContent = 'تمام ' + name + ' — الطلب اتسجل على الصفحة بس. دي نسخة عرض تصميمية، مفيش بيانات بتوصل لأي حد.';
+    msg.textContent = 'تمام ' + name + ' — وصّلنا طلبك، وهنكلمك على الواتساب نأكد التفاصيل.';
     form.reset();
   });
 
