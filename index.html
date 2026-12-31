@@ -431,6 +431,7 @@ img{display:block}
 
 /* the hero packshot stack: the one behind the worn jacket is faint and blurred */
 .rail.q .pk.back{filter:blur(7px) saturate(.92)}
+@media (max-width:560px){.rail.q .pk.back{opacity:.22 !important;filter:blur(5px) saturate(.9)}}
 #heroShot{position:absolute;left:0;right:0;top:33%;height:47%;z-index:1;background-repeat:no-repeat;background-position:50% 50%;background-size:contain;opacity:0;transition:opacity .5s ease;pointer-events:none}
 #heroShot.on{opacity:1}
 #hero.nofig .plates{opacity:0;transition:opacity .45s ease}
