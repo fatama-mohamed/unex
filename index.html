@@ -453,6 +453,10 @@ img{display:block}
 #grid .card{flex:0 0 70%;max-width:70%;scroll-snap-align:start}
 #grid .grid-empty{flex:0 0 100%;max-width:100%}
 @media(min-width:820px){#grid{gap:18px;padding:2px 0 18px;margin:0}#grid .card{flex:0 0 calc((100% - 36px)/3);max-width:calc((100% - 36px)/3)}}
+
+.storewrap{display:flex;justify-content:center}
+.storevid{display:block;width:100%;max-width:300px;aspect-ratio:420/742;border-radius:8px;background:#0b0b0c;object-fit:cover;box-shadow:0 12px 34px rgba(8,12,16,.16)}
+@media(max-width:420px){.storevid{max-width:270px}}
 </style>
 </head>
 <body>
@@ -542,12 +546,24 @@ img{display:block}
     </div>
   </section>
 
+  <section class="sec" id="store">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-num"><span>٠٣</span> من جوه المتجر</div>
+        <p class="sec-note">رفوفنا على الأرض.</p>
+      </div>
+      <div class="storewrap">
+        <video id="storevid" class="storevid" muted loop playsinline preload="none" poster="store-poster.jpg" data-src="store.mp4" aria-label="جولة جوه متجر UNEX"></video>
+      </div>
+    </div>
+  </section>
+
   <section class="sec" id="craft">
     <div class="wrap">
       <div class="craft">
         <img src="editorial.webp" width="1500" height="842" alt="جاكيت جلد بني من كابسول UNEX" loading="lazy" decoding="async">
         <div>
-          <div class="sec-num"><span>٠٣</span> التفصيل</div>
+          <div class="sec-num"><span>٠٤</span> التفصيل</div>
           <h2 class="disp" style="margin-top:16px">التفصيل اللي مش باين في الصورة.</h2>
           <ul class="spec"><li><span>الجلد</span><b>طبيعي مدبوغ</b></li>
         <li><span>البطانة</span><b>قطن ١٠٠٪</b></li>
@@ -588,7 +604,7 @@ img{display:block}
   <section class="sec" id="faq">
     <div class="wrap">
       <div class="sec-head">
-        <div class="sec-num"><span>٠٤</span> أسئلة</div>
+        <div class="sec-num"><span>٠٦</span> أسئلة</div>
         <p class="sec-note">كل اللي بتسأل عنه قبل ما تطلب.</p>
       </div>
       <div class="faq-list"><details open>
@@ -1322,6 +1338,21 @@ var row=document.querySelector('#catPanel [data-cat="'+b.dataset.goto+'"]');
 if(row){row.click();}
 var g=document.getElementById('grid'); if(g){g.scrollIntoView({behavior:'smooth',block:'start'});}
 });});})();
+</script>
+
+<script>
+(function(){
+  var v=document.getElementById('storevid'); if(!v) return;
+  var loaded=false;
+  function load(){if(loaded)return;loaded=true;if(v.dataset.src){v.src=v.dataset.src;v.load()}}
+  function play(){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting){load();play()} else {v.pause()}
+    })},{rootMargin:'250px 0px'});
+    io.observe(v);
+  } else {load()}
+})();
 </script>
 </body>
 </html>
