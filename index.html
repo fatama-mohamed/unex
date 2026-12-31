@@ -419,9 +419,9 @@ img{display:block}
 /* --- offer band --- */
 #offer{background:#E11D2E;color:#fff;padding:clamp(26px,4vw,54px) 0;margin-top:clamp(30px,5vw,60px)}
 #offer .wrap{display:flex;align-items:center;gap:clamp(18px,3vw,44px);flex-wrap:wrap;justify-content:space-between}
-#offer .o-k{font-size:12px;letter-spacing:.14em;opacity:.85;margin-bottom:10px}
+#offer .o-k{font-size:12px;letter-spacing:.14em;color:#fff;opacity:1;margin-bottom:10px}
 #offer h2{font-size:clamp(26px,4.4vw,46px);margin:0;color:#fff}
-#offer .o-sub{margin:10px 0 0;font-size:14px;opacity:.9}
+#offer .o-sub{margin:10px 0 0;font-size:14px;color:#fff;opacity:1}
 #offer .o-price{font-size:clamp(30px,5vw,54px);font-weight:800;margin-top:12px;font-variant-numeric:tabular-nums}
 #offer .o-price span{font-size:.45em;font-weight:600;margin-right:6px}
 #offer .o-btn{margin-top:18px;background:#fff;color:#E11D2E;border:0;border-radius:999px;padding:13px 26px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
@@ -555,7 +555,7 @@ img{display:block}
           </tbody>
         </table>
       </div>
-      <p class="ship-note">السعر بيتحدد على المحافظة. الشحن مجاني فوق 3,000 ج.م.</p>
+      <p class="ship-note">السعر بيتحدد على المحافظة. التسليم ٢٤ لـ٤٨ ساعة من يوم الطلب.</p>
     </div>
   </section>
 
@@ -571,7 +571,7 @@ img{display:block}
       </details>
       <details>
         <summary>الشحن بياخد كام يوم؟</summary>
-        <p>القاهرة والجيزة من يوم لـ٣ أيام. باقي المحافظات من ٣ لـ٥ أيام. الشحن مجاني فوق ٣٠٠٠ ج.م.</p>
+        <p>القاهرة والجيزة من ٢٤ لـ٤٨ ساعة. باقي المحافظات من ٢٤ لـ٤٨ ساعة، وسعر الشحن على حسب المحافظة في جدول الشحن فوق.</p>
       </details>
       <details>
         <summary>ينفع أستبدل؟</summary>
@@ -1055,7 +1055,7 @@ window.__settle=function(){document.getAnimations().forEach(function(a){try{a.fi
     }).join('');
     foot.innerHTML = '<div class="sum"><span>الإجمالي</span><b>' + money(subtotal()) + '</b></div>' +
       '<button class="btn" id="checkout">اتأكد من الطلب</button>' +
-      '<p class="fine">شحن مجاني فوق 3,000 ج.م · استبدال 14 يوم</p>';
+      '<p class="fine">استبدال 14 يوم</p>';
 
     $$('[data-inc]', body).forEach(function (b) { b.onclick = function () { cart[+b.dataset.inc].qty++; save(); paintBadge(); paintDrawer(); }; });
     $$('[data-dec]', body).forEach(function (b) {
