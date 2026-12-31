@@ -429,8 +429,18 @@ img{display:block}
 #offer .o-pics img{width:clamp(84px,15vw,150px);aspect-ratio:4/5;object-fit:cover;border-radius:12px;border:3px solid rgba(255,255,255,.9);background:#fff}
 @media(max-width:640px){#offer .wrap{flex-direction:column;align-items:flex-start}#offer .o-pics{width:100%}}
 
-.pkx{position:absolute;display:none;gap:8px;z-index:4;pointer-events:none}
-.pkx i{display:block;width:38px;height:48px;border-radius:6px;background:#fff;box-shadow:0 1px 4px rgba(24,34,45,.10);background-repeat:no-repeat;background-position:center;background-size:contain;opacity:.92}
+.pkx{position:absolute;display:none;gap:0;z-index:4;pointer-events:none}
+.pkx i{display:block;width:76px;height:85px;border-radius:4px;background:#fff;box-shadow:0 1px 4px rgba(24,34,45,.10);background-repeat:no-repeat;background-position:center;background-size:contain;opacity:.95}
+
+.grid-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:24px 0 12px}
+.grid-head h2{font-family:var(--ard);font-size:clamp(22px,5.4vw,30px);font-weight:700;color:#0B0B0C;margin:0;letter-spacing:-.01em}
+.grid-head .gh{font-family:var(--ar);font-size:12px;color:rgba(11,11,12,.52);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.grid-head .gh svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.6}
+#grid{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:2px 20px 14px;margin:0 -20px;scrollbar-width:none}
+#grid::-webkit-scrollbar{display:none}
+#grid .card{flex:0 0 70%;max-width:70%;scroll-snap-align:start}
+#grid .grid-empty{flex:0 0 100%;max-width:100%}
+@media(min-width:820px){#grid{gap:18px;padding:2px 0 18px;margin:0}#grid .card{flex:0 0 calc((100% - 36px)/3);max-width:calc((100% - 36px)/3)}}
 </style>
 </head>
 <body>
@@ -497,6 +507,7 @@ img{display:block}
         <p class="sec-note">١٢ قطعة</p>
       </div>
       <div class="covers" id="covers"></div>
+      <div class="grid-head"><h2 class="disp">كل القطع</h2><span class="gh">اسحب<svg viewBox="0 0 16 16"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5"/></svg></span></div>
       <div class="shop-grid" id="grid"></div>
     </div>
   </section>
@@ -1271,12 +1282,17 @@ window.__settle=function(){document.getAnimations().forEach(function(a){try{a.fi
   });
   function place(){
     if(innerWidth>819){box.style.display='none';return}
-    var tiles=[].slice.call(document.querySelectorAll('#rail .pk')), left=1e9, top=1e9, h=0;
-    tiles.forEach(function(t){var r=t.getBoundingClientRect(); if(r.width>2&&r.height>2){left=Math.min(left,r.left);top=Math.min(top,r.top);h=Math.max(h,r.height)}});
-    if(left===1e9){box.style.display='none';return}
+    var tiles=[].slice.call(document.querySelectorAll('#rail .pk')), best=null;
+    tiles.forEach(function(t){
+      var r=t.getBoundingClientRect();
+      if(r.width>2&&r.height>2&&parseFloat(getComputedStyle(t).opacity)>0.15){ if(!best||r.left<best.left) best=r; }
+    });
+    if(!best){box.style.display='none';return}
+    var w=Math.min(Math.round(best.width),80), h=Math.round(w*1.12);
     box.style.display='flex';
-    box.style.top=(top+h/2-25)+'px';
-    box.style.right=(innerWidth-left+10)+'px';
+    box.style.top=Math.round(best.bottom-h)+'px';
+    box.style.right=Math.round(innerWidth-best.left)+'px';
+    [].slice.call(box.children).forEach(function(c){c.style.width=w+'px';c.style.height=h+'px'});
   }
   place(); addEventListener('resize',place); setInterval(place,1200);
 })();
