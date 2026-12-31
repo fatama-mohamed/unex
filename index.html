@@ -560,13 +560,12 @@ function layout(){
     const cut=vh-53;
     const iw=Math.min(vw*.58,(cut-(top+16*u))/2.92/0.60);
     const IH=iw/0.3425;
-    // her reference: his head sits just under the copy line. His legs run down behind the cart
-    // bar and dissolve into the page there, so there is no cut edge and no empty band.
-    const figTop=top+22*u;
+    // her reference: the cart bar covers his thighs, so the cut edge sits behind the bar and the
+    // photo keeps its own colour right down to it. No fade over the product.
     const pillEl=document.getElementById('pill');
     const pillTop=pillEl?pillEl.getBoundingClientRect().top:(vh-70);
-    const fadeEnd=Math.min(pillTop+36*u-figTop,IH*.94);
-    const fadeStart=Math.max(fadeEnd-230*u,IH*.42);
+    const visH=IH*.62;
+    const figTop=pillTop+26*u-visH;
     const shiftX=-vw*.12;
     // three ghosted packshots at chest height: two clear, the third running off the right edge
     const gw=vw*.19, gh=gw*(P[0].box[3]/P[0].box[2]);
@@ -574,7 +573,7 @@ function layout(){
     L.vert=0; L.horiz=1; L.gap=0;
     L.gstep=gw*.62; L.gx=vw*.69; L.gy=figTop+IH*.215-gh*.5;
     pos=[L.gx]; cy=L.gy;
-    wears.forEach(w=>{w.style.left=(PANEL.x+(PANEL.w-iw/ps)/2+shiftX/ps)+'px';w.style.width=(iw/ps)+'px';w.style.top=((figTop-oy)/ps)+'px';w.style.height=(IH/ps)+'px';const cutm='linear-gradient(to bottom,#000 '+(fadeStart/ps)+'px,rgba(0,0,0,0) '+(fadeEnd/ps)+'px)';w.style.webkitMaskImage=cutm;w.style.maskImage=cutm});
+    wears.forEach(w=>{w.style.left=(PANEL.x+(PANEL.w-iw/ps)/2+shiftX/ps)+'px';w.style.width=(iw/ps)+'px';w.style.top=((figTop-oy)/ps)+'px';w.style.height=(IH/ps)+'px';const cutm='linear-gradient(to bottom,#000 '+(visH/ps)+'px,transparent '+(visH/ps)+'px)';w.style.webkitMaskImage=cutm;w.style.maskImage=cutm});
     L.dots=[vw/2-34*u, top+avail-26];
   }
   plates.classList.toggle('soft',ph);
