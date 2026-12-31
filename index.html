@@ -183,12 +183,12 @@ img{display:block}
 .covers{display:grid;grid-template-columns:1fr;gap:clamp(24px,5vw,34px);margin:0 0 clamp(26px,4vw,42px)}
 @media(min-width:820px){.covers{grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,24px)}}
 .cover{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;font-family:var(--ar);text-align:right;-webkit-tap-highlight-color:transparent}
-.cover-shard{position:absolute;z-index:0;background:#ED1D26;pointer-events:none}
-.cover-shard.tl{left:-13px;top:0;width:63px;height:126px;clip-path:polygon(0 0,20.6% 0,20.6% 100%,0 36%)}
-.cover-shard.br{right:-13px;bottom:0;width:63px;height:126px;clip-path:polygon(100% 100%,79.4% 100%,79.4% 0,100% 64%)}
+.cover-shard{position:absolute;z-index:0;width:58px;height:58px;background:#ED1D26;pointer-events:none}
+.cover-shard.tl{left:-12px;top:-2px;clip-path:polygon(0 0,100% 0,0 78%)}
+.cover-shard.br{right:-12px;bottom:-2px;clip-path:polygon(100% 100%,0 100%,100% 22%)}
 .cover-media{position:relative;z-index:1;display:block;aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:#dfe4e8}
-.cover-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1s var(--ease-out)}
-.cover:hover .cover-media img{transform:scale(1.03)}
+.cover-media img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(var(--z,1));transform-origin:var(--o,50% 50%);transition:transform 1s var(--ease-out)}
+.cover:hover .cover-media img{transform:scale(calc(var(--z,1) * 1.03))}
 .cover-band{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:58px 15px 19px;background:linear-gradient(to top,rgba(4,7,10,.96) 0%,rgba(4,7,10,.93) 32%,rgba(4,7,10,.76) 56%,rgba(4,7,10,.30) 82%,rgba(4,7,10,0) 100%)}
 .cover-name{position:relative;display:block;font-size:clamp(25px,7.4vw,34px);font-weight:700;color:#fff;line-height:1.1;letter-spacing:-.01em;padding-bottom:13px}
 .cover-arc{position:absolute;left:0;right:0;bottom:1px;width:100%;height:10px;display:block}
@@ -966,9 +966,9 @@ window.__settle=function(){document.getAnimations().forEach(function(a){try{a.fi
 
   /* ---------- the categories as cover cards ---------- */
   var CATS = [
-    { f: 'jackets',  label: 'جاكتات', img: 'p-green-leather' },
-    { f: 'trousers', label: 'بناطيل', img: 'p-wine-trouser'  },
-    { f: 'denim',    label: 'دنيم',   img: 'p-denim-hoodie'  }
+    { f: 'jackets',  label: 'جاكتات', img: 'p-brown-bomber', z: 1.10, o: '50% 30%' },
+    { f: 'trousers', label: 'بناطيل', img: 'p-wine-trouser', z: 1.06, o: '50% 46%' },
+    { f: 'denim',    label: 'دنيم',   img: 'p-denim-hoodie', z: 1.38, o: '50% 34%' }
   ];
   var AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
   function arNum(n) { return String(n).split('').map(function (d) { return AR[+d]; }).join(''); }
@@ -976,7 +976,7 @@ window.__settle=function(){document.getAnimations().forEach(function(a){try{a.fi
   if (coversEl) {
     coversEl.innerHTML = CATS.map(function (c) {
       var n = PRODUCTS.filter(function (p) { return p.cat === c.f; }).length;
-      return '<button class="cover" type="button" data-cat="' + c.f + '" aria-label="' + c.label + '">' +
+      return '<button class="cover" type="button" data-cat="' + c.f + '" aria-label="' + c.label + '" style="--z:' + c.z + ';--o:' + c.o + '">' +
         '<span class="cover-shard tl"></span><span class="cover-shard br"></span>' +
         '<span class="cover-media"><img src="' + c.img + '.webp" alt="' + c.label + '" width="820" height="1025" loading="lazy" decoding="async">' +
           '<span class="cover-band">' +
