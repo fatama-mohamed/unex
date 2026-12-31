@@ -357,10 +357,12 @@ img{display:block}
 .title{font-weight:700;line-height:1.42;padding-top:.08em}
 .price{font-weight:500}
 /* ---- اتسوق: one solid control ---- */
-.shop{margin-top:26px;height:48px;padding:0 26px;gap:12px;background:#0B0B0C;color:#fff;border:0;border-radius:2px;font-family:'Readex Pro','IBM Plex Sans Arabic',sans-serif;font-size:14px;font-weight:600;letter-spacing:0;transition:background .2s ease,color .2s ease}
+.shop{margin-top:26px;height:48px;padding:0 26px;gap:12px;background:rgba(255,255,255,.58);color:#0B0B0C;border:1px solid rgba(24,34,45,.26);border-radius:2px;-webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1);box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 2px 10px rgba(10,16,22,.06);font-family:'Readex Pro','IBM Plex Sans Arabic',sans-serif;font-size:14px;font-weight:600;letter-spacing:0;white-space:nowrap;transition:background .2s ease,color .2s ease,border-color .2s ease}
 .shop svg{width:15px;height:15px;color:#ED1D26;transition:color .2s ease}
-.shop:hover,.shop:active,.shop:focus-visible{background:#ED1D26;color:#fff}
-.shop:hover svg,.shop:active svg,.shop:focus-visible svg{color:#fff}
+.shop:hover,.shop:focus-visible{background:rgba(255,255,255,.82);border-color:rgba(24,34,45,.42)}
+.shop:active{background:#ED1D26;border-color:#ED1D26;color:#fff}
+.shop:hover svg,.shop:focus-visible svg{color:#ED1D26}
+.shop:active svg{color:#fff}
 @media(max-width:560px){.shop{margin-top:16px;height:48px;padding:0 26px;font-size:14px;gap:12px}.shop svg{width:15px;height:15px}}
 /* ---- المجموعات control + panel ---- */
 .colwrap{position:relative}
@@ -396,7 +398,7 @@ img{display:block}
 
   <header class="nav">
     <div class="colwrap">
-      <button class="col" id="catBtn" type="button" aria-expanded="false" aria-controls="catPanel">المجموعات <svg class="chev" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 3.5l3 3 3-3"/></svg></button>
+      <button class="col" id="catBtn" type="button" aria-expanded="false" aria-controls="catPanel">الأقسام <svg class="chev" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 3.5l3 3 3-3"/></svg></button>
       <div class="catpanel" id="catPanel" hidden>
         <button type="button" data-cat="all"><span class="cpn">كل القطع</span><span class="cpc">١٢ قطعة</span></button>
         <button type="button" data-cat="jackets"><span class="cpn">جاكتات</span><span class="cpc">٧ قطع</span></button>
@@ -415,7 +417,7 @@ img{display:block}
     <div class="eyebrow">New season</div>
     <h1 class="title mask" id="title"><span>جاكيت زيتي</span></h1>
     <div class="price mask" id="price"><span>1,250 ج.م</span></div>
-    <a class="shop" href="#">اتسوق <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+    <a class="shop" href="#">اشترى دلوقتى <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
   </section>
 
   <div class="rail" id="rail"></div>
