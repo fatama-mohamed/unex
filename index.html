@@ -652,7 +652,17 @@ function roll(el,txt,t0){
   const sp=el.querySelector('span:not(.out)');if(sp)sp.textContent=txt;else el.textContent=txt;
 
 }
-function titleHTML(txt){const p=P.find(x=>x.t===txt);return p?{h:txt.replace(p.col,'<i>'+p.col+'</i>'),sw:p.sw}:{h:txt,sw:null}}
+// the accent word takes the jacket's colour; a pale jacket needs a deeper shade of its own
+// colour or the word disappears on the pale background
+function accent(hex){
+  if(!hex||hex.charAt(0)!=='#'||hex.length<7)return hex;
+  const r=parseInt(hex.substr(1,2),16),g=parseInt(hex.substr(3,2),16),b=parseInt(hex.substr(5,2),16);
+  const L=(0.299*r+0.587*g+0.114*b)/255;
+  if(L<=.55)return hex;
+  const k=.36/L,m=v=>Math.max(0,Math.min(255,Math.round(v*k)));
+  return '#'+[m(r),m(g),m(b)].map(v=>('0'+v.toString(16)).slice(-2)).join('');
+}
+function titleHTML(txt){const p=P.find(x=>x.t===txt);return p?{h:txt.replace(p.col,'<i>'+p.col+'</i>'),sw:accent(p.sw)}:{h:txt,sw:null}}
 function write(el,txt){
   const sp=el.querySelector('span:not(.out)');
   const o=titleHTML(txt);
