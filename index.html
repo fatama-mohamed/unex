@@ -566,7 +566,7 @@ function layout(){
     const gw=vw*.19, gh=gw*(P[0].box[3]/P[0].box[2]);
     s=gw/P[0].box[2];
     L.vert=0; L.horiz=1; L.gap=0;
-    L.gstep=gw*.62; L.gx=vw*.69; L.gy=figTop+IH*.175-gh*.5;
+    L.gstep=gw*.62; L.gx=vw*.69; L.gy=figTop+IH*.24-gh*.5;
     pos=[L.gx]; cy=L.gy;
     wears.forEach(w=>{w.style.left=(PANEL.x+(PANEL.w-iw/ps)/2+shiftX/ps)+'px';w.style.width=(iw/ps)+'px';w.style.top=((figTop-oy)/ps)+'px';w.style.height=(IH/ps)+'px';const cutm='linear-gradient(to bottom,#000 '+(visH/ps)+'px,transparent '+(visH/ps)+'px)';w.style.webkitMaskImage=cutm;w.style.maskImage=cutm});
     L.dots=[vw/2-34*u, top+avail-26];
