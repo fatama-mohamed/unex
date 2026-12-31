@@ -406,16 +406,16 @@ img{display:block}
 .hero.panelOpen .shop{opacity:0;pointer-events:none}
 
 
-/* --- shipping table --- */
-#shipping .ship{background:var(--nav);border:1px solid var(--line);border-radius:18px;overflow:hidden}
-#shipping table{width:100%;border-collapse:collapse;font-size:14px}
-#shipping th,#shipping td{padding:13px 16px;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}
-#shipping thead th{font-size:12px;letter-spacing:.04em;color:var(--muted);font-weight:600;background:rgba(24,34,45,.04)}
-#shipping td.zone{color:var(--ink);line-height:1.5}
-#shipping td.cost{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
-#shipping td.time{color:var(--muted);white-space:nowrap}
-#shipping tr:last-child td{border-bottom:0}
-#shipping .ship-note{margin-top:14px;font-size:13px;color:var(--muted);line-height:1.7}
+/* --- flat shipping rates --- */
+#shipping .shipflat{background:var(--nav);border:1px solid var(--line);border-radius:18px;padding:4px 20px 18px}
+#shipping .sf-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+#shipping .sf-row:last-of-type{border-bottom:0}
+#shipping .sf-zone{display:flex;flex-direction:column;gap:5px;font-size:16px;color:var(--ink);font-weight:500}
+#shipping .sf-zone em{font-style:normal;font-size:11px;letter-spacing:.06em;color:var(--muted);font-weight:500}
+#shipping .sf-price{font-family:var(--ard);font-size:clamp(26px,7vw,34px);font-weight:700;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums;line-height:1}
+#shipping .sf-price i{font-style:normal;font-size:13px;font-weight:500;color:var(--muted);margin-inline-start:5px}
+#shipping .sf-note{margin:14px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);line-height:1.7;text-align:center}
+@media(min-width:820px){#shipping .shipflat{display:grid;grid-template-columns:1fr 1fr;column-gap:0;padding:8px 40px 22px}#shipping .sf-row{border-bottom:0;flex-direction:column;align-items:flex-start;gap:10px;padding:22px 0}#shipping .sf-row+.sf-row{border-inline-start:1px solid var(--line);padding-inline-start:52px}#shipping .sf-zone{font-size:19px;min-height:46px}#shipping .sf-zone em{font-size:12px}#shipping .sf-note{grid-column:1 / -1;margin-top:4px}}
 /* --- offer band --- */
 #offer{background:#E11D2E;color:#fff;padding:clamp(26px,4vw,54px) 0;margin-top:clamp(30px,5vw,60px)}
 #offer .wrap{display:flex;align-items:center;gap:clamp(18px,3vw,44px);flex-wrap:wrap;justify-content:space-between}
@@ -570,26 +570,19 @@ img{display:block}
     <div class="wrap">
       <div class="sec-head">
         <div class="sec-num"><span>٠٥</span> الشحن</div>
-        <p class="sec-note">أسعار الشحن لكل محافظة، والتسليم ٢٤ لـ٤٨ ساعة.</p>
+        <p class="sec-note">سعر واحد واضح، والتسليم ٢٤ لـ٤٨ ساعة.</p>
       </div>
-      <div class="ship">
-        <table>
-          <thead><tr><th>المنطقة</th><th>السعر</th><th>التسليم</th></tr></thead>
-          <tbody>
-            <tr><td class="zone">مترو</td><td class="cost">65 ج.م</td><td class="time">24 ساعة</td></tr>
-            <tr><td class="zone">القاهرة والجيزة</td><td class="cost">75 ج.م</td><td class="time">24 ساعة</td></tr>
-            <tr><td class="zone">القاهرة الكبرى وضواحيها</td><td class="cost">80 ج.م</td><td class="time">24 ساعة</td></tr>
-            <tr><td class="zone">العبور، مدينتي، الشروق، بدر، العاشر من رمضان، الصف، أطفيح، حلوان الجديدة، المستقبل</td><td class="cost">85 ج.م</td><td class="time">24 ساعة</td></tr>
-            <tr><td class="zone">الإسكندرية، الإسماعيلية، السويس، بورسعيد</td><td class="cost">90 ج.م</td><td class="time">24–48 ساعة</td></tr>
-            <tr><td class="zone">الدقهلية، الغربية، الشرقية، دمياط، كفر الشيخ، البحيرة، المنوفية</td><td class="cost">95 ج.م</td><td class="time">24–48 ساعة</td></tr>
-            <tr><td class="zone">الفيوم، بني سويف، المنيا، أسيوط، سوهاج، قنا، الأقصر، أسوان</td><td class="cost">105 ج.م</td><td class="time">24–48 ساعة</td></tr>
-            <tr><td class="zone">مرسى مطروح، الغردقة، الساحل الشمالي، العلمين، سيدي عبد الرحمن، مدينة الحمام</td><td class="cost">115 ج.م</td><td class="time">24–48 ساعة</td></tr>
-            <tr><td class="zone">شرم الشيخ</td><td class="cost">130 ج.م</td><td class="time">24–48 ساعة</td></tr>
-            <tr><td class="zone">سفاجا، رأس غارب، مرسى علم، خليج مكادي، دهب، الطور</td><td class="cost">135 ج.م</td><td class="time">24–48 ساعة</td></tr>
-          </tbody>
-        </table>
+      <div class="shipflat">
+        <div class="sf-row">
+          <span class="sf-zone">القاهرة والجيزة<em>أسرع تسليم</em></span>
+          <span class="sf-price">٧٥<i>ج.م</i></span>
+        </div>
+        <div class="sf-row">
+          <span class="sf-zone">باقي المحافظات</span>
+          <span class="sf-price">١١٠<i>ج.م</i></span>
+        </div>
+        <p class="sf-note">التسليم من ٢٤ لـ٤٨ ساعة من تأكيد الطلب.</p>
       </div>
-      <p class="ship-note">السعر بيتحدد على المحافظة. التسليم ٢٤ لـ٤٨ ساعة من يوم الطلب.</p>
     </div>
   </section>
 
@@ -605,7 +598,7 @@ img{display:block}
       </details>
       <details>
         <summary>الشحن بياخد كام يوم؟</summary>
-        <p>القاهرة والجيزة من ٢٤ لـ٤٨ ساعة. باقي المحافظات من ٢٤ لـ٤٨ ساعة، وسعر الشحن على حسب المحافظة في جدول الشحن فوق.</p>
+        <p>الشحن ٧٥ ج.م للقاهرة والجيزة، و١١٠ ج.م لأي محافظة تانية. التسليم من ٢٤ لـ٤٨ ساعة من تأكيد الطلب.</p>
       </details>
       <details>
         <summary>ينفع أستبدل؟</summary>
